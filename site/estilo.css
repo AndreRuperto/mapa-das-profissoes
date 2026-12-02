@@ -85,6 +85,9 @@ a:hover { color: var(--cor-texto-marca); }
 .grafico-area > svg { cursor: crosshair; user-select: none; }
 .filtro[aria-pressed="true"] { background: var(--cor-fundo-selecionado); border-color: var(--cor-acao-primaria); color: var(--cor-texto-marca); }
 .filtro[hidden] { display: none; }
+.icone-bolha { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; stroke: var(--cor-texto-na-acao); transition: opacity var(--duracao-padrao) var(--curva-saida); }
+.icone-bolha.estavel { stroke: var(--cor-variacao-estavel-texto); }
+.icone-bolha.apagada { opacity: .12; }
 .bolha.apagada { opacity: .12; }
 .bolha.realce { stroke: var(--cor-texto-primario); stroke-width: 3; }
 .legenda { display: flex; flex-wrap: wrap; gap: var(--espaco-4); padding: var(--espaco-3) var(--espaco-2) 0; margin-top: var(--espaco-3); border-top: 1px solid var(--cor-borda-padrao); font-size: var(--tipo-rotulo-font-size); }

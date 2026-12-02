@@ -1,3 +1,4 @@
+import { I as ICONES, GRUPO, PROPRIO } from "./icones.js";
 // Mapa das Profissões — site estático. Rotas: #/ (mapa), #/lista, #/p/<COD>, #/metodo.
 const $ = (sel, el = document) => el.querySelector(sel);
 const main = $("#conteudo");
@@ -100,6 +101,7 @@ function telaMapa() {
           <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--cor-variacao-cresceu-grafico)"/></svg>Cresceu</span>
           <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--cor-variacao-encolheu-grafico)"/></svg>Encolheu</span>
           <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="var(--cor-fundo-superficie)" stroke="var(--cor-variacao-estavel-grafico)" stroke-width="2"/></svg>Estável (o intervalo de 95% cruza o zero)</span>
+          <span class="meta">Ícone dentro da bolha: tipo de trabalho (grande grupo da COD ou a própria profissão); ao ampliar, aparece em todas.</span>
           <a href="#/lista" style="margin-left:auto">Prefere tabela? Ver a lista</a>
         </div>
       </figure>
@@ -172,7 +174,14 @@ function desenharGrafico() {
     if (z && !(dentro(p.expo, x0, x1) && dentro(T(yv), yLo, yHi))) continue;
     visiveis.push(p);
     const apagada = estado.filtro !== "todas" && p.estado !== estado.filtro;
-    s += `<circle class="bolha ${p.estado}${apagada ? " apagada" : ""}${p.cod === estado.sel ? " realce" : ""}" data-cod="${p.cod}" cx="${X(p.expo).toFixed(1)}" cy="${Y(yv).toFixed(1)}" r="${raio(p).toFixed(1)}"/>`;
+    const cx = X(p.expo), cy = Y(yv), r = raio(p);
+    s += `<circle class="bolha ${p.estado}${apagada ? " apagada" : ""}${p.cod === estado.sel ? " realce" : ""}" data-cod="${p.cod}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"/>`;
+    // marcas (board Marcas, v1.1): visão inteira só as destacadas com ícone próprio (B); ampliado, todas com o do grupo ou o próprio (A)
+    const nomeIcone = z ? (PROPRIO[p.cod]?.[0] ?? GRUPO[p.cod[0]]) : ROTULADAS.includes(p.cod) ? PROPRIO[p.cod]?.[0] : null;
+    if (nomeIcone && r >= 6.5) {
+      const tam = r * 1.25;
+      s += `<g class="icone-bolha ${p.estado}${apagada ? " apagada" : ""}" transform="translate(${(cx - tam / 2).toFixed(1)} ${(cy - tam / 2).toFixed(1)}) scale(${(tam / 24).toFixed(3)})" stroke-width="${r < 10 ? 2.6 : 2.2}">${ICONES[nomeIcone]}</g>`;
+    }
   }
   s += `</g><rect id="selecao" class="selecao" x="0" y="0" width="0" height="0" visibility="hidden"/>`;
   s += `<path class="eixo" d="M${m.e} ${H - m.b}H${W - m.d}M${m.e} ${m.t}V${H - m.b}"/>`;
