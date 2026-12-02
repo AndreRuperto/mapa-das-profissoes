@@ -17,6 +17,7 @@
 - Tarefas da OIT aparecem em inglês no site (a prancha mostrava tradução feita à mão só para 2512).
 
 ## Próximos passos
+- [ ] Decidir as marcas do gráfico (board **Marcas** na prancha, v1.1): proposta B na visão inteira + A no zoom; depois portar os ícones de `docs/design/gerar-marcas.mjs` para `site/app.js`
 - [x] Deploy no GitHub Pages e repo público (02/12/2026)
 - [ ] GitHub Actions com os testes que não dependem dos brutos (marcar os de SIDRA para pular sem os parquet)
 - [ ] Script de download dos brutos (`pipeline/baixar.py`)

@@ -111,6 +111,8 @@ pares.push(
 );
 for (const e of ["cresceu", "encolheu", "estavel", "sem-dado"]) pares.push([`cor.variacao.${e}.texto`, `cor.variacao.${e}.fundo`], [`cor.variacao.${e}.texto`, "cor.fundo.superficie"], [`cor.variacao.${e}.borda`, `cor.variacao.${e}.fundo`, 1.3]);
 for (const e of ["cresceu", "encolheu"]) pares.push([`cor.variacao.${e}.grafico`, "cor.fundo.superficie", 3]);
+// ícone dentro da bolha (proposta Marcas, v1.1)
+for (const e of ["cresceu", "encolheu"]) pares.push(["cor.texto.na-acao", `cor.variacao.${e}.grafico`, 3]);
 for (const e of ["nao-exposta", "minima", "g1", "g2", "g3", "g4"]) pares.push([`cor.exposicao.${e}.texto`, `cor.exposicao.${e}.fundo`]);
 for (const e of ["g2", "g3", "g4"]) pares.push([`cor.exposicao.${e}.grafico`, "cor.fundo.superficie", 3]);
 
