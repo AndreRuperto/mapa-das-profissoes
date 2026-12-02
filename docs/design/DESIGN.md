@@ -274,4 +274,4 @@ alternativa em tabela (a mesma informação, pesquisável e ordenável) e resumo
 - v1.0 · 02/12/2026 · Rota Carteira de Trabalho, rampas `carteira`, `papel`, `capa`, `carimbo`, `ocre`;
   prancha essencial (link na seção abaixo quando publicada).
 
-Prancha: (a publicar)
+Prancha: https://claude.ai/artifact/7oahmbDwbnLSPkhU4KsJp7 (cópia local em `C:/projetos/pranchas/Mapa das Profissões - Identidade e sistema de design`)

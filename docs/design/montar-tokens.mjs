@@ -103,7 +103,7 @@ const pares = [];
 for (const f of fundos) pares.push(["cor.texto.primario", `cor.fundo.${f}`], ["cor.texto.secundario", `cor.fundo.${f}`], ["cor.texto.link", `cor.fundo.${f}`], ["cor.acao.foco", `cor.fundo.${f}`, 3]);
 pares.push(
   ["cor.texto.primario", "cor.fundo.pressionado"],
-  ["cor.texto.marca", "cor.fundo.base"], ["cor.texto.marca", "cor.fundo.superficie"],
+  ["cor.texto.marca", "cor.fundo.base"], ["cor.texto.marca", "cor.fundo.superficie"], ["cor.texto.marca", "cor.fundo.hover"], ["cor.texto.marca", "cor.fundo.selecionado"],
   ["cor.texto.na-acao", "cor.acao.primaria"], ["cor.texto.na-acao", "cor.acao.primaria-hover"], ["cor.texto.na-acao", "cor.acao.primaria-pressionada"], ["cor.texto.na-acao", "cor.acao.destrutiva"],
   ["cor.texto.desabilitado", "cor.fundo.sutil", 3], ["cor.borda.forte", "cor.fundo.superficie", 3], ["cor.borda.forte", "cor.fundo.base", 3],
   ["cor.carimbo.tinta", "cor.fundo.base"], ["cor.carimbo.tinta", "cor.fundo.superficie"], ["cor.carimbo.borda", "cor.fundo.base", 3],
