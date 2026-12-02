@@ -1,0 +1,71 @@
+{
+  "trimestre_atual": "2º trimestre de 2026",
+  "trimestre_antes": "3º trimestre de 2022",
+  "ocupados_atual": 103057247.84636,
+  "ocupados_antes": 97435208.41805424,
+  "amostra_atual": 236100,
+  "renda_mediana_brasil": 2200.0,
+  "pct_informal_brasil": 0.37434631931888923,
+  "ocupacoes_cod": 431,
+  "ocupacoes_publicadas": 244,
+  "cobertura_publicadas": 0.963358346129323,
+  "exposicao_media_ponderada": 0.27592328312825126,
+  "trabalhadores_por_gradiente": {
+    "Not Exposed": 53859813.650961764,
+    "Minimal Exposure": 15504656.41962497,
+    "Exposed: Gradient 2": 10326706.79582702,
+    "Exposed: Gradient 1": 9055002.79051518,
+    "Exposed: Gradient 4": 4989032.361697891,
+    "Exposed: Gradient 3": 4564307.25878407,
+    "(média do subgrupo)": 981540.5644982199
+  },
+  "correlacao_oit_anthropic_spearman": 0.7434359041349884,
+  "correlacao_exposicao_variacao_spearman": 0.23252837912550844,
+  "correlacao_exposicao_renda_spearman": 0.4140389984643117,
+  "por_faixa": [
+    {
+      "faixa": "baixa (<0,25)",
+      "ocupacoes": 120,
+      "trabalhadores": 54683403.703336224,
+      "trabalhadores_2022": 53109344.73213371,
+      "renda_mediana_media": 2000.0,
+      "pct_superior": 0.1558645740424325,
+      "variacao": 0.029638079308670795
+    },
+    {
+      "faixa": "média (0,25-0,40)",
+      "ocupacoes": 76,
+      "trabalhadores": 24590832.67514454,
+      "trabalhadores_2022": 21818081.31671565,
+      "renda_mediana_media": 4000.0,
+      "pct_superior": 0.5141873469553315,
+      "variacao": 0.12708502265524957
+    },
+    {
+      "faixa": "alta (0,40-0,50)",
+      "ocupacoes": 27,
+      "trabalhadores": 10626996.991487259,
+      "trabalhadores_2022": 9986578.63111726,
+      "renda_mediana_media": 3000.0,
+      "pct_superior": 0.4440151284215499,
+      "variacao": 0.06412790446314753
+    },
+    {
+      "faixa": "muito alta (≥0,50)",
+      "ocupacoes": 21,
+      "trabalhadores": 9379826.471941091,
+      "trabalhadores_2022": 8582342.6880726,
+      "renda_mediana_media": 3000.0,
+      "pct_superior": 0.5101406736339689,
+      "variacao": 0.09292145662941231
+    }
+  ],
+  "nota_oit_divergente": "7126 (encanadores): média publicada 0,18; recalculada das tarefas 0,15. Usado o valor publicado.",
+  "ligacoes": {
+    "ajuste": 522788.79675973003,
+    "direto": 101086190.75164218,
+    "sem nota": 330544.67235015,
+    "subgrupo": 1105791.7457649498
+  },
+  "n_minimo": 100
+}

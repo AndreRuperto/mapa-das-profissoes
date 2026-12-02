@@ -1,0 +1,7 @@
+cod,isco,motivo
+0411,5412,"Oficiais de polícia militar: a COD separa a PM das forças armadas; a função é policial, então usa a nota de Police Officers (5412)"
+0412,5412,"Graduados e praças da polícia militar: idem, Police Officers (5412)"
+0511,5411,"Oficiais de bombeiro militar: a função é de bombeiro, então usa Firefighters (5411)"
+0512,5411,"Graduados e praças do corpo de bombeiros: idem, Firefighters (5411)"
+0110,,"Oficiais das forças armadas: a OIT não pontua forças armadas; fica de fora"
+0210,,"Graduados e praças das forças armadas: idem; fica de fora"

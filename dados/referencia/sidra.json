@@ -1,0 +1,9 @@
+{
+  "_fonte": "API SIDRA/IBGE, consultada em 02/12/2026",
+  "_urls": [
+    "https://apisidra.ibge.gov.br/values/t/4093/n1/all/v/4090/p/202602,202203/c2/6794",
+    "https://apisidra.ibge.gov.br/values/t/8529/n1/all/v/12466/p/202602,202203"
+  ],
+  "2026t2": {"ocupados_mil": 103057, "taxa_informalidade_pct": 37.4},
+  "2022t3": {"ocupados_mil": 97435, "taxa_informalidade_pct": 39.5}
+}

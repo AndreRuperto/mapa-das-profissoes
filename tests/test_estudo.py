@@ -1,0 +1,81 @@
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "pipeline"))
+import estudo  # noqa: E402
+
+
+def test_mediana_ponderada():
+    assert estudo.mediana_ponderada(np.array([1.0, 2.0, 3.0]), np.array([1.0, 1.0, 1.0])) == 2.0
+    # O peso grande puxa a mediana.
+    assert estudo.mediana_ponderada(np.array([1.0, 2.0, 3.0]), np.array([1.0, 1.0, 10.0])) == 3.0
+    assert np.isnan(estudo.mediana_ponderada(np.array([]), np.array([])))
+
+
+def test_variancia_total_um_estrato():
+    # Um estrato com duas UPAs de totais 2 e 4: n/(n-1) * soma dos desvios² = 2 * (1 + 1) = 4.
+    df = pd.DataFrame({"estrato": ["A"] * 3, "upa": ["u1", "u2", "u2"], "peso": [2.0, 2.0, 2.0]})
+    assert estudo.variancia_total(df, np.array([1.0, 1.0, 1.0])) == pytest.approx(4.0)
+
+
+def test_variancia_total_estrato_com_uma_upa_nao_contribui():
+    df = pd.DataFrame({"estrato": ["A", "B", "B"], "upa": ["u1", "u2", "u3"], "peso": [5.0, 1.0, 3.0]})
+    assert estudo.variancia_total(df, np.ones(3)) == pytest.approx(2 * 2.0)
+
+
+def test_informalidade_conceito_ibge():
+    df = pd.DataFrame(
+        {
+            "posicao": ["1", "2", "4", "6", "7", "8", "9", "9", "10"],
+            "cnpj": [None, None, None, None, None, "1", "1", "2", None],
+        }
+    )
+    # setor público sem carteira (6) não é informal; conta própria só é informal sem CNPJ.
+    assert estudo.informal(df).tolist() == [False, True, True, False, False, False, False, True, True]
+
+
+def test_ponte_cod_isco():
+    oit = pd.DataFrame({"isco": ["2512", "2511", "5412", "5411"]})
+    cod = pd.DataFrame({"cod": ["2512", "2519", "0412", "0110", "9999"]})
+    p = estudo.ponte_cod_isco(cod, oit).set_index("cod")
+    assert p.loc["2512"].tolist() == ["2512", "direto"]
+    assert p.loc["2519"].tolist() == ["251", "subgrupo"]
+    assert p.loc["0412"].tolist() == ["5412", "ajuste"]
+    assert p.loc["0110", "ligacao"] == "sem nota"
+    assert p.loc["9999", "ligacao"] == "sem nota"
+
+
+INTER = RAIZ / "dados" / "intermediarios"
+
+
+@pytest.mark.skipif(not (INTER / "pnad_2026t2.parquet").exists(), reason="microdados não processados")
+@pytest.mark.parametrize("trimestre", ["2026t2", "2022t3"])
+def test_confere_com_sidra(trimestre):
+    ref = json.loads((RAIZ / "dados" / "referencia" / "sidra.json").read_text("utf-8"))[trimestre]
+    df = pd.read_parquet(INTER / f"pnad_{trimestre}.parquet")
+    df["posicao"] = df["posicao"].str.strip().str.lstrip("0")
+    assert df["peso"].sum() / 1e3 == pytest.approx(ref["ocupados_mil"], abs=1)
+    taxa = 100 * np.average(estudo.informal(df), weights=df["peso"])
+    assert taxa == pytest.approx(ref["taxa_informalidade_pct"], abs=0.05)
+
+
+FINAL = RAIZ / "dados" / "final" / "profissoes.csv"
+
+
+@pytest.mark.skipif(not FINAL.exists(), reason="estudo não gerado")
+def test_saida_final_coerente():
+    t = pd.read_csv(FINAL, dtype={"cod": str})
+    pub = t[t["publicavel"]]
+    assert (pub["amostra"] >= estudo.N_MINIMO).all()
+    assert pub["oit_media"].between(0, 1).all()
+    assert pub["cod"].is_unique
+    assert pub["rotulo"].dropna().is_unique
+    assert (pub["variacao_ic95_min"] <= pub["variacao"]).all() and (pub["variacao"] <= pub["variacao_ic95_max"]).all()
+    # Cobertura: as ocupações publicadas somam a maior parte dos ocupados.
+    assert pub["trabalhadores"].sum() / t["trabalhadores"].sum() > 0.9
