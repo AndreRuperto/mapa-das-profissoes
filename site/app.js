@@ -39,7 +39,7 @@ function chipGrad(p) {
 
 // ---------- dados ----------
 let P = [], POUCOS = [], R = null, PORCOD = new Map();
-const estado = { filtro: "todas", eixoY: "renda", sel: "2512", busca: "", filtroLista: "todas", ordem: "trab" };
+const estado = { zoom: null, filtro: "todas", eixoY: "renda", sel: "2512", busca: "", filtroLista: "todas", ordem: "trab" };
 
 async function carregar() {
   const [p, poucos, r] = await Promise.all(["dados/profissoes.json", "dados/poucos.json", "dados/resumo.json"].map((u) => fetch(u).then((x) => x.json())));
@@ -86,9 +86,13 @@ function telaMapa() {
     <div class="mapa-grade">
       <figure class="grafico folha">
         <figcaption class="meta" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center">
-          <span>Tamanho da bolha = número de trabalhadores. Passe o mouse ou toque para ver; clique para escolher.</span>
+          <span>Tamanho da bolha = número de trabalhadores. Passe o mouse ou toque para ver; clique para escolher. Arraste no gráfico para ampliar uma região.</span>
           <span class="filtros" role="radiogroup" aria-label="Eixo vertical" id="eixos">
             ${[["renda", "Renda"], ["var", "Variação desde 2022"]].map(([v, t]) => `<button type="button" role="radio" class="filtro" data-v="${v}" aria-checked="${estado.eixoY === v}" style="min-height:36px">${t}</button>`).join("")}
+          </span>
+          <span class="filtros" id="zoom-botoes">
+            <button type="button" class="filtro" id="ampliar" aria-pressed="${!!estado.zoom}" style="min-height:36px">${icone('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/>', 16)}Ampliar a parte cheia</button>
+            <button type="button" class="filtro" id="ver-tudo" style="min-height:36px"${estado.zoom ? "" : " hidden"}>Ver tudo</button>
           </span>
         </figcaption>
         <div class="grafico-area" id="area"><div class="dica" id="dica" hidden></div></div>
@@ -115,7 +119,12 @@ function telaMapa() {
     </section>`;
 
   main.querySelectorAll("#filtros .filtro").forEach((b) => b.addEventListener("click", () => { estado.filtro = b.dataset.v; telaMapa(); }));
-  main.querySelectorAll("#eixos .filtro").forEach((b) => b.addEventListener("click", () => { estado.eixoY = b.dataset.v; telaMapa(); }));
+  main.querySelectorAll("#eixos .filtro").forEach((b) => b.addEventListener("click", () => { estado.eixoY = b.dataset.v; estado.zoom = null; telaMapa(); }));
+  $("#ampliar").addEventListener("click", () => {
+    estado.zoom = estado.eixoY === "renda" ? { x0: 0.07, x1: 0.42, y0: Math.log(1100), y1: Math.log(5500) } : { x0: 0.07, x1: 0.42, y0: -0.35, y1: 0.45 };
+    desenharGrafico();
+  });
+  $("#ver-tudo").addEventListener("click", () => { estado.zoom = null; desenharGrafico(); });
   desenharGrafico();
   painel();
 }
@@ -124,38 +133,54 @@ function desenharGrafico() {
   const area = $("#area");
   const W = Math.max(300, area.clientWidth);
   const estreito = W < 560;
-  const H = Math.round(Math.min(560, Math.max(340, W * 0.62)));
-  const m = { e: estreito ? 46 : 64, d: 14, t: 14, b: 44 };
-  const x0 = 0.05, x1 = 0.70;
-  const X = (v) => m.e + ((v - x0) / (x1 - x0)) * (W - m.e - m.d);
+  const H = Math.round(estreito ? Math.max(560, W * 1.6) : Math.min(820, Math.max(460, W * 0.68)));
+  const m = { e: estreito ? 50 : 64, d: 14, t: 14, b: 44 };
   const renda = estado.eixoY === "renda";
-  const [yLo, yHi] = renda ? [Math.log(500), Math.log(20000)] : [-0.5, 1.3];
+  const z = estado.zoom;
+  const x0 = z ? z.x0 : 0.05, x1 = z ? z.x1 : 0.70;
+  const [yLo, yHi] = z ? [z.y0, z.y1] : renda ? [Math.log(500), Math.log(20000)] : [-0.5, 1.3];
+  const X = (v) => m.e + ((v - x0) / (x1 - x0)) * (W - m.e - m.d);
+  const Xinv = (px) => x0 + ((px - m.e) / (W - m.e - m.d)) * (x1 - x0);
+  const T = (v) => (renda ? Math.log(v) : v);
   const Y = (v) => {
-    const t = renda ? Math.log(v) : Math.max(yLo, Math.min(yHi, v));
+    const t = z ? T(v) : renda ? Math.log(v) : Math.max(yLo, Math.min(yHi, v));
     return H - m.b - ((t - yLo) / (yHi - yLo)) * (H - m.t - m.b);
   };
-  const ticksY = renda ? [600, 1000, 2000, 3000, 5000, 8000, 15000] : [-0.4, -0.2, 0, 0.2, 0.5, 1.0];
-  const rotY = (v) => (renda ? (v >= 1000 ? `R$ ${nf(0).format(v / 1000)} mil` : `R$ ${v}`) : varpct(v));
-  const ticksX = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7];
+  const Tinv = (py) => yLo + ((H - m.b - py) / (H - m.t - m.b)) * (yHi - yLo);
+  const dentro = (v, lo, hi) => v >= lo - 1e-9 && v <= hi + 1e-9;
+  const candY = renda ? [500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 15000, 20000] : [-0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.25];
+  let ticksY = candY.filter((v) => dentro(T(v), yLo, yHi));
+  while (ticksY.length > (estreito ? 9 : 10)) ticksY = ticksY.filter((_, i) => i % 2 === 0);
+  const rotY = (v) => (renda ? (v >= 1000 ? `R$ ${nf(v % 1000 ? 1 : 0).format(v / 1000)} mil` : `R$ ${v}`) : varpct(v));
+  const passoX = x1 - x0 > 0.4 ? 0.1 : 0.05;
+  const ticksX = [];
+  for (let v = Math.ceil(x0 / passoX - 1e-9) * passoX; v <= x1 + 1e-9; v += passoX) ticksX.push(Math.round(v * 100) / 100);
   const maxT = Math.max(...P.map((p) => p.trab));
-  const rMax = estreito ? 17 : Math.min(26, W / 38);
+  const rMax = (estreito ? 13 : Math.min(20, W / 55)) * (z ? 1.25 : 1);
   const raio = (p) => 2.5 + Math.sqrt(p.trab / maxT) * rMax;
   const ref = renda ? R.renda_mediana_brasil : 0;
   const ordem = [...P].sort((a, b) => b.trab - a.trab); // grandes atrás
 
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Gráfico de bolhas: exposição à IA no eixo horizontal, ${renda ? "renda mediana" : "variação de trabalhadores desde 2022"} no vertical. A lista completa está na página Todas as profissões.">`;
   ticksY.forEach((v) => { s += `<path class="grade" d="M${m.e} ${Y(v)}H${W - m.d}"/><text class="rot-eixo" x="${m.e - 6}" y="${Y(v) + 4}" text-anchor="end">${rotY(v)}</text>`; });
-  ticksX.forEach((v) => { s += `<path class="grade" d="M${X(v)} ${m.t}V${H - m.b}"/><text class="rot-eixo" x="${X(v)}" y="${H - m.b + 16}" text-anchor="middle">${nf(1).format(v)}</text>`; });
+  ticksX.forEach((v) => { s += `<path class="grade" d="M${X(v)} ${m.t}V${H - m.b}"/><text class="rot-eixo" x="${X(v)}" y="${H - m.b + 16}" text-anchor="middle">${nf(passoX < 0.1 ? 2 : 1).format(v)}</text>`; });
+  s += `<defs><clipPath id="recorte"><rect x="${m.e}" y="${m.t}" width="${W - m.e - m.d}" height="${H - m.t - m.b}"/></clipPath></defs><g clip-path="url(#recorte)">`;
   s += `<path class="mediana" d="M${m.e} ${Y(ref)}H${W - m.d}"/>`;
-  s += `<path class="eixo" d="M${m.e} ${H - m.b}H${W - m.d}M${m.e} ${m.t}V${H - m.b}"/>`;
-  s += `<text class="titulo-eixo" x="${(m.e + W - m.d) / 2}" y="${H - 6}" text-anchor="middle">${estreito ? "Exposição à IA (OIT, 0 a 1) →" : "Exposição à IA generativa → (nota média das tarefas, OIT, 0 a 1)"}</text>`;
+  const visiveis = [];
   for (const p of ordem) {
     const yv = renda ? p.renda : p.var;
+    if (z && !(dentro(p.expo, x0, x1) && dentro(T(yv), yLo, yHi))) continue;
+    visiveis.push(p);
     const apagada = estado.filtro !== "todas" && p.estado !== estado.filtro;
     s += `<circle class="bolha ${p.estado}${apagada ? " apagada" : ""}${p.cod === estado.sel ? " realce" : ""}" data-cod="${p.cod}" cx="${X(p.expo).toFixed(1)}" cy="${Y(yv).toFixed(1)}" r="${raio(p).toFixed(1)}"/>`;
   }
+  s += `</g><rect id="selecao" class="selecao" x="0" y="0" width="0" height="0" visibility="hidden"/>`;
+  s += `<path class="eixo" d="M${m.e} ${H - m.b}H${W - m.d}M${m.e} ${m.t}V${H - m.b}"/>`;
+  s += `<text class="titulo-eixo" x="${(m.e + W - m.d) / 2}" y="${H - 6}" text-anchor="middle">${estreito ? "Exposição à IA (OIT, 0 a 1) →" : "Exposição à IA generativa → (nota média das tarefas, OIT, 0 a 1)"}</text>`;
   // rótulos sem sobreposição: tenta direita, esquerda, acima e abaixo; pula se não couber (o escolhido sempre entra)
-  const rotular = [estado.sel, ...(estreito ? ROTULADAS.slice(0, 7) : ROTULADAS).filter((c) => c !== estado.sel)];
+  // ampliado: rotula também as maiores bolhas visíveis
+  const extras = z ? [...visiveis].sort((a, b) => b.trab - a.trab).slice(0, estreito ? 10 : 24).map((p) => p.cod) : [];
+  const rotular = [...new Set([estado.sel, ...(estreito && !z ? ROTULADAS.slice(0, 7) : ROTULADAS), ...extras])];
   const caixas = [];
   const medY = Y(ref);
   caixas.push({ x: W - m.d - 190, y: medY - 20, w: 190, h: 16 });
@@ -163,6 +188,7 @@ function desenharGrafico() {
   for (const cod of rotular) {
     const p = PORCOD.get(cod);
     if (!p || (estado.filtro !== "todas" && p.estado !== estado.filtro)) continue;
+    if (!dentro(p.expo, x0, x1) || !dentro(T(renda ? p.renda : p.var), yLo, yHi)) continue;
     const cx = X(p.expo), cy = Y(renda ? p.renda : p.var), r = raio(p);
     const w = p.nome.length * 6.8, h = 14;
     const opcoes = [
@@ -176,9 +202,12 @@ function desenharGrafico() {
     const tx = ok.a === "start" ? ok.x : ok.a === "end" ? ok.x + w : ok.x + w / 2;
     s += `<text class="rot-bolha" x="${tx.toFixed(1)}" y="${(ok.y + 11).toFixed(1)}" text-anchor="${ok.a}">${esc(p.nome)}</text>`;
   }
-  s += `<text class="rot-mediana" x="${W - m.d - 4}" y="${Y(ref) - 6}" text-anchor="end">${renda ? `mediana do Brasil, ${reais(ref)}` : "sem variação"}</text>`;
+  if (dentro(T(ref), yLo, yHi)) s += `<text class="rot-mediana" x="${W - m.d - 4}" y="${Y(ref) - 6}" text-anchor="end">${renda ? `mediana do Brasil, ${reais(ref)}` : "sem variação"}</text>`;
   s += "</svg>";
   const dica = $("#dica");
+  const vt = $("#ver-tudo"), amp = $("#ampliar");
+  if (vt) vt.hidden = !z;
+  if (amp) amp.setAttribute("aria-pressed", String(!!z));
   area.innerHTML = s;
   area.appendChild(dica);
 
@@ -198,7 +227,35 @@ function desenharGrafico() {
   };
   svg.addEventListener("pointermove", mostrar);
   svg.addEventListener("pointerleave", () => { dica.hidden = true; });
+  // arrastar com o mouse para ampliar
+  const sel = $("#selecao", svg);
+  let inicio = null, arrastou = false;
+  const ponto = (ev) => { const b = svg.getBoundingClientRect(); return [(ev.clientX - b.left) * (W / b.width), (ev.clientY - b.top) * (H / b.height)]; };
+  svg.addEventListener("pointerdown", (ev) => {
+    if (ev.pointerType !== "mouse" || ev.button !== 0) return;
+    inicio = ponto(ev); arrastou = false;
+  });
+  svg.addEventListener("pointermove", (ev) => {
+    if (!inicio) return;
+    const [px, py] = ponto(ev);
+    if (Math.abs(px - inicio[0]) + Math.abs(py - inicio[1]) < 8) return;
+    arrastou = true; dica.hidden = true;
+    sel.setAttribute("visibility", "visible");
+    sel.setAttribute("x", Math.min(px, inicio[0])); sel.setAttribute("y", Math.min(py, inicio[1]));
+    sel.setAttribute("width", Math.abs(px - inicio[0])); sel.setAttribute("height", Math.abs(py - inicio[1]));
+  });
+  const soltar = (ev) => {
+    if (!inicio) return;
+    const [px, py] = ponto(ev);
+    const [ax, ay] = inicio;
+    inicio = null;
+    if (!arrastou || Math.abs(px - ax) < 20 || Math.abs(py - ay) < 20) { sel.setAttribute("visibility", "hidden"); return; }
+    estado.zoom = { x0: Xinv(Math.min(px, ax)), x1: Xinv(Math.max(px, ax)), y0: Tinv(Math.max(py, ay)), y1: Tinv(Math.min(py, ay)) };
+    desenharGrafico();
+  };
+  svg.addEventListener("pointerup", soltar);
   svg.addEventListener("click", (ev) => {
+    if (arrastou) { arrastou = false; return; }
     const c = ev.target.closest(".bolha");
     if (!c) return;
     estado.sel = c.dataset.cod;
