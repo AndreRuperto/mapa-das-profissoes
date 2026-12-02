@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa das Profissões · imagem do post (1080 × 1350)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Courier+Prime&display=swap">
+<link rel="stylesheet" href="../../site/tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--cor-fundo-sutil); }
+  #post {
+    width: 1080px; height: 1350px; overflow: hidden; padding: 60px 64px 52px;
+    display: flex; flex-direction: column; gap: 22px;
+    background: var(--cor-fundo-base); color: var(--cor-texto-primario); font-family: var(--fonte-texto);
+  }
+  .topo { display: flex; align-items: center; gap: 14px; font-family: var(--fonte-mono); font-size: 22px; letter-spacing: 1px; color: var(--cor-texto-secundario); }
+  h1 { font-family: var(--fonte-display); font-weight: 800; font-size: 70px; line-height: 1.02; letter-spacing: -1.5px; color: var(--cor-texto-marca); }
+  .lide { font-size: 28px; line-height: 1.38; max-width: 920px; }
+  .lide strong { color: var(--cor-variacao-cresceu-texto); }
+  .cartao { background: var(--cor-fundo-superficie); border: 1.5px solid var(--cor-borda-padrao); border-radius: 18px; }
+  .grafico { flex: 1; min-height: 0; padding: 18px 20px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 19px; color: var(--cor-texto-secundario); }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 19px; border: 1.5px solid; }
+  .chip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .c-cresceu { color: var(--cor-variacao-cresceu-texto); background: var(--cor-variacao-cresceu-fundo); border-color: var(--cor-variacao-cresceu-borda); }
+  .c-encolheu { color: var(--cor-variacao-encolheu-texto); background: var(--cor-variacao-encolheu-fundo); border-color: var(--cor-variacao-encolheu-borda); }
+  .c-estavel { color: var(--cor-variacao-estavel-texto); background: var(--cor-variacao-estavel-fundo); border-color: var(--cor-variacao-estavel-borda); }
+  #area { flex: 1; min-height: 0; }
+  #area svg { display: block; width: 100%; height: 100%; }
+  .grade { stroke: var(--cor-grafico-grade); stroke-width: 1; }
+  .zero { stroke: var(--cor-grafico-mediana); stroke-width: 2.5; stroke-dasharray: 7 5; }
+  .rot-eixo { font-size: 17px; fill: var(--cor-texto-secundario); font-variant-numeric: tabular-nums; }
+  .titulo-eixo { font-size: 18px; font-weight: 700; fill: var(--cor-texto-primario); }
+  .rot-zero { font-size: 17px; font-weight: 700; fill: var(--cor-carimbo-tinta); }
+  .rot-bolha { font-size: 18px; font-weight: 700; fill: var(--cor-texto-primario); paint-order: stroke; stroke: var(--cor-fundo-superficie); stroke-width: 4px; stroke-linejoin: round; }
+  .bolha { stroke: var(--cor-grafico-bolha); stroke-width: 1.2; }
+  .bolha.cresceu { fill: var(--cor-variacao-cresceu-grafico); }
+  .bolha.encolheu { fill: var(--cor-variacao-encolheu-grafico); }
+  .bolha.estavel { fill: var(--cor-fundo-superficie); stroke: var(--cor-variacao-estavel-grafico); stroke-width: 2.2; }
+  .icone-bolha { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke: var(--cor-texto-na-acao); }
+  .icone-bolha.estavel { stroke: var(--cor-variacao-estavel-texto); }
+  .faixas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .faixa { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .faixa .rot { font-size: 18px; color: var(--cor-texto-secundario); }
+  .faixa .rot strong { color: var(--cor-texto-primario); }
+  .faixa .num { font-family: var(--fonte-display); font-weight: 800; font-size: 44px; line-height: 1.1; color: var(--cor-variacao-cresceu-texto); font-variant-numeric: tabular-nums; }
+  .faixa .sub { font-size: 17px; color: var(--cor-texto-secundario); }
+  .faixa.destaque { border-color: var(--cor-acao-primaria); box-shadow: 0 0 0 1.5px var(--cor-acao-primaria); }
+  .rodape { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 17px; line-height: 1.4; color: var(--cor-texto-secundario); }
+  .rodape p { max-width: 640px; }
+  .url { font-family: var(--fonte-mono); font-size: 21px; color: var(--cor-texto-marca); font-weight: 700; text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="post">
+  <div class="topo">
+    <svg width="26" height="32" viewBox="0 0 72 88" aria-hidden="true"><rect x="2" y="2" width="68" height="84" rx="6" fill="var(--cor-acao-primaria)"/><circle cx="24" cy="56" r="10" fill="var(--cor-texto-na-acao)"/><circle cx="46" cy="38" r="7" fill="var(--cor-texto-na-acao)"/><circle cx="52" cy="62" r="5" fill="var(--cor-carimbo-borda)"/></svg>
+    MAPA DAS PROFISSÕES · BRASIL, 2022 → 2026
+  </div>
+  <h1>As profissões mais expostas à&nbsp;IA não encolheram</h1>
+  <p class="lide" id="lide"></p>
+  <div class="cartao grafico">
+    <div class="legenda" id="legenda"></div>
+    <div id="area"></div>
+  </div>
+  <div class="faixas" id="faixas"></div>
+  <div class="rodape">
+    <p><strong>Exposição:</strong> nota média das tarefas de cada profissão, de 0 a 1 (OIT, 2025). <strong>Trabalhadores:</strong> PNAD Contínua do IBGE, 3º tri/2022 × 2º tri/2026. "Estável": o intervalo de 95% cruza o zero.</p>
+    <p class="url">andreruperto.github.io/<br>mapa-das-profissoes</p>
+  </div>
+</div>
+<script type="module">
+import { I as ICONES, PROPRIO } from "../../site/icones.js";
+
+const nf = (c = 0) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+const varpct = (v) => { const n = Math.round(v * 100); return `${n > 0 ? "+" : n < 0 ? "−" : ""}${nf(0).format(Math.abs(n))}%`; };
+const milhoes = (n) => `${nf(1).format(n / 1e6)} ${n >= 2e6 ? "milhões" : "milhão"}`;
+const SETA = { cresceu: '<path d="M12 19V5M5 12l7-7 7 7"/>', encolheu: '<path d="M12 5v14M5 12l7 7 7-7"/>', estavel: '<path d="M5 12h14"/>' };
+const ROTULADAS = ["2514", "2512", "2211", "4120", "9111", "8322", "5223", "4110", "2411", "4222", "7112", "6111", "2611"];
+
+await document.fonts.load('700 18px "Atkinson Hyperlegible Next"');
+await document.fonts.ready;
+const [P, R] = await Promise.all(["profissoes", "resumo"].map((n) => fetch(`../../site/dados/${n}.json`).then((r) => r.json())));
+const faixa = (i) => R.por_faixa[i];
+
+document.getElementById("lide").innerHTML =
+  `Desde a chegada do ChatGPT, o número de pessoas nas profissões de exposição muito alta cresceu <strong>${varpct(faixa(3).variacao)}</strong>; nas de exposição baixa, <strong>${varpct(faixa(0).variacao)}</strong>.`;
+
+document.getElementById("legenda").innerHTML =
+  [["cresceu", "Cresceu"], ["encolheu", "Encolheu"], ["estavel", "Estável"]]
+    .map(([k, t]) => `<span class="chip c-${k}"><svg viewBox="0 0 24 24">${SETA[k]}</svg>${t}</span>`).join("") +
+  `<span>Cada bolha é uma das ${P.length} profissões; o tamanho é o número de trabalhadores; a linha tracejada é 0%.</span>`;
+
+const NOMES = ["Baixa", "Média", "Alta", "Muito alta"];
+const LIM = ["< 0,25", "0,25–0,40", "0,40–0,50", "≥ 0,50"];
+document.getElementById("faixas").innerHTML = R.por_faixa.map((f, i) =>
+  `<div class="cartao faixa${i === 3 ? " destaque" : ""}"><span class="rot"><strong>${NOMES[i]}</strong> · ${LIM[i]}</span><span class="num">${varpct(f.variacao)}</span><span class="sub">${milhoes(f.trabalhadores)} de pessoas</span></div>`).join("");
+
+// gráfico: exposição × variação de trabalhadores desde 2022
+const area = document.getElementById("area");
+const W = area.clientWidth, H = area.clientHeight;
+const m = { e: 104, d: 12, t: 14, b: 58 };
+const x0 = 0.05, x1 = 0.70, y0 = -0.42, y1 = 1.30;
+const X = (v) => m.e + ((v - x0) / (x1 - x0)) * (W - m.e - m.d);
+const Y = (v) => H - m.b - ((Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0)) * (H - m.t - m.b);
+const maxT = Math.max(...P.map((p) => p.trab));
+const raio = (p) => 3 + Math.sqrt(p.trab / maxT) * 34;
+let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de bolhas: exposição à IA no eixo horizontal, variação de trabalhadores desde 2022 no vertical">`;
+for (const v of [-0.3, 0, 0.3, 0.6, 0.9, 1.2]) {
+  s += `<line class="${v === 0 ? "zero" : "grade"}" x1="${m.e}" x2="${W - m.d}" y1="${Y(v)}" y2="${Y(v)}"/>`;
+  s += `<text class="rot-eixo" x="${m.e - 10}" y="${Y(v) + 6}" text-anchor="end">${varpct(v)}</text>`;
+}
+for (const v of [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]) {
+  s += `<line class="grade" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/>`;
+  s += `<text class="rot-eixo" x="${X(v)}" y="${H - m.b + 24}" text-anchor="middle">${nf(1).format(v)}</text>`;
+}
+s += `<text class="titulo-eixo" x="${(m.e + W - m.d) / 2}" y="${H - 6}" text-anchor="middle">Exposição à IA generativa → (nota média das tarefas, 0 a 1)</text>`;
+s += `<text class="titulo-eixo" transform="translate(22 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">Trabalhadores desde 2022</text>`;
+
+const ordem = [...P].sort((a, b) => b.trab - a.trab);
+for (const p of ordem) {
+  const cx = X(p.expo), cy = Y(p.var), r = raio(p);
+  s += `<circle class="bolha ${p.estado}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"/>`;
+  const ic = ROTULADAS.includes(p.cod) ? PROPRIO[p.cod]?.[0] : null;
+  if (ic && r >= 8) {
+    const tam = r * 1.25;
+    s += `<g class="icone-bolha ${p.estado}" transform="translate(${(cx - tam / 2).toFixed(1)} ${(cy - tam / 2).toFixed(1)}) scale(${(tam / 24).toFixed(3)})" stroke-width="${r < 12 ? 2.6 : 2.2}">${ICONES[ic]}</g>`;
+  }
+}
+// rótulos sem sobreposição
+const caixas = [];
+const cruza = (c) => c.x < m.e + 2 || c.x + c.w > W - m.d || c.y < m.t || c.y + c.h > H - m.b ||
+  caixas.some((o) => c.x < o.x + o.w && c.x + c.w > o.x && c.y < o.y + o.h && c.y + c.h > o.y);
+const ctx = document.createElement("canvas").getContext("2d");
+ctx.font = `700 18px ${getComputedStyle(document.body).getPropertyValue("--fonte-texto")}`;
+for (const cod of ROTULADAS) {
+  const p = P.find((q) => q.cod === cod);
+  if (!p) continue;
+  const cx = X(p.expo), cy = Y(p.var), r = raio(p);
+  const texto = `${p.nome} ${varpct(p.var)}`;
+  const w = ctx.measureText(texto).width + 4, h = 20;
+  const op = [
+    { x: cx + r + 5, y: cy - h / 2, a: "start" }, { x: cx - r - 5 - w, y: cy - h / 2, a: "end" },
+    { x: cx - w / 2, y: cy - r - h - 3, a: "middle" }, { x: cx - w / 2, y: cy + r + 3, a: "middle" },
+  ].find((o) => !cruza({ ...o, w, h }));
+  if (!op) { console.warn("sem lugar para", p.nome); continue; }
+  caixas.push({ x: op.x, y: op.y, w, h });
+  const tx = op.a === "start" ? op.x : op.a === "end" ? op.x + w : op.x + w / 2;
+  s += `<text class="rot-bolha" x="${tx.toFixed(1)}" y="${(op.y + 15).toFixed(1)}" text-anchor="${op.a}">${texto}</text>`;
+}
+area.innerHTML = s + "</svg>";
+window.pronto = true;
+</script>
+</body>
+</html>

@@ -146,8 +146,8 @@ motion:
 
 ## Overview
 
-**Produto em uma frase:** um mapa das profissões brasileiras que mostra, para cada ocupação, quanto a IA generativa
-consegue fazer das suas tarefas (OIT, 2025), quanto ela paga e quanto cresceu desde que o ChatGPT chegou (PNAD
+**Produto em uma frase:** um mapa das profissões brasileiras que mostra, para cada ocupação, quanto ela está exposta à
+IA generativa (nota média das tarefas, OIT, 2025), quanto ela paga e quanto cresceu desde que o ChatGPT chegou (PNAD
 Contínua, IBGE), com o método aberto.
 
 **Rota: Carteira de Trabalho.** O documento que todo trabalhador brasileiro tem na gaveta vira a interface: o fundo
@@ -157,7 +157,7 @@ do carimbo. Os códigos de ocupação aparecem em fonte de datilografia, como as
 Princípios que decidem empates:
 1. **O dado manda, o enfeite sai.** Nada no gráfico que não seja dado, eixo, rótulo ou fonte.
 2. **Mostrar a incerteza.** Variação sem diferença estatística aparece como "estável", nunca como alta ou queda.
-3. **Exposição não é demissão.** Todo texto diz "a IA consegue fazer X% das tarefas", nunca "a IA vai substituir".
+3. **Exposição não é demissão.** Todo texto diz "exposição 0,53 de 1" (nota média das tarefas), nunca "a IA faz 53% das tarefas" nem "a IA vai substituir".
 4. **Método a um clique.** Cada número leva à fonte, ao período e à regra que o produziu.
 
 Regras duras: componentes só usam `var(--cor-…)` da camada de função; estado sempre com cor + ícone + palavra;
@@ -228,12 +228,12 @@ Fala como quem explica a carteira para um amigo: direto, com o número na frente
 
 | Situação | Assim | Não assim |
 |---|---|---|
-| Achado | "A IA consegue fazer 53% das tarefas de quem desenvolve software. Mesmo assim, a profissão cresceu 67% desde 2022." | "Desenvolvedores estão em risco!" |
+| Achado | "A exposição de quem desenvolve software à IA generativa é 0,53 de 1. Mesmo assim, a profissão cresceu 67% desde 2022." | "Desenvolvedores estão em risco!" |
 | Incerteza | "Estável: a variação cabe na margem de erro da pesquisa." | "Caiu 3%." |
 | Vazio | "Nenhuma profissão com esse nome. Tente 'motorista' ou o código, como 2512." | "Sem resultados." |
 | Sem dado | "Amostra pequena (menos de 100 entrevistas): não publicamos o número." | "0" ou "—" sem explicação |
 
-Escrita pt-BR: R$ 8.000 · 53% · 2º trimestre de 2026 · 103,1 milhões. Botões com verbo ("Ver método", "Baixar dados").
+Escrita pt-BR: R$ 8.000 · 0,53 · +67% · 2º trimestre de 2026 · 103,1 milhões. Botões com verbo ("Ver método", "Baixar dados").
 
 ## Components
 
@@ -243,7 +243,7 @@ estados e anatomia na prancha (board `Componentes`).
 
 ## Do's and Don'ts
 
-- Faça: escreva "consegue fazer X% das tarefas". Não: "vai substituir".
+- Faça: escreva "exposição 0,53 de 1". Não: "faz 53% das tarefas" (a nota é média, não fração de tarefas) nem "vai substituir".
 - Faça: estável quando o intervalo de 95% cruza o zero. Não: pintar de azul uma alta de 2% que pode ser ruído.
 - Faça: a fonte embaixo de todo gráfico, com o trimestre. Não: o gráfico sozinho, sem data.
 
@@ -274,5 +274,6 @@ alternativa em tabela (a mesma informação, pesquisável e ordenável) e resumo
 - v1.0 · 02/12/2026 · Rota Carteira de Trabalho, rampas `carteira`, `papel`, `capa`, `carimbo`, `ocre`;
   prancha essencial (link na seção abaixo quando publicada).
 - v1.1 · 02/12/2026 · Board **Marcas** na prancha, aplicado no site (B na visão inteira, A no zoom; ícones em `site/icones.js`): ícones de traço no lugar das bolhas. Opções A (ícone do grande grupo da COD em toda bolha), B (ícone próprio só nas 13 destacadas) e C (pictograma solto, descartada: a área deixa de medir trabalhadores e "estável" some). Proposta: B na visão inteira e A no zoom. Regras: sem ícone abaixo de 6,5 px de raio; ícone a 125% do raio, no máximo 60% do diâmetro; ícone claro (`cor.texto.na-acao`) sobre cresceu 9,05:1 e sobre encolheu 4,6:1. Sem logos de conselhos ou empresas.
+- v1.2 · 02/12/2026 · Texto de exposição igual ao do site em todos os boards: "exposição 0,53 de 1" (nota média das tarefas), não "faz 53% das tarefas"; eixo da Tela 1 de 0 a 1; "vagas" virou "trabalhadores".
 
 Prancha: https://claude.ai/artifact/7oahmbDwbnLSPkhU4KsJp7 (cópia local em `C:/projetos/pranchas/Mapa das Profissões - Identidade e sistema de design`)

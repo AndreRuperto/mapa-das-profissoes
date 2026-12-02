@@ -12,8 +12,8 @@
 ## Estado
 - Funciona: pipeline, testes, site local (`python -m http.server 8737 --directory site`; no Claude, servidor `mapa-das-profissoes` do `C:\projetos\.claude\launch.json`).
 - Gráfico maior, bolhas menores e zoom (botão "Ampliar a parte cheia" e arrastar com o mouse).
-- Não feito: CI de testes, imagem do post, conferência visual da prancha no Chrome.
-- Divergência conhecida: a prancha diz "a IA consegue fazer 53% das tarefas"; o site diz "exposição 0,53 de 1", que é o correto (média das notas, não fração de tarefas). Atualizar o texto da prancha.
+- Não feito: CI de testes, script de download dos brutos.
+- Imagem do post: `docs/post/mapa-das-profissoes-linkedin.png` (1080×1350), gerada por `python pipeline/post.py` a partir de `docs/post/post.html` (mesmos tokens, ícones e dados do site).
 - Tarefas da OIT aparecem em inglês no site (a prancha mostrava tradução feita à mão só para 2512).
 
 ## Próximos passos
@@ -21,8 +21,9 @@
 - [x] Deploy no GitHub Pages e repo público (02/12/2026)
 - [ ] GitHub Actions com os testes que não dependem dos brutos (marcar os de SIDRA para pular sem os parquet)
 - [ ] Script de download dos brutos (`pipeline/baixar.py`)
-- [ ] Ajustar o texto da prancha ("exposição 0,53 de 1") e conferir no Chrome (Fill, Play nas 3 telas)
-- [ ] Imagem 1080×1350 para o post do LinkedIn
+- [x] Texto da prancha igual ao do site ("exposição 0,53 de 1"), v1.2, conferido no Chrome
+- [x] Imagem 1080×1350 para o post do LinkedIn (`pipeline/post.py`)
+- [ ] Escrever o texto do post e publicar (o André publica)
 - [ ] Apagar a branch `wip/2026-12-02-mapa-profissoes` no GitHub (já está toda na `master`)
 
 ## Decisões
