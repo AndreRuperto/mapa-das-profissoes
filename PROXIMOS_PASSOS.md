@@ -1,6 +1,6 @@
 # Próximos passos · Mapa das Profissões
 
-**Data:** 02/12/2026 · **Branch:** `wip/2026-12-02-mapa-profissoes` (repo privado AndreRuperto/mapa-das-profissoes)
+**Data:** 02/12/2026 · **Branch:** `master` (repo público AndreRuperto/mapa-das-profissoes) · **Site:** https://andreruperto.github.io/mapa-das-profissoes/
 
 ## O que foi feito
 - Pipeline (`pipeline/pnad.py` → `estudo.py` → `site_dados.py`): PNAD Contínua 3º tri/2022 e 2º tri/2026 × OIT (WP 140, 2025) × Anthropic Economic Index. 244 profissões publicáveis (n ≥ 100, 96% dos ocupados). Totais e informalidade batem com o SIDRA; 8 testes passando.
@@ -11,17 +11,18 @@
 
 ## Estado
 - Funciona: pipeline, testes, site local (`python -m http.server 8737 --directory site`; no Claude, servidor `mapa-das-profissoes` do `C:\projetos\.claude\launch.json`).
-- Não feito: deploy público, CI, repo público, imagem do post, conferência visual da prancha no Chrome.
+- Gráfico maior, bolhas menores e zoom (botão "Ampliar a parte cheia" e arrastar com o mouse).
+- Não feito: CI de testes, imagem do post, conferência visual da prancha no Chrome.
 - Divergência conhecida: a prancha diz "a IA consegue fazer 53% das tarefas"; o site diz "exposição 0,53 de 1", que é o correto (média das notas, não fração de tarefas). Atualizar o texto da prancha.
 - Tarefas da OIT aparecem em inglês no site (a prancha mostrava tradução feita à mão só para 2512).
 
 ## Próximos passos
-- [ ] Deploy estático (GitHub Pages a partir de `site/`) e tornar o repo público (decisão do André)
+- [x] Deploy no GitHub Pages e repo público (02/12/2026)
 - [ ] GitHub Actions com os testes que não dependem dos brutos (marcar os de SIDRA para pular sem os parquet)
 - [ ] Script de download dos brutos (`pipeline/baixar.py`)
 - [ ] Ajustar o texto da prancha ("exposição 0,53 de 1") e conferir no Chrome (Fill, Play nas 3 telas)
 - [ ] Imagem 1080×1350 para o post do LinkedIn
-- [ ] Mergear a branch na `master`
+- [ ] Apagar a branch `wip/2026-12-02-mapa-profissoes` no GitHub (já está toda na `master`)
 
 ## Decisões
 - 2022t3 como "antes do ChatGPT"; N mínimo 100; estável quando IC 95% cruza zero.

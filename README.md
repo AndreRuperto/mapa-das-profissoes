@@ -6,6 +6,8 @@ trabalhadores e a cor pela variação de empregos desde o 3º trimestre de 2022,
 Todos os números saem dos microdados da PNAD Contínua do IBGE, com erro amostral calculado pelo desenho
 da pesquisa.
 
+**Site:** https://andreruperto.github.io/mapa-das-profissoes/
+
 ## O que os dados dizem
 
 - **As profissões mais expostas não encolheram.** As de exposição muito alta (nota ≥ 0,50) somaram **+9%**
@@ -25,8 +27,9 @@ Os limites estão em [docs/METODO.md](docs/METODO.md#limites).
 
 ## O site
 
-Estático, sem dependências: `site/` (HTML, CSS e um `app.js`). Telas: o mapa (com eixo vertical de renda
-ou de variação), a lista com busca e ordenação, a ficha de cada profissão (renda, informalidade,
+Estático, sem dependências: `site/` (HTML, CSS e um `app.js`). Publicado no GitHub Pages a cada push na `master` que mexe em `site/`
+(`.github/workflows/pages.yml`). Telas: o mapa (com eixo vertical de renda ou de variação e zoom por botão
+ou arrastando o mouse), a lista com busca e ordenação, a ficha de cada profissão (renda, informalidade,
 escolaridade, variação com intervalo de confiança, nota de cada tarefa na OIT, segunda medida da
 Anthropic) e a página de método.
 
