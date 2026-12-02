@@ -230,9 +230,12 @@ function desenharGrafico() {
     const caixa = area.getBoundingClientRect();
     const px = (ev.clientX ?? caixa.left + Number(c.getAttribute("cx"))) - caixa.left;
     const py = (ev.clientY ?? caixa.top + Number(c.getAttribute("cy"))) - caixa.top;
-    const larg = dica.offsetWidth;
+    const larg = dica.offsetWidth, alt = dica.offsetHeight;
     dica.style.left = `${Math.min(Math.max(4, px + 12), caixa.width - larg - 4)}px`;
-    dica.style.top = `${Math.max(4, py - dica.offsetHeight - 12)}px`;
+    // acima do cursor; se ali estiver fora da tela (gráfico rolado) ou fora da área, vai para baixo do cursor
+    const topoNaTela = caixa.top + py - alt - 12;
+    const cabeAcima = topoNaTela >= 4 && py - alt - 12 >= 4;
+    dica.style.top = `${cabeAcima ? py - alt - 12 : Math.min(py + 20, caixa.height - alt - 4)}px`;
   };
   svg.addEventListener("pointermove", mostrar);
   svg.addEventListener("pointerleave", () => { dica.hidden = true; });
