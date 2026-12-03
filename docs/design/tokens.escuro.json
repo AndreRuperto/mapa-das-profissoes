@@ -1,0 +1,267 @@
+{
+  "$description": "Mapa das Profissões no escuro: a carteira à noite. Só a camada de função muda.",
+  "cor": {
+    "$type": "color",
+    "fundo": {
+      "base": {
+        "$value": "{escala.carteira-escuro.1}"
+      },
+      "superficie": {
+        "$value": "{escala.carteira-escuro.2}"
+      },
+      "sutil": {
+        "$value": "{escala.carteira-escuro.3}"
+      },
+      "hover": {
+        "$value": "{escala.carteira-escuro.4}"
+      },
+      "pressionado": {
+        "$value": "{escala.carteira-escuro.5}"
+      },
+      "selecionado": {
+        "$value": "{escala.capa-escuro.4}"
+      }
+    },
+    "texto": {
+      "primario": {
+        "$value": "{escala.carteira-escuro.12}"
+      },
+      "secundario": {
+        "$value": "{escala.carteira-escuro.11}"
+      },
+      "desabilitado": {
+        "$value": "{escala.carteira-escuro.9}"
+      },
+      "na-acao": {
+        "$value": "{escala.papel.1}"
+      },
+      "link": {
+        "$value": "{escala.capa-escuro.11}"
+      },
+      "marca": {
+        "$value": "{escala.capa-escuro.11}"
+      }
+    },
+    "borda": {
+      "padrao": {
+        "$value": "{escala.carteira-escuro.6}"
+      },
+      "interativa": {
+        "$value": "{escala.carteira-escuro.7}"
+      },
+      "forte": {
+        "$value": "{escala.carteira-escuro.8}"
+      }
+    },
+    "acao": {
+      "primaria": {
+        "$value": "{escala.capa-escuro.9}"
+      },
+      "primaria-hover": {
+        "$value": "{escala.capa-escuro.10}"
+      },
+      "primaria-pressionada": {
+        "$value": "{escala.capa.9}"
+      },
+      "foco": {
+        "$value": "{escala.capa-escuro.11}"
+      },
+      "destrutiva": {
+        "$value": "{escala.carimbo-escuro.10}"
+      }
+    },
+    "carimbo": {
+      "tinta": {
+        "$value": "{escala.carimbo-escuro.11}"
+      },
+      "borda": {
+        "$value": "{escala.carimbo-escuro.9}"
+      }
+    },
+    "variacao": {
+      "cresceu": {
+        "texto": {
+          "$value": "{escala.capa-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.capa-escuro.3}"
+        },
+        "borda": {
+          "$value": "{escala.capa-escuro.7}"
+        },
+        "grafico": {
+          "$value": "{escala.capa-escuro.9}"
+        }
+      },
+      "encolheu": {
+        "texto": {
+          "$value": "{escala.carimbo-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.carimbo-escuro.3}"
+        },
+        "borda": {
+          "$value": "{escala.carimbo-escuro.7}"
+        },
+        "grafico": {
+          "$value": "{escala.carimbo-escuro.9}"
+        }
+      },
+      "estavel": {
+        "texto": {
+          "$value": "{escala.carteira-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.carteira-escuro.3}"
+        },
+        "borda": {
+          "$value": "{escala.carteira-escuro.7}"
+        },
+        "grafico": {
+          "$value": "{escala.carteira-escuro.9}"
+        }
+      },
+      "sem-dado": {
+        "texto": {
+          "$value": "{escala.carteira-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.carteira-escuro.2}"
+        },
+        "borda": {
+          "$value": "{escala.carteira-escuro.7}"
+        },
+        "grafico": {
+          "$value": "{escala.carteira-escuro.7}"
+        }
+      }
+    },
+    "exposicao": {
+      "nao-exposta": {
+        "texto": {
+          "$value": "{escala.carteira-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.carteira-escuro.3}"
+        },
+        "grafico": {
+          "$value": "{escala.carteira-escuro.7}"
+        }
+      },
+      "minima": {
+        "texto": {
+          "$value": "{escala.ocre-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.ocre-escuro.2}"
+        },
+        "grafico": {
+          "$value": "{escala.ocre-escuro.6}"
+        }
+      },
+      "g1": {
+        "texto": {
+          "$value": "{escala.ocre-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.ocre-escuro.3}"
+        },
+        "grafico": {
+          "$value": "{escala.ocre-escuro.7}"
+        }
+      },
+      "g2": {
+        "texto": {
+          "$value": "{escala.ocre-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.ocre-escuro.3}"
+        },
+        "grafico": {
+          "$value": "{escala.ocre-escuro.9}"
+        }
+      },
+      "g3": {
+        "texto": {
+          "$value": "{escala.ocre-escuro.12}"
+        },
+        "fundo": {
+          "$value": "{escala.ocre-escuro.5}"
+        },
+        "grafico": {
+          "$value": "{escala.ocre-escuro.11}"
+        }
+      },
+      "g4": {
+        "texto": {
+          "$value": "{escala.ocre-escuro.12}"
+        },
+        "fundo": {
+          "$value": "{escala.ocre-escuro.5}"
+        },
+        "grafico": {
+          "$value": "{escala.ocre-escuro.12}"
+        }
+      }
+    },
+    "grafico": {
+      "eixo": {
+        "$value": "{escala.carteira-escuro.11}"
+      },
+      "grade": {
+        "$value": "{escala.carteira-escuro.5}"
+      },
+      "mediana": {
+        "$value": "{escala.carimbo-escuro.9}"
+      },
+      "bolha": {
+        "$value": "{escala.carteira-escuro.2}"
+      }
+    }
+  },
+  "sombra": {
+    "$type": "shadow",
+    "folha": {
+      "$value": {
+        "color": "#00000040",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "dica": {
+      "$value": {
+        "color": "#00000099",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -6,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

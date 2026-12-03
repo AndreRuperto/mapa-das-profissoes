@@ -116,6 +116,38 @@ for (const e of ["cresceu", "encolheu"]) pares.push(["cor.texto.na-acao", `cor.v
 for (const e of ["nao-exposta", "minima", "g1", "g2", "g3", "g4"]) pares.push([`cor.exposicao.${e}.texto`, `cor.exposicao.${e}.fundo`]);
 for (const e of ["g2", "g3", "g4"]) pares.push([`cor.exposicao.${e}.grafico`, "cor.fundo.superficie", 3]);
 
+// ---------- tema escuro: a carteira à noite. Só a camada de função muda. ----------
+const c = "carteira-escuro", k = "capa-escuro", v = "carimbo-escuro", o = "ocre-escuro";
+const escuro = {
+  $description: "Mapa das Profissões no escuro: a carteira à noite. Só a camada de função muda.",
+  cor: {
+    $type: "color",
+    fundo: { base: r(`${c}.1`), superficie: r(`${c}.2`), sutil: r(`${c}.3`), hover: r(`${c}.4`), pressionado: r(`${c}.5`), selecionado: r(`${k}.4`) },
+    texto: { primario: r(`${c}.12`), secundario: r(`${c}.11`), desabilitado: r(`${c}.9`), "na-acao": r("papel.1"), link: r(`${k}.11`), marca: r(`${k}.11`) },
+    borda: { padrao: r(`${c}.6`), interativa: r(`${c}.7`), forte: r(`${c}.8`) },
+    acao: { primaria: r(`${k}.9`), "primaria-hover": r(`${k}.10`), "primaria-pressionada": r("capa.9"), foco: r(`${k}.11`), destrutiva: r(`${v}.10`) },
+    carimbo: { tinta: r(`${v}.11`), borda: r(`${v}.9`) },
+    variacao: {
+      cresceu: { texto: r(`${k}.11`), fundo: r(`${k}.3`), borda: r(`${k}.7`), grafico: r(`${k}.9`) },
+      encolheu: { texto: r(`${v}.11`), fundo: r(`${v}.3`), borda: r(`${v}.7`), grafico: r(`${v}.9`) },
+      estavel: { texto: r(`${c}.11`), fundo: r(`${c}.3`), borda: r(`${c}.7`), grafico: r(`${c}.9`) },
+      "sem-dado": { texto: r(`${c}.11`), fundo: r(`${c}.2`), borda: r(`${c}.7`), grafico: r(`${c}.7`) },
+    },
+    // no escuro a escala se inverte: mais exposta = mais clara (mais contraste com o fundo)
+    exposicao: {
+      "nao-exposta": { texto: r(`${c}.11`), fundo: r(`${c}.3`), grafico: r(`${c}.7`) },
+      minima: { texto: r(`${o}.11`), fundo: r(`${o}.2`), grafico: r(`${o}.6`) },
+      g1: { texto: r(`${o}.11`), fundo: r(`${o}.3`), grafico: r(`${o}.7`) },
+      g2: { texto: r(`${o}.11`), fundo: r(`${o}.3`), grafico: r(`${o}.9`) },
+      g3: { texto: r(`${o}.12`), fundo: r(`${o}.5`), grafico: r(`${o}.11`) },
+      g4: { texto: r(`${o}.12`), fundo: r(`${o}.5`), grafico: r(`${o}.12`) },
+    },
+    grafico: { eixo: r(`${c}.11`), grade: r(`${c}.5`), mediana: r(`${v}.9`), bolha: r(`${c}.2`) },
+  },
+  sombra: { $type: "shadow", folha: sombra("#00000040", 1, 2), dica: sombra("#00000099", 8, 24, -6) },
+};
+writeFileSync(new URL("./tokens.escuro.json", import.meta.url), JSON.stringify(escuro, null, 2) + "\n");
+
 t.$extensions = { prancha: { nome: "Mapa das Profissões", contraste: pares } };
 writeFileSync(caminho, JSON.stringify(t, null, 2) + "\n");
 console.log(`tokens.json: ${pares.length} pares de contraste declarados`);
