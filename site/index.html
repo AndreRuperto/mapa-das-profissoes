@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Courier+Prime&display=swap">
+<script>
+  // antes do CSS, para a página não piscar no tema errado; sem escolha salva, vale o do sistema
+  try { const t = localStorage.getItem("mapa:tema"); if (t === "claro" || t === "escuro") document.documentElement.dataset.tema = t; } catch {}
+</script>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -25,6 +29,7 @@
       <a href="#/lista" data-rota="lista">Todas as profissões</a>
       <a href="#/metodo" data-rota="metodo">Método</a>
     </nav>
+    <button type="button" class="tema" id="tema" aria-label="Usar tema escuro" title="Usar tema escuro"></button>
   </div>
 </header>
 <main id="conteudo" class="pagina" tabindex="-1">

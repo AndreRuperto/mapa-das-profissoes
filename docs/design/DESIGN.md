@@ -66,6 +66,66 @@ colors:
   grafico-grade: "#c3d8cb"
   grafico-mediana: "#c76e53"
   grafico-bolha: "#fafdfb"
+  dark:
+    fundo-base: "#111814"
+    fundo-superficie: "#161f1a"
+    fundo-sutil: "#1d2822"
+    fundo-hover: "#232f28"
+    fundo-pressionado: "#28362e"
+    fundo-selecionado: "#1f2c3f"
+    texto-primario: "#e5e9e6"
+    texto-secundario: "#9ea7a2"
+    texto-desabilitado: "#6d7771"
+    texto-link: "#85a6d7"
+    texto-marca: "#85a6d7"
+    borda-padrao: "#314037"
+    borda-interativa: "#3d4e44"
+    borda-forte: "#636b66"
+    acao-primaria: "#4a71aa"
+    acao-primaria-hover: "#3e649c"
+    acao-primaria-pressionada: "#22477d"
+    acao-foco: "#85a6d7"
+    acao-destrutiva: "#b24521"
+    carimbo-tinta: "#e4896c"
+    carimbo-borda: "#c15330"
+    variacao-cresceu-texto: "#85a6d7"
+    variacao-cresceu-fundo: "#1c2534"
+    variacao-cresceu-borda: "#344a6b"
+    variacao-cresceu-grafico: "#4a71aa"
+    variacao-encolheu-texto: "#e4896c"
+    variacao-encolheu-fundo: "#371d14"
+    variacao-encolheu-borda: "#733521"
+    variacao-encolheu-grafico: "#c15330"
+    variacao-estavel-texto: "#9ea7a2"
+    variacao-estavel-fundo: "#1d2822"
+    variacao-estavel-borda: "#3d4e44"
+    variacao-estavel-grafico: "#6d7771"
+    variacao-sem-dado-texto: "#9ea7a2"
+    variacao-sem-dado-fundo: "#161f1a"
+    variacao-sem-dado-borda: "#3d4e44"
+    variacao-sem-dado-grafico: "#3d4e44"
+    exposicao-nao-exposta-texto: "#9ea7a2"
+    exposicao-nao-exposta-fundo: "#1d2822"
+    exposicao-nao-exposta-grafico: "#3d4e44"
+    exposicao-minima-texto: "#c89c5d"
+    exposicao-minima-fundo: "#221b12"
+    exposicao-minima-grafico: "#50360c"
+    exposicao-g1-texto: "#c89c5d"
+    exposicao-g1-fundo: "#2f2210"
+    exposicao-g1-grafico: "#614313"
+    exposicao-g2-texto: "#c89c5d"
+    exposicao-g2-fundo: "#2f2210"
+    exposicao-g2-grafico: "#9f6a00"
+    exposicao-g3-texto: "#f9e5ca"
+    exposicao-g3-fundo: "#432d0b"
+    exposicao-g3-grafico: "#c89c5d"
+    exposicao-g4-texto: "#f9e5ca"
+    exposicao-g4-fundo: "#432d0b"
+    exposicao-g4-grafico: "#f9e5ca"
+    grafico-eixo: "#9ea7a2"
+    grafico-grade: "#28362e"
+    grafico-mediana: "#c15330"
+    grafico-bolha: "#161f1a"
 typography:
   manchete:
     fontFamily: "Bricolage Grotesque"
@@ -181,9 +241,13 @@ nenhum número inventado (exemplos marcados como ilustrativos); nada de verde ×
 | `cor.exposicao.{nao-exposta,minima,g1…g4}` | `carteira` → `ocre` | Gradientes de exposição da OIT, sequenciais por claridade |
 | `cor.grafico.{eixo,grade,mediana,bolha}` | `carteira.11/6`, `carimbo.8`, `papel.1` | Partes do gráfico |
 
-Contraste: os 58 pares usados estão em `$extensions.prancha.contraste` e são medidos pelo `tokens.mjs` (texto
-4,5:1; ícone, foco, borda e marca de gráfico 3:1). Tema único, claro: a peça é feita para circular como imagem
-e ser lida de dia no celular e no LinkedIn; não há uso prolongado que peça escuro.
+Contraste: os 62 pares usados, nos dois temas, estão em `$extensions.prancha.contraste` e são medidos pelo `tokens.mjs` (texto
+4,5:1; ícone, foco, borda e marca de gráfico 3:1). 
+
+**Tema escuro: a carteira à noite.** Verde quase preto no fundo, com azul, vermelhão e ocre clareados. Só a camada de
+função muda (`tokens.escuro.json`, gerado pelo `montar-tokens.mjs`). Na escala de exposição a claridade se inverte:
+mais exposta = mais clara. O site segue o sistema; o botão no topo troca, e escolher o mesmo tema do sistema volta a
+segui-lo. A imagem de post é sempre clara (`data-tema="claro"`).
 
 ## Typography
 
@@ -275,5 +339,6 @@ alternativa em tabela (a mesma informação, pesquisável e ordenável) e resumo
   prancha essencial (link na seção abaixo quando publicada).
 - v1.1 · 02/12/2026 · Board **Marcas** na prancha, aplicado no site (B na visão inteira, A no zoom; ícones em `site/icones.js`): ícones de traço no lugar das bolhas. Opções A (ícone do grande grupo da COD em toda bolha), B (ícone próprio só nas 13 destacadas) e C (pictograma solto, descartada: a área deixa de medir trabalhadores e "estável" some). Proposta: B na visão inteira e A no zoom. Regras: sem ícone abaixo de 6,5 px de raio; ícone a 125% do raio, no máximo 60% do diâmetro; ícone claro (`cor.texto.na-acao`) sobre cresceu 9,05:1 e sobre encolheu 4,6:1. Sem logos de conselhos ou empresas.
 - v1.2 · 02/12/2026 · Texto de exposição igual ao do site em todos os boards: "exposição 0,53 de 1" (nota média das tarefas), não "faz 53% das tarefas"; eixo da Tela 1 de 0 a 1; "vagas" virou "trabalhadores".
+- v1.3 · 02/12/2026 · Tema escuro no site e nos tokens. A tela "O mapa no escuro" está pronta em `docs/design/prancha-pendente/`, ainda não publicada na prancha.
 
 Prancha: https://claude.ai/artifact/7oahmbDwbnLSPkhU4KsJp7 (cópia local em `C:/projetos/pranchas/Mapa das Profissões - Identidade e sistema de design`)

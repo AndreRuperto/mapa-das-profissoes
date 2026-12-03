@@ -19,6 +19,8 @@
 ## Próximos passos
 - [x] Marcas do gráfico (board **Marcas**, v1.1): B na visão inteira + A no zoom, no site (`site/icones.js`)
 - [x] Deploy no GitHub Pages e repo público (02/12/2026)
+- [x] Tema escuro no site (segue o sistema, botão no topo), tokens nos dois temas
+- [ ] Publicar na prancha o tema escuro: os 3 arquivos de `docs/design/prancha-pendente/` (`tokens.css`, `canvas.json`, `MapaEscuro.dc.html`), numa sessão da conta do claude.ai que é dona dela. Depois, atualizar a cópia em `C:/projetos/pranchas` e apagar a pasta
 - [ ] GitHub Actions com os testes que não dependem dos brutos (marcar os de SIDRA para pular sem os parquet)
 - [ ] Script de download dos brutos (`pipeline/baixar.py`)
 - [x] Texto da prancha igual ao do site ("exposição 0,53 de 1"), v1.2, conferido no Chrome

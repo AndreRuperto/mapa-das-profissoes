@@ -38,6 +38,26 @@ function chipGrad(p) {
   return `<span class="chip x-${p.gradiente}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">${barras}</svg>${palavra}</span>`;
 }
 
+// ---------- tema ----------
+// Sem escolha salva, segue o sistema; escolher o mesmo do sistema apaga a escolha e volta a segui-lo.
+const sistemaEscuro = matchMedia("(prefers-color-scheme: dark)");
+const temaAtual = () => document.documentElement.dataset.tema ?? (sistemaEscuro.matches ? "escuro" : "claro");
+function pintarBotaoTema() {
+  const b = $("#tema"), outro = temaAtual() === "escuro" ? "claro" : "escuro";
+  b.innerHTML = icone(outro === "claro" ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>' : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', 20);
+  b.title = `Usar tema ${outro}`;
+  b.setAttribute("aria-label", b.title);
+}
+$("#tema").addEventListener("click", () => {
+  const novo = temaAtual() === "escuro" ? "claro" : "escuro";
+  const igualAoSistema = novo === (sistemaEscuro.matches ? "escuro" : "claro");
+  if (igualAoSistema) delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = novo;
+  try { if (igualAoSistema) localStorage.removeItem("mapa:tema"); else localStorage.setItem("mapa:tema", novo); } catch { /* sem armazenamento: vale só nesta visita */ }
+  pintarBotaoTema();
+});
+sistemaEscuro.addEventListener("change", pintarBotaoTema);
+pintarBotaoTema();
+
 // ---------- dados ----------
 let P = [], POUCOS = [], R = null, PORCOD = new Map();
 const estado = { zoom: null, filtro: "todas", eixoY: "renda", sel: "2512", busca: "", filtroLista: "todas", ordem: "trab" };

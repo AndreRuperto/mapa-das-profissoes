@@ -1,6 +1,8 @@
 /* Mapa das Profissões — estilos do site. Cores, tipos e medidas vêm só de tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+[data-tema="escuro"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { html:not([data-tema="claro"]) { color-scheme: dark; } }
 body {
   margin: 0; background: var(--cor-fundo-base); color: var(--cor-texto-primario);
   font-family: var(--fonte-texto); font-size: var(--tipo-corpo-font-size); line-height: var(--tipo-corpo-line-height);
@@ -20,10 +22,12 @@ a:hover { color: var(--cor-texto-marca); }
 .topo-dentro { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); min-height: 60px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; min-height: var(--alvo-minimo); text-decoration: none; color: var(--cor-texto-marca); font-family: var(--fonte-display); font-weight: 800; font-size: 18px; }
 .marca:hover { color: var(--cor-texto-marca); }
-.nav { display: flex; gap: var(--espaco-1); flex-wrap: wrap; }
+.nav { margin-left: auto; display: flex; gap: var(--espaco-1); flex-wrap: wrap; }
 .nav a { display: inline-flex; align-items: center; min-height: var(--alvo-minimo); padding: 0 var(--espaco-3); border-radius: var(--raio-medio); font-weight: 700; text-decoration: none; color: var(--cor-texto-marca); font-size: var(--tipo-rotulo-font-size); }
 .nav a:hover { background: var(--cor-fundo-hover); }
 .nav a[aria-current="page"] { background: var(--cor-fundo-selecionado); }
+.tema { display: inline-flex; align-items: center; justify-content: center; width: var(--alvo-minimo); height: var(--alvo-minimo); padding: 0; border: 0; border-radius: var(--raio-medio); background: none; color: var(--cor-texto-marca); cursor: pointer; }
+.tema:hover { background: var(--cor-fundo-hover); }
 .pagina { padding-top: var(--espaco-8); padding-bottom: var(--espaco-12); display: flex; flex-direction: column; gap: var(--espaco-8); }
 .rodape { border-top: 1px solid var(--cor-borda-padrao); }
 .rodape-dentro { padding-top: var(--espaco-5); padding-bottom: var(--espaco-8); }
@@ -154,4 +158,4 @@ details.folha summary { cursor: pointer; font-weight: 700; min-height: var(--alv
 .texto-longo table { font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) { .bolha { transition: none; } .carimbo { transform: none; } }
-@media (max-width: 600px) { .topo-dentro { flex-wrap: wrap; padding-top: 4px; padding-bottom: 4px; } .pagina { padding-top: var(--espaco-6); } }
+@media (max-width: 600px) { .nav { order: 3; margin-left: 0; width: 100%; } .topo-dentro { flex-wrap: wrap; row-gap: 0; padding-top: 4px; padding-bottom: 4px; } .pagina { padding-top: var(--espaco-6); } }

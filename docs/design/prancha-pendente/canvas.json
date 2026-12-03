@@ -1,0 +1,141 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Busca.dc.html": {
+      "h": 1200,
+      "is_interactive": true,
+      "title": "Tela 3 · Busca e sem resultado",
+      "w": 390,
+      "x": 940,
+      "y": 6660
+    },
+    "Componentes.dc.html": {
+      "h": 2700,
+      "title": "Componentes · Componentes e padrões",
+      "w": 1440,
+      "x": 1598,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 3464,
+      "title": "Main · Identidade e fundamentos",
+      "w": 1430,
+      "x": 0,
+      "y": 0
+    },
+    "Mapa.dc.html": {
+      "h": 1560,
+      "is_interactive": true,
+      "title": "Tela 1 · O mapa",
+      "w": 390,
+      "x": 1598,
+      "y": 3180
+    },
+    "Ocupacao.dc.html": {
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Tela 2 · A profissão",
+      "w": 390,
+      "x": 2068,
+      "y": 3180
+    },
+    "Marcas.dc.html": {
+      "h": 2700,
+      "title": "Marcas · Ícones no lugar das bolhas",
+      "w": 1440,
+      "x": 3600,
+      "y": 0
+    },
+    "MapaEscuro.dc.html": {
+      "h": 1560,
+      "is_interactive": true,
+      "title": "Tela 1 · O mapa no escuro",
+      "w": 390,
+      "x": 2538,
+      "y": 3180
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-02T16:15:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "fluxo",
+    "premissas",
+    "versoes"
+  ],
+  "notes": {
+    "fluxo": {
+      "fill": "blue",
+      "text": "Fluxo\n\nVerbos da tarefa e a tela onde cada um começa:\n• Ver onde as profissões estão → Tela 1 (O mapa)\n• Entender uma profissão → Tela 2, tocando numa bolha ou numa linha da lista\n• Achar uma profissão pelo nome → Tela 3 (Buscar), pelo campo no topo da Tela 1\n• Conferir de onde vem o número → \"Ver método\", em todas as telas\n\nTela 3 abre já com uma busca sem resultado (estado difícil) e uma linha com amostra pequena (sem dado).",
+      "w": 420,
+      "x": 3018,
+      "y": 3180
+    },
+    "premissas": {
+      "fill": "orange",
+      "text": "Premissas e provisório\n\n• Público: LinkedIn e recrutadores; leitura no celular, de dia. Tema claro por padrão; escuro quando o sistema pede ou a pessoa escolhe.\n• Números das telas são REAIS, do estudo (PNAD 2º tri/2026 × OIT 2025), não ilustrativos.\n• O gráfico da Tela 1 mostra 26 das 244 ocupações publicáveis; o site mostra todas.\n• Marcas (ícones): escolhida B na visão inteira + A no zoom; já no site (site/icones.js).\n• Fica para depois: tema de contraste alto, versão para imagem 1080 × 1350.",
+      "w": 420,
+      "x": 3018,
+      "y": 3820
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Identidade e fundamentos",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Componentes e padrões",
+      "w": 240,
+      "x": 1598,
+      "y": -300
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "Telas no celular",
+      "w": 240,
+      "x": 1598,
+      "y": 2880
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Marcas do gráfico",
+      "w": 240,
+      "x": 3600,
+      "y": -300
+    },
+    "versoes": {
+      "fill": "gray",
+      "text": "Versões\n\nv1.0 · 02/12/2026 · Rota Carteira de Trabalho; rampas carteira, papel, capa, carimbo e ocre; prancha essencial.\nv1.1 · 02/12/2026 · Board Marcas: 3 opções de ícone no lugar das bolhas (A selo do grupo, B selo nas destacadas, C pictograma solto); escolhida B + A no zoom e aplicada no site; 10 ícones de grupo e 23 próprios.\nv1.2 · 02/12/2026 · Texto de exposição igual ao do site (\"exposição 0,53 de 1\", nota média das tarefas) em Main, Componentes e nas 3 telas; \"vagas\" virou \"trabalhadores\".\nv1.3 · 02/12/2026 · Tema escuro (a carteira à noite): rampas escuras, tokens.escuro.json e a tela \"O mapa no escuro\"; no site, botão no topo.",
+      "w": 420,
+      "x": 3018,
+      "y": 4420
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Componentes.dc.html",
+    "Marcas.dc.html",
+    "Mapa.dc.html",
+    "Ocupacao.dc.html",
+    "Busca.dc.html"
+  ],
+  "pages": [],
+  "title": "Mapa das Profissões · Identidade e sistema de design"
+}
