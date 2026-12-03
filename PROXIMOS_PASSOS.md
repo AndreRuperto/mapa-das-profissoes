@@ -17,6 +17,8 @@
 - Tarefas da OIT aparecem em inglês no site (a prancha mostrava tradução feita à mão só para 2512).
 
 ## Próximos passos
+Datas: seção "Com data" do `BACKLOG-PRIORIZADO.md` da auditoria (`C:/projetos/_auditoria-profissional`).
+
 - [x] Marcas do gráfico (board **Marcas**, v1.1): B na visão inteira + A no zoom, no site (`site/icones.js`)
 - [x] Deploy no GitHub Pages e repo público (02/12/2026)
 - [x] Tema escuro no site (segue o sistema, botão no topo), tokens nos dois temas
