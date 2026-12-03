@@ -1,6 +1,6 @@
 # Próximos passos · Mapa das Profissões
 
-**Data:** 02/12/2026 · **Branch:** `master` (repo público AndreRuperto/mapa-das-profissoes) · **Site:** https://andreruperto.github.io/mapa-das-profissoes/
+**Data:** 03/12/2026 · **Branch:** `master` (repo público AndreRuperto/mapa-das-profissoes) · **Site:** https://andreruperto.github.io/mapa-das-profissoes/
 
 ## O que foi feito
 - Pipeline (`pipeline/pnad.py` → `estudo.py` → `site_dados.py`): PNAD Contínua 3º tri/2022 e 2º tri/2026 × OIT (WP 140, 2025) × Anthropic Economic Index. 244 profissões publicáveis (n ≥ 100, 96% dos ocupados). Totais e informalidade batem com o SIDRA; 8 testes passando.
@@ -20,7 +20,7 @@
 - [x] Marcas do gráfico (board **Marcas**, v1.1): B na visão inteira + A no zoom, no site (`site/icones.js`)
 - [x] Deploy no GitHub Pages e repo público (02/12/2026)
 - [x] Tema escuro no site (segue o sistema, botão no topo), tokens nos dois temas
-- [ ] Publicar na prancha o tema escuro: os 3 arquivos de `docs/design/prancha-pendente/` (`tokens.css`, `canvas.json`, `MapaEscuro.dc.html`), numa sessão da conta do claude.ai que é dona dela. Depois, atualizar a cópia em `C:/projetos/pranchas` e apagar a pasta
+- [x] Tema escuro na prancha (tela "O mapa no escuro", v1.3), publicado e conferido no Chrome em 03/12/2026
 - [ ] GitHub Actions com os testes que não dependem dos brutos (marcar os de SIDRA para pular sem os parquet)
 - [ ] Script de download dos brutos (`pipeline/baixar.py`)
 - [x] Texto da prancha igual ao do site ("exposição 0,53 de 1"), v1.2, conferido no Chrome

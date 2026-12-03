@@ -339,6 +339,6 @@ alternativa em tabela (a mesma informação, pesquisável e ordenável) e resumo
   prancha essencial (link na seção abaixo quando publicada).
 - v1.1 · 02/12/2026 · Board **Marcas** na prancha, aplicado no site (B na visão inteira, A no zoom; ícones em `site/icones.js`): ícones de traço no lugar das bolhas. Opções A (ícone do grande grupo da COD em toda bolha), B (ícone próprio só nas 13 destacadas) e C (pictograma solto, descartada: a área deixa de medir trabalhadores e "estável" some). Proposta: B na visão inteira e A no zoom. Regras: sem ícone abaixo de 6,5 px de raio; ícone a 125% do raio, no máximo 60% do diâmetro; ícone claro (`cor.texto.na-acao`) sobre cresceu 9,05:1 e sobre encolheu 4,6:1. Sem logos de conselhos ou empresas.
 - v1.2 · 02/12/2026 · Texto de exposição igual ao do site em todos os boards: "exposição 0,53 de 1" (nota média das tarefas), não "faz 53% das tarefas"; eixo da Tela 1 de 0 a 1; "vagas" virou "trabalhadores".
-- v1.3 · 02/12/2026 · Tema escuro no site e nos tokens. A tela "O mapa no escuro" está pronta em `docs/design/prancha-pendente/`, ainda não publicada na prancha.
+- v1.3 · 02/12/2026 · Tema escuro no site e nos tokens. A tela "O mapa no escuro" está na prancha; na Tela 1, os rótulos do gráfico ficam por cima das bolhas.
 
 Prancha: https://claude.ai/artifact/7oahmbDwbnLSPkhU4KsJp7 (cópia local em `C:/projetos/pranchas/Mapa das Profissões - Identidade e sistema de design`)
