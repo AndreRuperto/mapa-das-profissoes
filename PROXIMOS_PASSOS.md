@@ -12,7 +12,7 @@
 ## Estado
 - Funciona: pipeline, testes, site local (`python -m http.server 8737 --directory site`; no Claude, servidor `mapa-das-profissoes` do `C:\projetos\.claude\launch.json`).
 - Gráfico maior, bolhas menores e zoom (botão "Ampliar a parte cheia" e arrastar com o mouse).
-- Não feito: CI de testes, script de download dos brutos.
+- Não feito: script de download dos brutos.
 - Imagem do post: `docs/post/mapa-das-profissoes-linkedin.png` (1080×1350), gerada por `python pipeline/post.py` a partir de `docs/post/post.html` (mesmos tokens, ícones e dados do site).
 - Tarefas da OIT aparecem em inglês no site (a prancha mostrava tradução feita à mão só para 2512).
 
@@ -23,13 +23,13 @@ Datas: seção "Com data" do `BACKLOG-PRIORIZADO.md` da auditoria (`C:/projetos/
 - [x] Deploy no GitHub Pages e repo público (02/12/2026)
 - [x] Tema escuro no site (segue o sistema, botão no topo), tokens nos dois temas
 - [x] Tema escuro na prancha (tela "O mapa no escuro", v1.3), publicado e conferido no Chrome em 03/12/2026
-- [ ] GitHub Actions com os testes que não dependem dos brutos (marcar os de SIDRA para pular sem os parquet)
+- [x] GitHub Actions com os testes (`.github/workflows/testes.yml`; os de SIDRA pulam sem os parquet)
 - [ ] Script de download dos brutos (`pipeline/baixar.py`)
 - [x] Texto da prancha igual ao do site ("exposição 0,53 de 1"), v1.2, conferido no Chrome
 - [x] Imagem 1080×1350 para o post do LinkedIn (`pipeline/post.py`)
 - [x] Texto do post: `docs/post/texto-linkedin.md` (também na nota verde da prancha)
 - [ ] Publicar o post no LinkedIn em 08/12/2026 (o André publica)
-- [ ] Apagar a branch `wip/2026-12-02-mapa-profissoes` no GitHub (já está toda na `master`)
+- [x] Branches mergeadas apagadas (`wip/2026-12-02-mapa-profissoes`, `feat/modo-escuro`, `fix/dica-fora-da-tela`), 12/12/2026
 
 ## Decisões
 - 2022t3 como "antes do ChatGPT"; N mínimo 100; estável quando IC 95% cruza zero.
