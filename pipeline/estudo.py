@@ -204,6 +204,14 @@ def estatisticas(trimestre: str) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- montagem
 
+def faixa_exposicao(notas: pd.Series) -> pd.Series:
+    """Faixas de exposição (limites fixos na nota 0-1 da OIT; 0,5 é o piso dos gradientes 3 e 4).
+
+    Intervalos fechados à esquerda, como na ficha do site (nota 0,50 é "muito alta"); o 1,0001 inclui a nota 1.
+    """
+    return pd.cut(notas, [0, 0.25, 0.4, 0.5, 1.0001], labels=["baixa (<0,25)", "média (0,25-0,40)", "alta (0,40-0,50)", "muito alta (≥0,50)"], right=False)
+
+
 def main() -> None:
     FINAL.mkdir(parents=True, exist_ok=True)
     oit = exposicao_oit()
@@ -250,8 +258,8 @@ def main() -> None:
     gradiente = pub.groupby("oit_gradiente")["trabalhadores"].sum().sort_values(ascending=False)
     corr = pub[["oit_media", "anthropic_exposicao"]].corr(method="spearman").iloc[0, 1]
 
-    # Faixas de exposição (limites fixos na nota 0-1 da OIT; 0,5 é o piso dos gradientes 3 e 4) e como cada faixa mudou desde 2022.
-    faixas = pd.cut(pub["oit_media"], [0, 0.25, 0.4, 0.5, 1.0], labels=["baixa (<0,25)", "média (0,25-0,40)", "alta (0,40-0,50)", "muito alta (≥0,50)"], include_lowest=True)
+    # Faixas de exposição e como cada faixa mudou desde 2022.
+    faixas = faixa_exposicao(pub["oit_media"])
     por_faixa = pub.groupby(faixas, observed=True).agg(
         ocupacoes=("cod", "count"),
         trabalhadores=("trabalhadores", "sum"),

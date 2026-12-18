@@ -79,3 +79,14 @@ def test_saida_final_coerente():
     assert (pub["variacao_ic95_min"] <= pub["variacao"]).all() and (pub["variacao"] <= pub["variacao_ic95_max"]).all()
     # Cobertura: as ocupações publicadas somam a maior parte dos ocupados.
     assert pub["trabalhadores"].sum() / t["trabalhadores"].sum() > 0.9
+
+
+def test_faixa_exposicao_limites_caem_na_faixa_de_cima():
+    # Mesmo critério da ficha do site (expo >= 0,5 é "muito alta", >= 0,4 "alta", >= 0,25 "média").
+    notas = pd.Series([0.0, 0.2499, 0.25, 0.3999, 0.40, 0.4999, 0.50, 1.0])
+    assert estudo.faixa_exposicao(notas).tolist() == [
+        "baixa (<0,25)", "baixa (<0,25)",
+        "média (0,25-0,40)", "média (0,25-0,40)",
+        "alta (0,40-0,50)", "alta (0,40-0,50)",
+        "muito alta (≥0,50)", "muito alta (≥0,50)",
+    ]

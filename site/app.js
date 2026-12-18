@@ -82,6 +82,8 @@ function rota() {
   if (rota.primeira) main.focus({ preventScroll: true });
   rota.primeira = true;
 }
+// O link de pular só leva o foco ao conteúdo: sem isso, o hash vira #conteudo e a rota cai no mapa.
+$(".pular").addEventListener("click", (e) => { e.preventDefault(); main.focus(); });
 
 // ---------- tela: mapa ----------
 const ROTULADAS = ["9111", "2512", "4120", "2211", "8322", "5223", "4110", "2411", "2514", "4222", "7112", "6111", "2611"];
