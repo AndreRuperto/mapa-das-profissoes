@@ -4,7 +4,7 @@ Cruzei os microdados da PNAD Contínua, do IBGE, com o índice da OIT que dá a 
 
 O que apareceu:
 
-• Nas profissões de exposição muito alta, o número de trabalhadores cresceu 9%. Nas de exposição baixa, 3%.
+• Nas profissões de exposição muito alta, o número de trabalhadores cresceu 10%. Nas de exposição baixa, 2%.
 • Desenvolvedores de software (nota 0,53) cresceram 67%.
 • Secretárias e secretários (nota 0,58) encolheram 17%.
 • Agricultores (nota 0,18) encolheram 16%, mesmo com pouca exposição.
