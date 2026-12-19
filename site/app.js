@@ -273,6 +273,8 @@ function desenharGrafico() {
     if (!inicio) return;
     const [px, py] = ponto(ev);
     if (Math.abs(px - inicio[0]) + Math.abs(py - inicio[1]) < 8) return;
+    // captura só ao começar a arrastar (o pointerup chega mesmo fora do gráfico); antes, o clique na bolha não muda de alvo
+    if (!arrastou) svg.setPointerCapture(ev.pointerId);
     arrastou = true; dica.hidden = true;
     sel.setAttribute("visibility", "visible");
     sel.setAttribute("x", Math.min(px, inicio[0])); sel.setAttribute("y", Math.min(py, inicio[1]));
@@ -288,6 +290,9 @@ function desenharGrafico() {
     desenharGrafico();
   };
   svg.addEventListener("pointerup", soltar);
+  const cancelar = () => { inicio = null; sel.setAttribute("visibility", "hidden"); };
+  svg.addEventListener("pointercancel", cancelar);
+  svg.addEventListener("lostpointercapture", cancelar);
   svg.addEventListener("click", (ev) => {
     if (arrastou) { arrastou = false; return; }
     const c = ev.target.closest(".bolha");
@@ -367,6 +372,7 @@ function telaFicha(cod) {
   const p = PORCOD.get(cod);
   if (!p) {
     const pouco = POUCOS.find((x) => x.cod === cod);
+    document.title = `${pouco ? pouco.nome : "Código não encontrado"} · Mapa das Profissões`;
     main.innerHTML = `<a class="voltar" href="#/lista">${icone('<path d="M15 18l-6-6 6-6"/>', 20)}Todas as profissões</a>
       <div class="vazio folha"><p class="t2">${pouco ? esc(pouco.nome) : `Código ${esc(cod)} não encontrado`}</p>
       <p class="meta">${!pouco ? "Confira o código na lista." : pouco.motivo === "oit" ? "Esta ocupação não tem nota de exposição na OIT (é o caso das forças armadas), por isso fica fora do mapa." : `A PNAD tem só ${pouco.amostra} entrevistas desta ocupação no trimestre; com menos de 100, a estimativa é instável e não publicamos.`}</p></div>`;

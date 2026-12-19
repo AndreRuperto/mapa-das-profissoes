@@ -54,9 +54,10 @@ def test_ponte_cod_isco():
 INTER = RAIZ / "dados" / "intermediarios"
 
 
-@pytest.mark.skipif(not (INTER / "pnad_2026t2.parquet").exists(), reason="microdados não processados")
 @pytest.mark.parametrize("trimestre", ["2026t2", "2022t3"])
 def test_confere_com_sidra(trimestre):
+    if not (INTER / f"pnad_{trimestre}.parquet").exists():
+        pytest.skip("microdados não processados")
     ref = json.loads((RAIZ / "dados" / "referencia" / "sidra.json").read_text("utf-8"))[trimestre]
     df = pd.read_parquet(INTER / f"pnad_{trimestre}.parquet")
     df["posicao"] = df["posicao"].str.strip().str.lstrip("0")
