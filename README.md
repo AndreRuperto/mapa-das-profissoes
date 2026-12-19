@@ -10,8 +10,8 @@ da pesquisa.
 
 ## O que os dados dizem
 
-- **As profissões mais expostas não encolheram.** As de exposição muito alta (nota ≥ 0,50) somaram **+9%**
-  de trabalhadores entre o 3º tri/2022 e o 2º tri/2026; as de exposição baixa, **+3%**.
+- **As profissões mais expostas não encolheram.** As de exposição muito alta (nota ≥ 0,50) somaram **+10%**
+  de trabalhadores entre o 3º tri/2022 e o 2º tri/2026; as de exposição baixa, **+2%**.
 - **Tecnologia cresceu muito.** Desenvolvedores de software (exposição 0,53): +67% (IC 95%: +30% a +115%).
   Programadores (0,57): +92% (+25% a +192%).
 - **O que encolheu foi o apoio administrativo.** Secretárias(os) (0,58): −17% (−26% a −6%). Televendas

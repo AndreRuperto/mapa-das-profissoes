@@ -91,3 +91,16 @@ def test_faixa_exposicao_limites_caem_na_faixa_de_cima():
         "alta (0,40-0,50)", "alta (0,40-0,50)",
         "muito alta (≥0,50)", "muito alta (≥0,50)",
     ]
+
+
+@pytest.mark.skipif(not FINAL.exists(), reason="estudo não gerado")
+def test_totais_por_faixa_batem_com_as_profissoes():
+    """O resumo (e a cópia do site) tem de sair da mesma regra de faixa que está no código."""
+    p = pd.read_csv(FINAL, dtype={"cod": str})
+    p = p[p["publicavel"]]
+    esperado = p.groupby(estudo.faixa_exposicao(p["oit_media"]), observed=True)["trabalhadores"].agg(["count", "sum"])
+    for pasta in (FINAL.parent, RAIZ / "site" / "dados"):
+        faixas = json.loads((pasta / "resumo.json").read_text(encoding="utf-8"))["por_faixa"]
+        assert [f["faixa"] for f in faixas] == list(esperado.index)
+        assert [f["ocupacoes"] for f in faixas] == esperado["count"].tolist()
+        assert [f["trabalhadores"] for f in faixas] == pytest.approx(esperado["sum"].tolist())

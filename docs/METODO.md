@@ -51,10 +51,10 @@ README sai de `dados/final/`.
 
 | Faixa de exposição (OIT) | Profissões | Trabalhadores 2026 | Variação desde 2022 |
 |---|---|---|---|
-| baixa (< 0,25) | 120 | 54,7 milhões | +3% |
-| média (0,25 a 0,40) | 76 | 24,6 milhões | +13% |
-| alta (0,40 a 0,50) | 27 | 10,6 milhões | +6% |
-| muito alta (≥ 0,50) | 21 | 9,4 milhões | +9% |
+| baixa (< 0,25) | 112 | 51,5 milhões | +2% |
+| média (0,25 a 0,40) | 83 | 27,7 milhões | +14% |
+| alta (0,40 a 0,50) | 27 | 10,5 milhões | +6% |
+| muito alta (≥ 0,50) | 22 | 9,6 milhões | +10% |
 
 Correlações de Spearman nas 244: exposição × variação 0,23; exposição × renda 0,41; OIT × Anthropic 0,74.
 
