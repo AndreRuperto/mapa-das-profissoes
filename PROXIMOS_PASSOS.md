@@ -2,6 +2,15 @@
 
 **Data:** 03/12/2026 · **Branch:** `master` (repo público AndreRuperto/mapa-das-profissoes) · **Site:** https://andreruperto.github.io/mapa-das-profissoes/
 
+## Imagem do post: decisão de 20/12/2026
+
+- **Pergunta:** a imagem com as 244 bolhas e quatro cartões estava poluída demais?
+- **Claude:** sim; uma ideia só, duas profissões em números grandes.
+- **Segunda opinião (visualização de dados):** o mesmo, com o intervalo de 95% desenhado. Apontou que a imagem antiga
+  mostrava +92%, +67% e −9% (todas as idades), e o texto, +56% e −19% (jovens).
+- **Feito:** `docs/post/post.html` e `pipeline/jovens.py`. O mapa completo fica no site.
+- **Contra:** são duas profissões escolhidas entre 244, com 109 entrevistas num dos grupos. Por isso a margem aparece.
+
 ## O que foi feito
 - Pipeline (`pipeline/pnad.py` → `estudo.py` → `site_dados.py`): PNAD Contínua 3º tri/2022 e 2º tri/2026 × OIT (WP 140, 2025) × Anthropic Economic Index. 244 profissões publicáveis (n ≥ 100, 96% dos ocupados). Totais e informalidade batem com o SIDRA; 8 testes passando.
 - Site estático em `site/` (mapa com eixo de renda ou variação, lista com busca e "sem dado", ficha por profissão com IC e tarefas da OIT, página de método). Conferido no navegador a 375 px e ~800 px, sem erros no console.

@@ -114,3 +114,17 @@ def test_total_da_faixa_inclui_ocupacao_abaixo_do_corte():
     f = estudo.totais_por_faixa(t).iloc[0]
     assert f["ocupacoes"] == 1
     assert f["variacao"] == pytest.approx(-0.25)
+
+
+def test_recorte_dos_jovens_usa_so_a_idade_e_os_codigos_pedidos():
+    import jovens
+
+    def base(n: int) -> pd.DataFrame:
+        linhas = [("1", str(i), 10.0, "4222", 25) for i in range(n)]
+        linhas += [("1", "a", 10.0, "4222", 40), ("1", "b", 10.0, "9111", 25)]  # fora: idade e profissão
+        return pd.DataFrame(linhas, columns=["estrato", "upa", "peso", "cod", "idade"])
+
+    r = jovens.variacao(base(10), base(8), ["4222"])
+    assert (r["amostra_2022"], r["amostra"]) == (10, 8)
+    assert r["variacao"] == pytest.approx(-0.2)
+    assert r["min"] < r["variacao"] < r["max"]
