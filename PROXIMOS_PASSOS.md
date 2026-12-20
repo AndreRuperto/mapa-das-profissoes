@@ -14,6 +14,9 @@
   sugestão, saiu o destaque para a secretária, porque essa queda não se sustenta.
 - **Margem das faixas (95%):** baixa 0% a +4%; média +11% a +16%; alta +2% a +10%; muito alta +3% a +11%. Sem o
   Escriturário, a muito alta fica em +8%. Conta feita à parte, ainda não está no `resumo.json`.
+- **Avaliação do post antes de publicar (pendente, André decide):** avaliador de LinkedIn: texto 8, imagens 7,5, horário 5;
+  prefere só a primeira imagem e 12/01. Leitor comum: pararia e clicaria. Os dois acharam que as imagens se contradizem
+  (call center −19% entre jovens, estável em todas as idades). Primeiro passo: dizer "todas as idades" no subtítulo da segunda.
 - **Contra:** são duas profissões escolhidas entre 244, com 109 entrevistas num dos grupos. Por isso a margem aparece.
 
 ## O que foi feito
