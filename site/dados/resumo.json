@@ -26,38 +26,38 @@
   {
    "faixa": "baixa (<0,25)",
    "ocupacoes": 112,
-   "trabalhadores": 51466127.207844414,
-   "trabalhadores_2022": 50455214.94888069,
+   "trabalhadores": 52834111.34313135,
+   "trabalhadores_2022": 51860691.19208028,
    "renda_mediana_media": 2000.0,
    "pct_superior": 0.14700410349278153,
-   "variacao": 0.020035832965689337
+   "variacao": 0.01876990315161331
   },
   {
    "faixa": "média (0,25-0,40)",
    "ocupacoes": 83,
-   "trabalhadores": 27730473.61459714,
-   "trabalhadores_2022": 24399241.8335286,
+   "trabalhadores": 28819385.00918486,
+   "trabalhadores_2022": 25412923.61988184,
    "renda_mediana_media": 3500.0,
    "pct_superior": 0.4857533453313923,
-   "variacao": 0.13653013498521394
+   "variacao": 0.1340444507784997
   },
   {
    "faixa": "alta (0,40-0,50)",
    "ocupacoes": 27,
-   "trabalhadores": 10531119.3989856,
-   "trabalhadores_2022": 9948524.79692587,
+   "trabalhadores": 10904162.94451714,
+   "trabalhadores_2022": 10310862.91698708,
    "renda_mediana_media": 3500.0,
    "pct_superior": 0.47356207040660153,
-   "variacao": 0.05856090364671496
+   "variacao": 0.05754125840938107
   },
   {
    "faixa": "muito alta (≥0,50)",
    "ocupacoes": 22,
-   "trabalhadores": 9553339.62048196,
-   "trabalhadores_2022": 8693365.78870406,
+   "trabalhadores": 10157111.99733351,
+   "trabalhadores_2022": 9489933.573193049,
    "renda_mediana_media": 2800.0,
    "pct_superior": 0.4961448505780432,
-   "variacao": 0.09892300090435957
+   "variacao": 0.0703038033927963
   }
  ],
  "nota_oit_divergente": "7126 (encanadores): média publicada 0,18; recalculada das tarefas 0,15. Usado o valor publicado.",

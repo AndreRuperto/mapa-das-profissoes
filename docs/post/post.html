@@ -65,7 +65,7 @@
   </div>
   <div class="faixas" id="faixas"></div>
   <div class="rodape">
-    <p><strong>Exposição:</strong> nota média das tarefas de cada profissão, de 0 a 1 (OIT, 2025). <strong>Trabalhadores:</strong> PNAD Contínua do IBGE, 3º tri/2022 × 2º tri/2026. "Estável": o intervalo de 95% cruza o zero.</p>
+    <p><strong>Exposição:</strong> nota média das tarefas de cada profissão, de 0 a 1 (OIT, 2025). <strong>Trabalhadores:</strong> PNAD Contínua do IBGE, 3º tri/2022 × 2º tri/2026. "Estável": o intervalo de 95% cruza o zero. As faixas somam todas as ocupações com nota.</p>
     <p class="url">andreruperto.github.io/<br>mapa-das-profissoes</p>
   </div>
 </div>
@@ -76,7 +76,7 @@ const nf = (c = 0) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: c,
 const varpct = (v) => { const n = Math.round(v * 100); return `${n > 0 ? "+" : n < 0 ? "−" : ""}${nf(0).format(Math.abs(n))}%`; };
 const milhoes = (n) => `${nf(1).format(n / 1e6)} ${n >= 2e6 ? "milhões" : "milhão"}`;
 const SETA = { cresceu: '<path d="M12 19V5M5 12l7-7 7 7"/>', encolheu: '<path d="M12 5v14M5 12l7 7 7-7"/>', estavel: '<path d="M5 12h14"/>' };
-const ROTULADAS = ["2514", "2512", "2211", "4120", "9111", "8322", "5223", "4110", "2411", "4222", "7112", "6111", "2611"];
+const ROTULADAS = ["2514", "2512", "2211", "9111", "8322", "5223", "4110", "2411", "4222", "7112", "6111", "2611"];
 
 await document.fonts.load('700 18px "Atkinson Hyperlegible Next"');
 await document.fonts.ready;
@@ -84,7 +84,7 @@ const [P, R] = await Promise.all(["profissoes", "resumo"].map((n) => fetch(`../.
 const faixa = (i) => R.por_faixa[i];
 
 document.getElementById("lide").innerHTML =
-  `Desde a chegada do ChatGPT, o número de pessoas nas profissões de exposição muito alta cresceu <strong>${varpct(faixa(3).variacao)}</strong>; nas de exposição baixa, <strong>${varpct(faixa(0).variacao)}</strong>.`;
+  `Desde a chegada do ChatGPT, o número de pessoas nas profissões de exposição muito alta cresceu <strong>${varpct(faixa(3).variacao)}</strong>; o emprego total, <strong>${varpct(R.ocupados_atual / R.ocupados_antes - 1)}</strong>.`;
 
 document.getElementById("legenda").innerHTML =
   [["cresceu", "Cresceu"], ["encolheu", "Encolheu"], ["estavel", "Estável"]]
