@@ -97,10 +97,34 @@ def test_faixa_exposicao_limites_caem_na_faixa_de_cima():
 def test_totais_por_faixa_batem_com_as_profissoes():
     """O resumo (e a cópia do site) tem de sair da mesma regra de faixa que está no código."""
     p = pd.read_csv(FINAL, dtype={"cod": str})
-    p = p[p["publicavel"]]
-    esperado = p.groupby(estudo.faixa_exposicao(p["oit_media"]), observed=True)["trabalhadores"].agg(["count", "sum"])
+    esperado = estudo.totais_por_faixa(p)
     for pasta in (FINAL.parent, RAIZ / "site" / "dados"):
         faixas = json.loads((pasta / "resumo.json").read_text(encoding="utf-8"))["por_faixa"]
         assert [f["faixa"] for f in faixas] == list(esperado.index)
-        assert [f["ocupacoes"] for f in faixas] == esperado["count"].tolist()
-        assert [f["trabalhadores"] for f in faixas] == pytest.approx(esperado["sum"].tolist())
+        assert [f["ocupacoes"] for f in faixas] == esperado["ocupacoes"].tolist()
+        assert [f["trabalhadores"] for f in faixas] == pytest.approx(esperado["trabalhadores"].tolist())
+        assert [f["variacao"] for f in faixas] == pytest.approx(esperado["variacao"].tolist())
+
+
+def test_total_da_faixa_inclui_ocupacao_abaixo_do_corte():
+    """Quem encolheu e saiu da amostra mínima conta no total; senão a faixa parece crescer."""
+    t = pd.DataFrame({"cod": ["1", "2"], "oit_media": [0.6, 0.6], "publicavel": [True, False],
+                      "trabalhadores": [110.0, 40.0], "trabalhadores_2022": [100.0, 100.0],
+                      "renda_mediana": [1.0, 1.0], "pct_superior": [0.1, 0.1]})
+    f = estudo.totais_por_faixa(t).iloc[0]
+    assert f["ocupacoes"] == 1
+    assert f["variacao"] == pytest.approx(-0.25)
+
+
+def test_recorte_dos_jovens_usa_so_a_idade_e_os_codigos_pedidos():
+    import jovens
+
+    def base(n: int) -> pd.DataFrame:
+        linhas = [("1", str(i), 10.0, "4222", 25) for i in range(n)]
+        linhas += [("1", "a", 10.0, "4222", 40), ("1", "b", 10.0, "9111", 25)]  # fora: idade e profissão
+        return pd.DataFrame(linhas, columns=["estrato", "upa", "peso", "cod", "idade"])
+
+    r = jovens.variacao(base(10), base(8), ["4222"])
+    assert (r["amostra_2022"], r["amostra"]) == (10, 8)
+    assert r["variacao"] == pytest.approx(-0.2)
+    assert r["min"] < r["variacao"] < r["max"]

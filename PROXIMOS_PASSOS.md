@@ -2,6 +2,25 @@
 
 **Data:** 03/12/2026 · **Branch:** `master` (repo público AndreRuperto/mapa-das-profissoes) · **Site:** https://andreruperto.github.io/mapa-das-profissoes/
 
+## Imagem do post: decisão de 20/12/2026
+
+- **Pergunta:** a imagem com as 244 bolhas e quatro cartões estava poluída demais?
+- **Claude:** sim; uma ideia só, duas profissões em números grandes.
+- **Segunda opinião (visualização de dados):** o mesmo, com o intervalo de 95% desenhado. Apontou que a imagem antiga
+  mostrava +92%, +67% e −9% (todas as idades), e o texto, +56% e −19% (jovens).
+- **Feito:** `docs/post/post.html` e `pipeline/jovens.py`. O mapa completo fica no site.
+- **Segunda imagem (pedido do André):** `docs/post/grafico.html`. A primeira versão, com bolhas transparentes, virou mancha
+  (nota 5,5 do designer consultado). Ficou a sugestão dele: um ponto por profissão, agrupado por faixa de exposição. Da
+  sugestão, saiu o destaque para a secretária, porque essa queda não se sustenta.
+- **Margem das faixas (95%):** baixa 0% a +4%; média +11% a +16%; alta +2% a +10%; muito alta +3% a +11%. Sem o
+  Escriturário, a muito alta fica em +8%. Conta feita à parte, ainda não está no `resumo.json`.
+- **Post agendado no LinkedIn para terça, 12/01/2027, às 17h**, com as duas imagens e os ajustes da avaliação. Antes disso, este PR
+  precisa entrar: sem ele, o site mostra +10% onde o post diz 7%.
+- **Avaliação do post (ajustes aplicados em 20/12):** avaliador de LinkedIn: texto 8, imagens 7,5, horário 5;
+  prefere só a primeira imagem e 12/01. Leitor comum: pararia e clicaria. Os dois acharam que as imagens se contradizem
+  (call center −19% entre jovens, estável em todas as idades). Primeiro passo: dizer "todas as idades" no subtítulo da segunda.
+- **Contra:** são duas profissões escolhidas entre 244, com 109 entrevistas num dos grupos. Por isso a margem aparece.
+
 ## O que foi feito
 - Pipeline (`pipeline/pnad.py` → `estudo.py` → `site_dados.py`): PNAD Contínua 3º tri/2022 e 2º tri/2026 × OIT (WP 140, 2025) × Anthropic Economic Index. 244 profissões publicáveis (n ≥ 100, 96% dos ocupados). Totais e informalidade batem com o SIDRA; 8 testes passando.
 - Site estático em `site/` (mapa com eixo de renda ou variação, lista com busca e "sem dado", ficha por profissão com IC e tarefas da OIT, página de método). Conferido no navegador a 375 px e ~800 px, sem erros no console.

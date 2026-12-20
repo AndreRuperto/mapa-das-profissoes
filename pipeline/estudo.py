@@ -212,6 +212,24 @@ def faixa_exposicao(notas: pd.Series) -> pd.Series:
     return pd.cut(notas, [0, 0.25, 0.4, 0.5, 1.0001], labels=["baixa (<0,25)", "média (0,25-0,40)", "alta (0,40-0,50)", "muito alta (≥0,50)"], right=False)
 
 
+def totais_por_faixa(t: pd.DataFrame) -> pd.DataFrame:
+    """Soma e variação de cada faixa, com todas as ocupações que têm nota da OIT.
+
+    O corte de N_MINIMO entrevistas vale só para publicar a linha de uma ocupação. Como ele olha o
+    trimestre atual, somar apenas as publicadas favoreceria quem cresceu (a faixa muito alta ia a +10%;
+    com todas, +7%). `ocupacoes`, renda e escolaridade continuam descrevendo as publicadas.
+    """
+    com_nota = t[t["oit_media"].notna() & (t["cod"] != "0000")]
+    pub = t[t["publicavel"]]
+    soma = com_nota.groupby(faixa_exposicao(com_nota["oit_media"]), observed=True)[["trabalhadores", "trabalhadores_2022"]].sum()
+    desc = pub.groupby(faixa_exposicao(pub["oit_media"]), observed=True).agg(
+        ocupacoes=("cod", "count"), renda_mediana_media=("renda_mediana", "median"), pct_superior=("pct_superior", "mean")
+    )
+    r = desc[["ocupacoes"]].join(soma).join(desc[["renda_mediana_media", "pct_superior"]])
+    r["variacao"] = r["trabalhadores"] / r["trabalhadores_2022"] - 1
+    return r
+
+
 def main() -> None:
     FINAL.mkdir(parents=True, exist_ok=True)
     oit = exposicao_oit()
@@ -259,15 +277,7 @@ def main() -> None:
     corr = pub[["oit_media", "anthropic_exposicao"]].corr(method="spearman").iloc[0, 1]
 
     # Faixas de exposição e como cada faixa mudou desde 2022.
-    faixas = faixa_exposicao(pub["oit_media"])
-    por_faixa = pub.groupby(faixas, observed=True).agg(
-        ocupacoes=("cod", "count"),
-        trabalhadores=("trabalhadores", "sum"),
-        trabalhadores_2022=("trabalhadores_2022", "sum"),
-        renda_mediana_media=("renda_mediana", "median"),
-        pct_superior=("pct_superior", "mean"),
-    )
-    por_faixa["variacao"] = por_faixa["trabalhadores"] / por_faixa["trabalhadores_2022"] - 1
+    por_faixa = totais_por_faixa(t)
     com_var = pub.dropna(subset=["variacao"])
     corr_var = com_var[["oit_media", "variacao"]].corr(method="spearman").iloc[0, 1]
     corr_renda = pub[["oit_media", "renda_mediana"]].corr(method="spearman").iloc[0, 1]

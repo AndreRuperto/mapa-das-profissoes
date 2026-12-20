@@ -1,7 +1,7 @@
-"""Gera a imagem do post do LinkedIn (1080 × 1350) a partir de docs/post/post.html.
+"""Gera as duas imagens do post do LinkedIn (1080 × 1350) a partir de docs/post/*.html.
 
 A página usa os mesmos tokens, ícones e dados do site (site/tokens.css, site/icones.js, site/dados/).
-Uso: python pipeline/post.py  →  docs/post/mapa-das-profissoes-linkedin.png
+Uso: python pipeline/post.py  →  docs/post/mapa-das-profissoes-linkedin.png e ...-linkedin-2.png
 """
 from __future__ import annotations
 
@@ -13,7 +13,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
-SAIDA = RAIZ / "docs" / "post" / "mapa-das-profissoes-linkedin.png"
+POST = RAIZ / "docs" / "post"
+IMAGENS = {"post.html": "mapa-das-profissoes-linkedin.png", "grafico.html": "mapa-das-profissoes-linkedin-2.png"}
 
 
 class _Silencioso(http.server.SimpleHTTPRequestHandler):
@@ -21,10 +22,10 @@ class _Silencioso(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def main() -> None:
+def gerar(pagina_html: str, saida: Path) -> None:
     servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Silencioso, directory=str(RAIZ)))
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{servidor.server_address[1]}/docs/post/post.html"
+    url = f"http://127.0.0.1:{servidor.server_address[1]}/docs/post/{pagina_html}"
     avisos: list[str] = []
     try:
         with sync_playwright() as pw:
@@ -43,15 +44,20 @@ def main() -> None:
                 "return r.width && (r.right > 1080.5 || r.bottom > 1350.5); }).map(e => e.className || e.tagName); "
                 "return { w: p.scrollWidth, h: p.scrollHeight, fora }; }"
             )
-            pagina.locator("#post").screenshot(path=str(SAIDA))
+            pagina.locator("#post").screenshot(path=str(saida))
             nav.close()
     finally:
         servidor.shutdown()
-    print(f"ok: {SAIDA.relative_to(RAIZ)} · conteúdo {medida['w']}×{medida['h']}")
+    print(f"ok: {saida.relative_to(RAIZ)} · conteúdo {medida['w']}×{medida['h']}")
     if medida["fora"]:
         print("passou da borda:", medida["fora"])
     for a in avisos:
         print(a)
+
+
+def main() -> None:
+    for html, png in IMAGENS.items():
+        gerar(html, POST / png)
 
 
 if __name__ == "__main__":

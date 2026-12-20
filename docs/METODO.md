@@ -51,10 +51,13 @@ README sai de `dados/final/`.
 
 | Faixa de exposição (OIT) | Profissões | Trabalhadores 2026 | Variação desde 2022 |
 |---|---|---|---|
-| baixa (< 0,25) | 112 | 51,5 milhões | +2% |
-| média (0,25 a 0,40) | 83 | 27,7 milhões | +14% |
-| alta (0,40 a 0,50) | 27 | 10,5 milhões | +6% |
-| muito alta (≥ 0,50) | 22 | 9,6 milhões | +10% |
+| baixa (< 0,25) | 112 | 52,8 milhões | +2% |
+| média (0,25 a 0,40) | 83 | 28,8 milhões | +13% |
+| alta (0,40 a 0,50) | 27 | 10,9 milhões | +6% |
+| muito alta (≥ 0,50) | 22 | 10,2 milhões | +7% |
+
+A coluna de profissões conta as publicadas. Trabalhadores e variação somam **todas** as ocupações com nota da OIT:
+o corte de 100 entrevistas olha só 2026, e somar apenas as publicadas favorecia quem cresceu (a faixa muito alta dava +10%).
 
 Correlações de Spearman nas 244: exposição × variação 0,23; exposição × renda 0,41; OIT × Anthropic 0,74.
 
