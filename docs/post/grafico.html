@@ -8,7 +8,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   #post {
-    width: 1080px; height: 1350px; overflow: hidden; padding: 72px 72px 60px;
+    width: 1080px; height: 1350px; overflow: hidden; padding: 60px 72px 52px;
     display: flex; flex-direction: column; gap: 18px;
     background: var(--cor-fundo-base); color: var(--cor-texto-primario); font-family: var(--fonte-texto);
   }
@@ -21,12 +21,13 @@
   .cresceu { fill: var(--cor-variacao-cresceu-grafico); }
   .encolheu { fill: var(--cor-variacao-encolheu-grafico); }
   .estavel { fill: var(--cor-fundo-base); stroke: var(--cor-variacao-estavel-grafico); stroke-width: 3; }
+  .alvo { fill: var(--cor-fundo-base); stroke: var(--cor-texto-primario); stroke-width: 3; }
   .fio { stroke: var(--cor-texto-primario); stroke-width: 2; }
   text { font-family: var(--fonte-texto); font-size: 30px; fill: var(--cor-texto-secundario); font-variant-numeric: tabular-nums; }
   .faixa { font-size: 36px; font-weight: 700; fill: var(--cor-texto-primario); }
   .num { font-family: var(--fonte-display); font-weight: 800; font-size: 64px; letter-spacing: -2px; }
   .foco { fill: var(--cor-texto-marca); }
-  .rot { font-weight: 700; fill: var(--cor-texto-primario); }
+  .rot { font-weight: 700; fill: var(--cor-texto-primario); paint-order: stroke; stroke: var(--cor-fundo-base); stroke-width: 8px; stroke-linejoin: round; }
   .chave { display: flex; gap: 34px; font-size: 30px; }
   .chave span { display: inline-flex; align-items: center; gap: 12px; }
   .chave i { width: 22px; height: 22px; border-radius: 50%; }
@@ -47,7 +48,7 @@
   </div>
   <div id="area"></div>
   <div class="rodape">
-    <p>Fontes: IBGE (PNAD Contínua) e OIT.<br>Cada ponto é uma profissão.</p>
+    <p>Fontes: IBGE (PNAD Contínua) e OIT.<br>244 profissões, todas as idades.</p>
     <p class="url">andreruperto.github.io/<br>mapa-das-profissoes</p>
   </div>
 </div>
@@ -57,46 +58,67 @@ const pct = (v) => { const n = Math.round(v * 100); return `${n > 0 ? "+" : n < 
 await document.fonts.ready;
 const [P, R] = await Promise.all(["profissoes", "resumo"].map((n) => fetch(`../../site/dados/${n}.json`).then((r) => r.json())));
 document.getElementById("sub").textContent =
-  `Mudança no número de trabalhadores de 2022 a 2026, por nível de exposição. No emprego total: ${pct(R.ocupados_atual / R.ocupados_antes - 1)}.`;
+  `Cada ponto é uma profissão: quanto ela mudou em trabalhadores de 2022 a 2026. No emprego total: ${pct(R.ocupados_atual / R.ocupados_antes - 1)}.`;
 const area = document.getElementById("area"), W = area.clientWidth, H = area.clientHeight;
 // de cima para baixo: [rótulo, piso e teto da nota (os mesmos de estudo.faixa_exposicao), índice em por_faixa]
 const FAIXAS = [["Exposição muito alta", 0.5, 2, 3], ["Alta", 0.4, 0.5, 2], ["Média", 0.25, 0.4, 1], ["Baixa", 0, 0.25, 0]];
-const r = 7, passo = 2 * r + 2, x0 = -0.42, x1 = 1.3, eixo = 44, topo = 46, extra = 18, folga = 14;
+const r = 6, R0 = 14, x0 = -0.42, x1 = 1.3, eixo = 44, topo = 62, folga = 10, faixaRot = 36;
 const X = (v) => r + ((v - x0) / (x1 - x0)) * (W - 2 * r);
+// Profissões com nome no gráfico: conhecidas e com amostra grande. cod: [nome, lado, deslocamento x do texto]
+const NOMES = {
+  "2514": ["Programador", -1, -54], "4222": ["Call center", 1, -46], "2411": ["Contador", 1, 20],
+  "5221": ["Comerciante", -1, 10], "1346": ["Gerente de banco", -1, 0],
+  "8322": ["Motorista de carro", -1, -12], "2211": ["Médico clínico", -1, 60],
+  "6111": ["Agricultor", -1, 40], "7231": ["Mecânico", -1, 10], "5312": ["Ajudante de professor", -1, -14],
+};
 // Enxame: cada ponto fica no x exato e sobe ou desce só o necessário para não encostar em outro.
+// Os que têm nome entram por último, no topo (ou embaixo) da pilha, para o fio não cruzar ninguém.
 const enxame = (ps) => {
   const postos = [];
-  for (const p of [...ps].sort((a, b) => a.var - b.var)) {
+  for (const p of ps.filter((p) => !NOMES[p.cod]).sort((a, b) => a.var - b.var)) {
     const x = X(p.var);
     for (let k = 0; ; k++) {
       const y = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 3;
-      if (postos.every((q) => Math.hypot(q.x - x, q.y - y) >= passo)) { postos.push({ p, x, y }); break; }
+      if (postos.every((q) => Math.hypot(q.x - x, q.y - y) >= 2 * r + 2)) { postos.push({ p, x, y }); break; }
     }
+  }
+  for (const p of ps.filter((p) => NOMES[p.cod])) {
+    const x = X(p.var), lado = NOMES[p.cod][1], d = r + R0 + 2;
+    const vizinhos = postos.filter((q) => Math.abs(q.x - x) < d).map((q) => lado * q.y + Math.sqrt(d * d - (q.x - x) ** 2));
+    postos.push({ p, x, y: lado * Math.max(0, ...vizinhos), nome: NOMES[p.cod] });
   }
   return postos;
 };
 const linhas = FAIXAS.map(([nome, a, b, i]) => {
   const pontos = enxame(P.filter((p) => p.expo >= a && p.expo < b)), f = R.por_faixa[i];
   if (pontos.length !== f.ocupacoes) throw new Error(`${nome}: ${pontos.length} pontos, ${f.ocupacoes} no resumo`);
-  const ys = pontos.map((q) => q.y), min = Math.min(...ys) - r, max = Math.max(...ys) + r;
-  return { nome, pontos, f, min, alt: max - min };
+  const raio = (q) => (q.nome ? R0 : r), min = Math.min(...pontos.map((q) => q.y - raio(q))), max = Math.max(...pontos.map((q) => q.y + raio(q)));
+  return { nome, pontos, f, min, max, baixo: pontos.some((q) => q.nome?.[1] === 1) ? faixaRot : 0 };
 });
-const usado = linhas.reduce((s, l) => s + l.alt + topo + folga, 0) + extra + eixo, sobra = (H - usado) / 4;
+const alt = (l) => l.max - l.min + topo + l.baixo + folga;
+const sobra = (H - linhas.reduce((s, l) => s + alt(l), 0) - eixo) / 4;
 if (sobra < 0) throw new Error(`não cabe: faltam ${-sobra * 4} px`);
-let y = 0, s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Variação do número de trabalhadores por profissão, em quatro faixas de exposição à IA">`, pts = "";
+let y = 0, s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Variação do número de trabalhadores por profissão, em quatro faixas de exposição à IA">`, pts = "", rot = "";
 linhas.forEach((l, i) => {
   if (i) s += `<line class="sep" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`;
   const foco = i ? "" : "foco";
   pts += `<text class="faixa ${foco}" x="0" y="${y + 46}">${l.nome}</text><text class="num ${foco}" x="${W}" y="${y + 58}" text-anchor="end">${pct(l.f.variacao)}</text>`;
-  const t0 = topo + (i ? 0 : extra), c = y + t0 + sobra / 2 - l.min; // a primeira linha tem folga para o rótulo
+  const c = y + topo + sobra / 2 - l.min;
   for (const q of l.pontos) {
-    pts += `<circle class="${q.p.estado}" cx="${q.x}" cy="${c + q.y}" r="${q.p.estado === "estavel" ? r - 1.5 : r}"/>`;
-    if (q.p.cod === "2514") pts += `<text class="rot" x="${q.x + 36}" y="${c + q.y - 18}" text-anchor="end">Programador</text>`;
+    const cy = c + q.y, raio = q.nome ? 9 : r, oco = q.p.estado === "estavel";
+    if (q.nome) {
+      const [nome, lado, dx] = q.nome, yt = lado < 0 ? c + l.min - 12 : c + l.max + 32;
+      s += `<line class="fio" x1="${q.x}" x2="${q.x}" y1="${cy}" y2="${lado < 0 ? yt + 5 : yt - 24}"/>`;
+      rot += `<text class="rot" x="${q.x + dx}" y="${yt}" text-anchor="middle">${nome}</text>`;
+    }
+    if (q.nome) pts += `<circle class="alvo" cx="${q.x}" cy="${cy}" r="${R0 - 1.5}"/>`;
+    pts += `<circle class="${q.p.estado}" cx="${q.x}" cy="${cy}" r="${oco ? raio - 1.5 : raio}"/>`;
   }
-  y += l.alt + t0 + folga + sobra;
+  y += alt(l) + sobra;
 });
-s += `<line class="zero" x1="${X(0)}" x2="${X(0)}" y1="${topo + extra - 6}" y2="${H - eixo + 4}"/>`;
+s += `<line class="zero" x1="${X(0)}" x2="${X(0)}" y1="${topo}" y2="${H - eixo + 4}"/>`;
 for (const v of [0, 0.5, 1]) s += `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${pct(v)}</text>`;
+pts += rot;
 area.innerHTML = s + pts + "</svg>";
 window.pronto = true;
 </script>
