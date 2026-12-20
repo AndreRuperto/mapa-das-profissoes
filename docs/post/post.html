@@ -58,7 +58,7 @@ const W = 936, x0 = -0.42, x1 = 1.32, X = (v) => ((v - x0) / (x1 - x0)) * W;
 for (const [id, nome] of [["programacao", "Programação"], ["centrais", "Call center"]]) {
   const g = J[id], notas = [...new Set(g.notas.map((n) => nf(n, 2)))].join(" e ");
   document.getElementById(id).innerHTML = `
-    <div class="linha"><div><p class="nome">${nome}</p><p class="nota">nota de exposição: ${notas}</p></div><p class="num">${pct(g.variacao)}</p></div>
+    <div class="linha"><div><p class="nome">${nome}</p><p class="nota">nota de exposição (0 a 1): ${notas}</p></div><p class="num">${pct(g.variacao)}</p></div>
     <svg viewBox="0 0 ${W} 84" height="84" role="img" aria-label="${nome}: ${pct(g.variacao)}, de ${pct(g.min)} a ${pct(g.max)}">
       <line class="trilho" x1="0" x2="${W}" y1="22" y2="22"/>
       <line class="ic" x1="${X(g.min)}" x2="${X(g.max)}" y1="22" y2="22"/>

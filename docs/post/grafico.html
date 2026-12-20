@@ -25,6 +25,7 @@
   .fio { stroke: var(--cor-texto-primario); stroke-width: 2; }
   text { font-family: var(--fonte-texto); font-size: 30px; fill: var(--cor-texto-secundario); font-variant-numeric: tabular-nums; }
   .faixa { font-size: 36px; font-weight: 700; fill: var(--cor-texto-primario); }
+  .pre { font-size: 26px; font-weight: 700; fill: var(--cor-texto-primario); }
   .num { font-family: var(--fonte-display); font-weight: 800; font-size: 64px; letter-spacing: -2px; }
   .foco { fill: var(--cor-texto-marca); }
   .rot { font-weight: 700; fill: var(--cor-texto-primario); paint-order: stroke; stroke: var(--cor-fundo-base); stroke-width: 8px; stroke-linejoin: round; }
@@ -48,7 +49,7 @@
   </div>
   <div id="area"></div>
   <div class="rodape">
-    <p>Fontes: IBGE (PNAD Contínua) e OIT.<br>244 profissões, todas as idades.</p>
+    <p>Fontes: IBGE (PNAD Contínua) e OIT.<br>Cada ponto é uma das 244 profissões.</p>
     <p class="url">andreruperto.github.io/<br>mapa-das-profissoes</p>
   </div>
 </div>
@@ -58,18 +59,18 @@ const pct = (v) => { const n = Math.round(v * 100); return `${n > 0 ? "+" : n < 
 await document.fonts.ready;
 const [P, R] = await Promise.all(["profissoes", "resumo"].map((n) => fetch(`../../site/dados/${n}.json`).then((r) => r.json())));
 document.getElementById("sub").textContent =
-  `Cada ponto é uma profissão: quanto ela mudou em trabalhadores de 2022 a 2026. No emprego total: ${pct(R.ocupados_atual / R.ocupados_antes - 1)}.`;
+  "Quanto mudou o número de trabalhadores de todas as idades, de 2022 a 2026. À direita, o total do grupo.";
 const area = document.getElementById("area"), W = area.clientWidth, H = area.clientHeight;
 // de cima para baixo: [rótulo, piso e teto da nota (os mesmos de estudo.faixa_exposicao), índice em por_faixa]
-const FAIXAS = [["Exposição muito alta", 0.5, 2, 3], ["Alta", 0.4, 0.5, 2], ["Média", 0.25, 0.4, 1], ["Baixa", 0, 0.25, 0]];
+const FAIXAS = [["Exposição muito alta", 0.5, 2, 3], ["alta", 0.4, 0.5, 2], ["média", 0.25, 0.4, 1], ["baixa", 0, 0.25, 0]];
 const r = 6, R0 = 14, x0 = -0.42, x1 = 1.3, eixo = 44, topo = 62, folga = 10, faixaRot = 36;
 const X = (v) => r + ((v - x0) / (x1 - x0)) * (W - 2 * r);
 // Profissões com nome no gráfico: conhecidas e com amostra grande. cod: [nome, lado, deslocamento x do texto]
 const NOMES = {
   "2514": ["Programador", -1, -54], "4222": ["Call center", 1, -46], "2411": ["Contador", 1, 20],
-  "5221": ["Comerciante", -1, 10], "1346": ["Gerente de banco", -1, 0],
+  "5221": ["Comerciante", -1, 34], "1346": ["Gerente de banco", -1, 20],
   "8322": ["Motorista de carro", -1, -12], "2211": ["Médico clínico", -1, 60],
-  "6111": ["Agricultor", -1, 40], "7231": ["Mecânico", -1, 10], "5312": ["Ajudante de professor", -1, -14],
+  "6111": ["Agricultor", -1, 56], "7231": ["Mecânico", -1, 22], "5312": ["Ajudante de professor", -1, -14],
 };
 // Enxame: cada ponto fica no x exato e sobe ou desce só o necessário para não encostar em outro.
 // Os que têm nome entram por último, no topo (ou embaixo) da pilha, para o fio não cruzar ninguém.
@@ -102,7 +103,7 @@ let y = 0, s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Variação d
 linhas.forEach((l, i) => {
   if (i) s += `<line class="sep" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`;
   const foco = i ? "" : "foco";
-  pts += `<text class="faixa ${foco}" x="0" y="${y + 46}">${l.nome}</text><text class="num ${foco}" x="${W}" y="${y + 58}" text-anchor="end">${pct(l.f.variacao)}</text>`;
+  pts += `${i ? `<text class="pre" x="0" y="${y + 30}">Exposição</text>` : ""}<text class="faixa ${foco}" x="0" y="${y + (i ? 62 : 46)}">${l.nome}</text><text class="num ${foco}" x="${W}" y="${y + 58}" text-anchor="end">${pct(l.f.variacao)}</text>`;
   const c = y + topo + sobra / 2 - l.min;
   for (const q of l.pontos) {
     const cy = c + q.y, raio = q.nome ? 9 : r, oco = q.p.estado === "estavel";
