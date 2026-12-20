@@ -6,7 +6,7 @@ Não vale. Entre os jovens, a área de programação cresceu 56% de 2022 pra cá
 
 Já juntando todas as idades e todas as profissões mais expostas, o crescimento foi de 7%, bem perto do emprego no país, que cresceu 6%. Por enquanto não apareceu aquele sumiço de empregos que muita gente esperava.
 
-Só não dá pra dizer que a IA é a causa disso. O IBGE pesquisa uma amostra, então a margem de erro é grande: esse 56% pode ser 10% ou 123%. Dá pra confiar mais na direção do que no número. Tem até um estudo da FGV que já encontrou perda de emprego entre os mais jovens.
+Só não dá pra dizer que a IA é a causa disso. O IBGE pesquisa uma amostra, então a margem de erro é grande: esse 56% pode ser 10% ou 123%. Dá pra confiar mais na direção do que no número. E tem um estudo do Daniel Duque, do FGV IBRE, em que os jovens com perfil mais exposto à IA perderam espaço no emprego em relação aos menos expostos.
 
 Fiz um site pra qualquer pessoa procurar a própria profissão:
 https://andreruperto.github.io/mapa-das-profissoes/
