@@ -9,6 +9,11 @@
 - **Segunda opinião (visualização de dados):** o mesmo, com o intervalo de 95% desenhado. Apontou que a imagem antiga
   mostrava +92%, +67% e −9% (todas as idades), e o texto, +56% e −19% (jovens).
 - **Feito:** `docs/post/post.html` e `pipeline/jovens.py`. O mapa completo fica no site.
+- **Segunda imagem (pedido do André):** `docs/post/grafico.html`. A primeira versão, com bolhas transparentes, virou mancha
+  (nota 5,5 do designer consultado). Ficou a sugestão dele: um ponto por profissão, agrupado por faixa de exposição. Da
+  sugestão, saiu o destaque para a secretária, porque essa queda não se sustenta.
+- **Margem das faixas (95%):** baixa 0% a +4%; média +11% a +16%; alta +2% a +10%; muito alta +3% a +11%. Sem o
+  Escriturário, a muito alta fica em +8%. Conta feita à parte, ainda não está no `resumo.json`.
 - **Contra:** são duas profissões escolhidas entre 244, com 109 entrevistas num dos grupos. Por isso a margem aparece.
 
 ## O que foi feito
