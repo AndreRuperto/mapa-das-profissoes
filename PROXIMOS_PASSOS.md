@@ -48,7 +48,7 @@ Datas: seção "Com data" do `BACKLOG-PRIORIZADO.md` da auditoria (`C:/projetos/
 - [x] Texto da prancha igual ao do site ("exposição 0,53 de 1"), v1.2, conferido no Chrome
 - [x] Imagem 1080×1350 para o post do LinkedIn (`pipeline/post.py`)
 - [x] Texto do post: `docs/post/texto-linkedin.md` (também na nota verde da prancha)
-- [ ] Publicar o post no LinkedIn em 08/12/2026 (o André publica)
+- [ ] Conferir se o post agendado no LinkedIn saiu em 12/01/2027, às 17h
 - [x] Branches mergeadas apagadas (`wip/2026-12-02-mapa-profissoes`, `feat/modo-escuro`, `fix/dica-fora-da-tela`), 12/12/2026
 
 ## Decisões
