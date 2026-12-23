@@ -43,6 +43,7 @@ Datas: seção "Com data" do `BACKLOG-PRIORIZADO.md` da auditoria (`C:/projetos/
 - [x] Tema escuro no site (segue o sistema, botão no topo), tokens nos dois temas
 - [x] Tema escuro na prancha (tela "O mapa no escuro", v1.3), publicado e conferido no Chrome em 03/12/2026
 - [x] GitHub Actions com os testes (`.github/workflows/testes.yml`; os de SIDRA pulam sem os parquet)
+- [ ] Testes de navegador no CI: instalar Playwright e Chromium no `testes.yml`. Pronto é o log mostrar os 4 de `tests/test_site.py` passando, não pulados
 - [ ] Script de download dos brutos (`pipeline/baixar.py`)
 - [x] Texto da prancha igual ao do site ("exposição 0,53 de 1"), v1.2, conferido no Chrome
 - [x] Imagem 1080×1350 para o post do LinkedIn (`pipeline/post.py`)
@@ -54,6 +55,9 @@ Datas: seção "Com data" do `BACKLOG-PRIORIZADO.md` da auditoria (`C:/projetos/
 - 2022t3 como "antes do ChatGPT"; N mínimo 100; estável quando IC 95% cruza zero.
 - PM → 5412 e bombeiro militar → 5411; forças armadas fora; códigos sem nota usam a média do subgrupo.
 - OIT 7126: média publicada 0,18 ≠ recalculada 0,15; usado o publicado.
+- **CI no backlog geral (23/12/2026):** o item "GitHub Actions" foi marcado como feito, sem recriar a tarefa.
+  Claude: feito, o workflow existe desde 12/12 e passa. Segunda opinião (CI e backlog): o mesmo, mas os 4 testes de
+  navegador são pulados no CI por falta do Playwright (confirmado no log de 20/12). Viraram tarefa nova, sem data.
 - Site sem framework: JSON + SVG desenhado no `app.js`; rótulos do gráfico com detecção de colisão.
 
 ## Retomar
