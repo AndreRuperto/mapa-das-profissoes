@@ -73,13 +73,55 @@ FINAL = RAIZ / "dados" / "final" / "profissoes.csv"
 def test_saida_final_coerente():
     t = pd.read_csv(FINAL, dtype={"cod": str})
     pub = t[t["publicavel"]]
-    assert (pub["amostra"] >= estudo.N_MINIMO).all()
+    assert (pub[["amostra", "amostra_2022"]].max(axis=1) >= estudo.N_MINIMO).all()
+    assert (t["amostra_pequena"] == (t["publicavel"] & (t["amostra"] < estudo.N_MINIMO))).all()
+    assert (t["publicavel"] == estudo.publicaveis(t)).all()
     assert pub["oit_media"].between(0, 1).all()
     assert pub["cod"].is_unique
     assert pub["rotulo"].dropna().is_unique
     assert (pub["variacao_ic95_min"] <= pub["variacao"]).all() and (pub["variacao"] <= pub["variacao_ic95_max"]).all()
     # Cobertura: as ocupações publicadas somam a maior parte dos ocupados.
     assert pub["trabalhadores"].sum() / t["trabalhadores"].sum() > 0.9
+
+
+def test_publica_quem_encolheu_abaixo_do_minimo():
+    """Caso real: caixas de banco (4211) foram de 126 para 95 entrevistas e sumiam do mapa."""
+    t = pd.DataFrame({
+        "cod": ["encolheu", "cresceu", "pequena", "nova", "sem_nota", "0000"],
+        "amostra_2022": [126.0, 74.0, 99.0, np.nan, 500.0, 500.0],
+        "amostra": [95, 140, 99, 120, 500, 500],
+        "oit_media": [0.6, 0.6, 0.6, 0.6, np.nan, 0.6],
+    })
+    assert estudo.publicaveis(t).tolist() == [True, True, False, True, False, False]
+
+
+@pytest.mark.skipif(not FINAL.exists(), reason="estudo não gerado")
+def test_quem_encolheu_esta_no_site_e_marcado():
+    site = {p["cod"]: p for p in json.loads((RAIZ / "site" / "dados" / "profissoes.json").read_text("utf-8"))}
+    poucos = {p["cod"] for p in json.loads((RAIZ / "site" / "dados" / "poucos.json").read_text("utf-8"))}
+    assert site["4211"]["estado"] == "encolheu" and site["4211"]["pequena"]
+    assert not site["2512"]["pequena"]
+    assert not poucos & set(site)
+    pub = pd.read_csv(FINAL, dtype={"cod": str}).query("publicavel")
+    assert set(site) == set(pub["cod"])
+    assert {c for c, p in site.items() if p["pequena"]} == set(pub.loc[pub["amostra_pequena"], "cod"])
+
+
+def test_erro_da_faixa_soma_a_faixa_inteira_por_upa():
+    """Duas ocupações da mesma faixa que se compensam na mesma UPA não geram erro; somar as variâncias geraria."""
+    df = pd.DataFrame({"estrato": ["A"] * 4, "upa": ["u1", "u1", "u2", "u2"], "peso": [3.0, 1.0, 1.0, 3.0],
+                       "cod": ["1", "2", "1", "2"]})
+    faixas = estudo.faixa_exposicao(pd.Series({"1": 0.6, "2": 0.7}))
+    ep = estudo.ep_por_faixa(df, faixas)
+    assert ep["muito alta (≥0,50)"] == pytest.approx(0)
+    assert estudo.ep_por_faixa(df.assign(cod=["1", "9", "1", "9"]), faixas)["muito alta (≥0,50)"] == pytest.approx(2.0)
+
+
+def test_intervalo_da_variacao():
+    v, lo, hi = estudo.ic95_variacao(110.0, 0.0, 100.0, 0.0)
+    assert (v, lo, hi) == pytest.approx((0.1, 0.1, 0.1))
+    v, lo, hi = estudo.ic95_variacao(100.0, 10.0, 100.0, 0.0)
+    assert (lo, hi) == pytest.approx((np.exp(-0.196) - 1, np.exp(0.196) - 1))
 
 
 def test_faixa_exposicao_limites_caem_na_faixa_de_cima():
@@ -104,6 +146,7 @@ def test_totais_por_faixa_batem_com_as_profissoes():
         assert [f["ocupacoes"] for f in faixas] == esperado["ocupacoes"].tolist()
         assert [f["trabalhadores"] for f in faixas] == pytest.approx(esperado["trabalhadores"].tolist())
         assert [f["variacao"] for f in faixas] == pytest.approx(esperado["variacao"].tolist())
+        assert all(f["variacao_ic95_min"] <= f["variacao"] <= f["variacao_ic95_max"] for f in faixas)
 
 
 def test_total_da_faixa_inclui_ocupacao_abaixo_do_corte():

@@ -295,7 +295,7 @@ Fala como quem explica a carteira para um amigo: direto, com o número na frente
 | Achado | "A exposição de quem desenvolve software à IA generativa é 0,53 de 1. Mesmo assim, a profissão cresceu 67% desde 2022." | "Desenvolvedores estão em risco!" |
 | Incerteza | "Estável: a variação cabe na margem de erro da pesquisa." | "Caiu 3%." |
 | Vazio | "Nenhuma profissão com esse nome. Tente 'motorista' ou o código, como 2512." | "Sem resultados." |
-| Sem dado | "Amostra pequena (menos de 100 entrevistas): não publicamos o número." | "0" ou "—" sem explicação |
+| Sem dado | "A PNAD tem só 12 entrevistas desta ocupação em 2026, e menos de 100 também em 2022; não publicamos." | "0" ou "—" sem explicação |
 
 Escrita pt-BR: R$ 8.000 · 0,53 · +67% · 2º trimestre de 2026 · 103,1 milhões. Botões com verbo ("Ver método", "Baixar dados").
 

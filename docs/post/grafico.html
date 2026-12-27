@@ -49,7 +49,7 @@
   </div>
   <div id="area"></div>
   <div class="rodape">
-    <p>Fontes: IBGE (PNAD Contínua) e OIT.<br>Cada ponto é uma das 244 profissões.</p>
+    <p>Fontes: IBGE (PNAD Contínua) e OIT.<br>Cada ponto é uma das <span id="n"></span> profissões.</p>
     <p class="url">andreruperto.github.io/<br>mapa-das-profissoes</p>
   </div>
 </div>
@@ -60,17 +60,18 @@ await document.fonts.ready;
 const [P, R] = await Promise.all(["profissoes", "resumo"].map((n) => fetch(`../../site/dados/${n}.json`).then((r) => r.json())));
 document.getElementById("sub").textContent =
   "Quanto mudou o número de trabalhadores de todas as idades, de 2022 a 2026. À direita, o total do grupo.";
+document.getElementById("n").textContent = P.length;
 const area = document.getElementById("area"), W = area.clientWidth, H = area.clientHeight;
 // de cima para baixo: [rótulo, piso e teto da nota (os mesmos de estudo.faixa_exposicao), índice em por_faixa]
 const FAIXAS = [["Exposição muito alta", 0.5, 2, 3], ["alta", 0.4, 0.5, 2], ["média", 0.25, 0.4, 1], ["baixa", 0, 0.25, 0]];
-const r = 6, R0 = 14, x0 = -0.42, x1 = 1.3, eixo = 44, topo = 62, folga = 10, faixaRot = 36;
+const r = 5.5, R0 = 13, x0 = -0.9, x1 = 1.3, eixo = 44, topo = 62, folga = 6, faixaRot = 36;
 const X = (v) => r + ((v - x0) / (x1 - x0)) * (W - 2 * r);
-// Profissões com nome no gráfico: conhecidas e com amostra grande. cod: [nome, lado, deslocamento x do texto]
+// Profissões com nome no gráfico: conhecidas e com amostra grande. cod: [nome, lado, deslocamento x do texto, nome junto do ponto]
 const NOMES = {
-  "2514": ["Programador", -1, -54], "4222": ["Call center", 1, -46], "2411": ["Contador", 1, 20],
-  "5221": ["Comerciante", -1, 34], "1346": ["Gerente de banco", -1, 20],
-  "8322": ["Motorista de carro", -1, -12], "2211": ["Médico clínico", -1, 60],
-  "6111": ["Agricultor", -1, 56], "7231": ["Mecânico", -1, 22], "5312": ["Ajudante de professor", -1, -14],
+  "2514": ["Programador", -1, -78], "4222": ["Call center", 1, -46], "2411": ["Contador", 1, 20],
+  "5221": ["Comerciante", -1, -18], "1346": ["Gerente de banco", -1, 20],
+  "8322": ["Motorista de carro", -1, -72], "2211": ["Médico clínico", -1, 30],
+  "6111": ["Agricultor", -1, 0], "7231": ["Mecânico", -1, 22], "5312": ["Ajudante de professor", -1, 24, true],
 };
 // Enxame: cada ponto fica no x exato e sobe ou desce só o necessário para não encostar em outro.
 // Os que têm nome entram por último, no topo (ou embaixo) da pilha, para o fio não cruzar ninguém.
@@ -108,7 +109,7 @@ linhas.forEach((l, i) => {
   for (const q of l.pontos) {
     const cy = c + q.y, raio = q.nome ? 9 : r, oco = q.p.estado === "estavel";
     if (q.nome) {
-      const [nome, lado, dx] = q.nome, yt = lado < 0 ? c + l.min - 12 : c + l.max + 32;
+      const [nome, lado, dx, junto] = q.nome, yt = junto ? cy - R0 - 14 : lado < 0 ? c + l.min - 12 : c + l.max + 32;
       s += `<line class="fio" x1="${q.x}" x2="${q.x}" y1="${cy}" y2="${lado < 0 ? yt + 5 : yt - 24}"/>`;
       rot += `<text class="rot" x="${q.x + dx}" y="${yt}" text-anchor="middle">${nome}</text>`;
     }
@@ -118,7 +119,7 @@ linhas.forEach((l, i) => {
   y += alt(l) + sobra;
 });
 s += `<line class="zero" x1="${X(0)}" x2="${X(0)}" y1="${topo}" y2="${H - eixo + 4}"/>`;
-for (const v of [0, 0.5, 1]) s += `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${pct(v)}</text>`;
+for (const v of [-0.5, 0, 0.5, 1]) s += `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${pct(v)}</text>`;
 pts += rot;
 area.innerHTML = s + pts + "</svg>";
 window.pronto = true;
