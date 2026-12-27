@@ -1,6 +1,6 @@
 # Mapa das Profissões
 
-**Quem a IA alcança no Brasil.** 244 profissões brasileiras num gráfico de bolhas: a exposição à IA
+**Quem a IA alcança no Brasil.** 252 profissões brasileiras num gráfico de bolhas: a exposição à IA
 generativa (índice da OIT, 2025) no eixo horizontal, a renda mediana no vertical, o tamanho pelo número de
 trabalhadores e a cor pela variação de empregos desde o 3º trimestre de 2022, antes do ChatGPT.
 Todos os números saem dos microdados da PNAD Contínua do IBGE, com erro amostral calculado pelo desenho
@@ -10,18 +10,20 @@ da pesquisa.
 
 ## O que os dados dizem
 
-- **As profissões mais expostas não encolheram.** As de exposição muito alta (nota ≥ 0,50) somaram **+7%**
-  de trabalhadores entre o 3º tri/2022 e o 2º tri/2026, perto do emprego total (**+6%**); as de exposição baixa, **+2%**.
+- **Somadas, as profissões mais expostas não encolheram.** As de exposição muito alta (nota ≥ 0,50) somaram **+7%**
+  (IC 95%: +3% a +11%) de trabalhadores entre o 3º tri/2022 e o 2º tri/2026, perto do emprego total (**+6%**); as de
+  exposição baixa, **+2%** (0% a +4%).
+- **Mas algumas delas encolheram, e bastante.** Caixas de banco (0,58): **−47%** (−63% a −24%), com 95 entrevistas em 2026.
 - **Tecnologia cresceu muito.** Desenvolvedores de software (exposição 0,53): +67% (IC 95%: +30% a +115%).
   Programadores (0,57): +92% (+25% a +192%).
 - **Secretárias(os) (0,58): −17% (−26% a −6%), com ressalva.** Os secretários executivos (0,54) cresceram 57%; somadas,
   as duas ocupações ficam estáveis (+2%), então parte da queda pode ser troca de classificação. Televendas
   (0,61) e call center (0,58) caíram 13% e 9%, mas dentro da margem de erro.
 - **Encolheram também profissões pouco expostas:** serviço doméstico (0,14) −8% e agricultores (0,18) −16%.
-- A exposição anda com a renda (Spearman 0,41) e só um pouco com o crescimento (0,23).
+- A exposição anda com a renda (Spearman 0,42) e só um pouco com o crescimento (0,19).
 - A medida da OIT (potencial técnico) e a do Anthropic Economic Index (uso real do Claude) concordam
-  bastante: Spearman 0,74 nas 244 profissões.
-- 76 profissões cresceram, 19 encolheram e 149 ficaram estáveis (o intervalo de 95% cruza o zero).
+  bastante: Spearman 0,74 nas 252 profissões.
+- 76 profissões cresceram, 25 encolheram e 151 ficaram estáveis (o intervalo de 95% cruza o zero).
 
 Isso é correlação, não causa: entre 2022 e 2026 o emprego total subiu de 97,4 para 103,1 milhões.
 Os limites estão em [docs/METODO.md](docs/METODO.md#limites).
@@ -74,7 +76,7 @@ estimativas e grava `dados/final/` (`profissoes.csv`, com as 431 ocupações, e 
 
 ```
 pipeline/   pnad.py · estudo.py · site_dados.py
-dados/      referencia/ (ajustes COD→ISCO, rótulos curtos, totais do SIDRA) · final/ (resultados)
+dados/      referencia/ (ajustes COD→ISCO, rótulos curtos, notas de leitura, totais do SIDRA) · final/ (resultados)
 site/       o site estático
 docs/       METODO.md · design/ (tokens, DESIGN.md)
 tests/      test_estudo.py

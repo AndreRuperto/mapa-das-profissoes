@@ -2,6 +2,30 @@
 
 **Data:** 03/12/2026 · **Branch:** `master` (repo público AndreRuperto/mapa-das-profissoes) · **Site:** https://andreruperto.github.io/mapa-das-profissoes/
 
+## Profissões que encolheram e sumiam do mapa (27/12/2026, branch `fix/profissoes-que-encolheram`)
+
+- **O erro:** o corte de 100 entrevistas olhava só 2026. Quem encolheu caía abaixo do corte e sumia. Exemplo: caixas de banco,
+  de 126 para 95 entrevistas, −47% (−63% a −24%), exposição 0,58.
+- **A correção:** entra quem teve 100 entrevistas em 2022 **ou** em 2026. As 8 que voltaram levam o aviso "Amostra pequena".
+
+  | | Antes | Depois |
+  |---|---|---|
+  | Profissões no mapa | 244 | 252 |
+  | Encolheram | 19 | 25 |
+  | Exposição × variação (Spearman) | 0,23 | 0,19 |
+  | Total da faixa muito alta | +7% | +7% (3% a 11%) |
+
+- **Frase do achado no site:** dizia "não encolheram". Agora diz "somadas, não encolheram", mostra a margem e cita as caixas de banco.
+- **Texto do post de 12/01:** nenhum número muda.
+- **Imagem 2 do post:** mudou (252 pontos, eixo até −90%, bolinhas um pouco menores, nomes reposicionados). A imagem 1 não mudou.
+- **Dados refeitos sem os microdados:** as 244 linhas que já existiam ficaram iguais; as 8 novas vieram do `profissoes.csv`.
+  A margem das faixas no `resumo.json` é a da conta de 20/12, arredondada.
+- **Conferido no navegador (computador e celular):** mapa nos dois eixos, lista, fichas 4211 e 4227, método e a imagem 2.
+- **Não testado:** `estudo.py` de ponta a ponta com os microdados; os testes do `tests/test_site.py` (precisam do Playwright).
+- [ ] Trocar a imagem 2 no post agendado do LinkedIn (12/01, 17h) por `docs/post/mapa-das-profissoes-linkedin-2.png`
+- [ ] Rodar `estudo.py`, `site_dados.py` e `pytest` com os microdados: devem sair 252 profissões e as margens exatas das faixas
+- [ ] Conferir a hipótese do Censo 2022 (4227 e 3314) com a PNAD de 2021 e 2023
+
 ## Imagem do post: decisão de 20/12/2026
 
 - **Pergunta:** a imagem com as 244 bolhas e quatro cartões estava poluída demais?
@@ -22,7 +46,7 @@
 - **Contra:** são duas profissões escolhidas entre 244, com 109 entrevistas num dos grupos. Por isso a margem aparece.
 
 ## O que foi feito
-- Pipeline (`pipeline/pnad.py` → `estudo.py` → `site_dados.py`): PNAD Contínua 3º tri/2022 e 2º tri/2026 × OIT (WP 140, 2025) × Anthropic Economic Index. 244 profissões publicáveis (n ≥ 100, 96% dos ocupados). Totais e informalidade batem com o SIDRA; 8 testes passando.
+- Pipeline (`pipeline/pnad.py` → `estudo.py` → `site_dados.py`): PNAD Contínua 3º tri/2022 e 2º tri/2026 × OIT (WP 140, 2025) × Anthropic Economic Index. 252 profissões publicáveis (n ≥ 100 em 2022 ou 2026, 97% dos ocupados). Totais e informalidade batem com o SIDRA; 8 testes passando.
 - Site estático em `site/` (mapa com eixo de renda ou variação, lista com busca e "sem dado", ficha por profissão com IC e tarefas da OIT, página de método). Conferido no navegador a 375 px e ~800 px, sem erros no console.
 - README (achados, reprodução, atribuição) e `docs/METODO.md` (fontes, etapas, fórmulas, limites, trabalho relacionado).
 - Identidade: tokens com 60 pares de contraste; DESIGN.md com o link da prancha. Prancha: https://claude.ai/artifact/7oahmbDwbnLSPkhU4KsJp7, cópia local em `C:\projetos\pranchas\Mapa das Profissões - Identidade e sistema de design` (README das pranchas atualizado, 61).
@@ -52,7 +76,7 @@ Datas: seção "Com data" do `BACKLOG-PRIORIZADO.md` da auditoria (`C:/projetos/
 - [x] Branches mergeadas apagadas (`wip/2026-12-02-mapa-profissoes`, `feat/modo-escuro`, `fix/dica-fora-da-tela`), 12/12/2026
 
 ## Decisões
-- 2022t3 como "antes do ChatGPT"; N mínimo 100; estável quando IC 95% cruza zero.
+- 2022t3 como "antes do ChatGPT"; N mínimo 100 em 2022 ou em 2026 (até 27/12/2026, só em 2026); estável quando IC 95% cruza zero.
 - PM → 5412 e bombeiro militar → 5411; forças armadas fora; códigos sem nota usam a média do subgrupo.
 - OIT 7126: média publicada 0,18 ≠ recalculada 0,15; usado o publicado.
 - **CI no backlog geral (23/12/2026):** o item "GitHub Actions" foi marcado como feito, sem recriar a tarefa.

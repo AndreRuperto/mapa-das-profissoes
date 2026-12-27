@@ -14,6 +14,7 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 FINAL = RAIZ / "dados" / "final"
+NOTAS = RAIZ / "dados" / "referencia" / "notas.csv"  # ressalvas de leitura por ocupação
 OIT = RAIZ / "dados" / "brutos" / "oit" / "4digits_with_tasks.xlsx"
 SAIDA = RAIZ / "site" / "dados"
 TOKENS = RAIZ / "docs" / "design" / "tokens.css"
@@ -57,6 +58,9 @@ def main() -> None:
     prof = json.loads((FINAL / "profissoes.json").read_text(encoding="utf-8"))
     resumo = json.loads((FINAL / "resumo.json").read_text(encoding="utf-8"))
     tarefas = tarefas_oit()
+    notas = dict(pd.read_csv(NOTAS, dtype=str).itertuples(index=False))
+    sem = set(notas) - {p["cod"] for p in prof}
+    assert not sem, f"notas de ocupações não publicáveis: {sem}"
 
     linhas = []
     for p in prof:
@@ -80,6 +84,8 @@ def main() -> None:
             "anthropic": r(p["anthropic_exposicao"], 3),
             "amostra": int(p["amostra"]),
             "amostra_2022": int(p["amostra_2022"]),
+            "pequena": bool(p["amostra_pequena"]),
+            "obs": notas.get(p["cod"]),
             "trab": round(p["trabalhadores"]),
             "trab_ep": round(p["trabalhadores_ep"]),
             "trab_2022": round(p["trabalhadores_2022"]),

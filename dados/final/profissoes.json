@@ -28,7 +28,8 @@
   "variacao_ic95_min":-0.1165827489,
   "variacao_ic95_max":-0.0338385135,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4110",
@@ -59,7 +60,8 @@
   "variacao_ic95_min":0.0018038533,
   "variacao_ic95_max":0.1012571668,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5223",
@@ -90,7 +92,8 @@
   "variacao_ic95_min":0.0038290866,
   "variacao_ic95_max":0.1135039509,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5221",
@@ -121,7 +124,8 @@
   "variacao_ic95_min":-0.1219827003,
   "variacao_ic95_max":-0.0188893792,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7112",
@@ -152,7 +156,8 @@
   "variacao_ic95_min":-0.0660009766,
   "variacao_ic95_max":0.043761929,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9112",
@@ -183,7 +188,8 @@
   "variacao_ic95_min":0.0331392867,
   "variacao_ic95_max":0.1518658756,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"6111",
@@ -214,7 +220,8 @@
   "variacao_ic95_min":-0.2249735404,
   "variacao_ic95_max":-0.0933053214,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8322",
@@ -245,7 +252,8 @@
   "variacao_ic95_min":0.1577048971,
   "variacao_ic95_max":0.3190739358,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8332",
@@ -276,7 +284,8 @@
   "variacao_ic95_min":0.0118075065,
   "variacao_ic95_max":0.1479981439,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9313",
@@ -307,7 +316,8 @@
   "variacao_ic95_min":-0.1215035869,
   "variacao_ic95_max":0.0040395492,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5120",
@@ -338,7 +348,8 @@
   "variacao_ic95_min":0.0632075772,
   "variacao_ic95_max":0.2250086574,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2341",
@@ -369,7 +380,8 @@
   "variacao_ic95_min":0.0058090949,
   "variacao_ic95_max":0.1441527751,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9211",
@@ -400,7 +412,8 @@
   "variacao_ic95_min":-0.0931094563,
   "variacao_ic95_max":0.1021169776,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7231",
@@ -431,7 +444,8 @@
   "variacao_ic95_min":0.1054592725,
   "variacao_ic95_max":0.3025862483,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5142",
@@ -462,7 +476,8 @@
   "variacao_ic95_min":0.00515264,
   "variacao_ic95_max":0.1719423832,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"6121",
@@ -493,7 +508,8 @@
   "variacao_ic95_min":-0.1640627478,
   "variacao_ic95_max":-0.0301384567,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5414",
@@ -524,7 +540,8 @@
   "variacao_ic95_min":-0.0319675504,
   "variacao_ic95_max":0.1216256869,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8321",
@@ -555,7 +572,8 @@
   "variacao_ic95_min":0.2199251757,
   "variacao_ic95_max":0.4512644061,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3221",
@@ -586,7 +604,8 @@
   "variacao_ic95_min":0.0208446672,
   "variacao_ic95_max":0.1997345013,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5243",
@@ -617,7 +636,8 @@
   "variacao_ic95_min":-0.1770030989,
   "variacao_ic95_max":-0.0324928652,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5230",
@@ -648,7 +668,8 @@
   "variacao_ic95_min":0.0032348192,
   "variacao_ic95_max":0.1859771362,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4321",
@@ -679,7 +700,8 @@
   "variacao_ic95_min":0.1147610661,
   "variacao_ic95_max":0.3591298174,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4226",
@@ -710,7 +732,8 @@
   "variacao_ic95_min":0.0496286517,
   "variacao_ic95_max":0.250781221,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5141",
@@ -741,7 +764,8 @@
   "variacao_ic95_min":-0.1219044396,
   "variacao_ic95_max":0.0394569647,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5311",
@@ -772,7 +796,8 @@
   "variacao_ic95_min":-0.0809064461,
   "variacao_ic95_max":0.0890869683,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2611",
@@ -803,7 +828,8 @@
   "variacao_ic95_min":0.0269077978,
   "variacao_ic95_max":0.263339377,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7512",
@@ -834,7 +860,8 @@
   "variacao_ic95_min":0.0224348722,
   "variacao_ic95_max":0.2626693252,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5153",
@@ -865,7 +892,8 @@
   "variacao_ic95_min":0.0226106588,
   "variacao_ic95_max":0.2577176008,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2342",
@@ -896,7 +924,8 @@
   "variacao_ic95_min":0.0220927556,
   "variacao_ic95_max":0.257403609,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9412",
@@ -927,7 +956,8 @@
   "variacao_ic95_min":0.1002943674,
   "variacao_ic95_max":0.3428452566,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9333",
@@ -958,7 +988,8 @@
   "variacao_ic95_min":-0.1186911158,
   "variacao_ic95_max":0.0833102641,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9334",
@@ -989,7 +1020,8 @@
   "variacao_ic95_min":0.0668787892,
   "variacao_ic95_max":0.3282081402,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8153",
@@ -1020,7 +1052,8 @@
   "variacao_ic95_min":-0.1871786606,
   "variacao_ic95_max":0.0611312615,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"6112",
@@ -1051,7 +1084,8 @@
   "variacao_ic95_min":-0.1780015886,
   "variacao_ic95_max":0.1985665425,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5322",
@@ -1082,7 +1116,8 @@
   "variacao_ic95_min":-0.0901897682,
   "variacao_ic95_max":0.1088917745,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2330",
@@ -1113,7 +1148,8 @@
   "variacao_ic95_min":-0.0840594931,
   "variacao_ic95_max":0.126335638,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9329",
@@ -1144,7 +1180,8 @@
   "variacao_ic95_min":-0.255311319,
   "variacao_ic95_max":-0.0476589973,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7131",
@@ -1175,7 +1212,8 @@
   "variacao_ic95_min":-0.1349718516,
   "variacao_ic95_max":0.0832646228,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5312",
@@ -1206,7 +1244,8 @@
   "variacao_ic95_min":0.5476737015,
   "variacao_ic95_max":0.9859711071,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7233",
@@ -1237,7 +1276,8 @@
   "variacao_ic95_min":-0.0256218026,
   "variacao_ic95_max":0.2285223624,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2221",
@@ -1268,7 +1308,8 @@
   "variacao_ic95_min":0.2647544337,
   "variacao_ic95_max":0.6573193334,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3341",
@@ -1299,7 +1340,8 @@
   "variacao_ic95_min":0.3043342229,
   "variacao_ic95_max":0.7544240691,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2411",
@@ -1330,7 +1372,8 @@
   "variacao_ic95_min":0.0463421782,
   "variacao_ic95_max":0.3585178113,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2421",
@@ -1361,7 +1404,8 @@
   "variacao_ic95_min":0.1314695119,
   "variacao_ic95_max":0.6441468088,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5249",
@@ -1392,7 +1436,8 @@
   "variacao_ic95_min":-0.1846737992,
   "variacao_ic95_max":0.0151474877,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7511",
@@ -1423,7 +1468,8 @@
   "variacao_ic95_min":0.0529368044,
   "variacao_ic95_max":0.3652978996,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1420",
@@ -1454,7 +1500,8 @@
   "variacao_ic95_min":-0.0759309929,
   "variacao_ic95_max":0.1982901479,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1219",
@@ -1485,7 +1532,8 @@
   "variacao_ic95_min":-0.0549344821,
   "variacao_ic95_max":0.2600972257,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7213",
@@ -1516,7 +1564,8 @@
   "variacao_ic95_min":-0.0020131175,
   "variacao_ic95_max":0.2976982227,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9212",
@@ -1547,7 +1596,8 @@
   "variacao_ic95_min":-0.2130629389,
   "variacao_ic95_max":-0.0325695994,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5131",
@@ -1578,7 +1628,8 @@
   "variacao_ic95_min":-0.0112119164,
   "variacao_ic95_max":0.330179212,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3253",
@@ -1609,7 +1660,8 @@
   "variacao_ic95_min":-0.0888019339,
   "variacao_ic95_max":0.142257706,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5246",
@@ -1640,7 +1692,8 @@
   "variacao_ic95_min":-0.0756806934,
   "variacao_ic95_max":0.1908733205,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7411",
@@ -1671,7 +1724,8 @@
   "variacao_ic95_min":-0.0727192521,
   "variacao_ic95_max":0.2070437869,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8331",
@@ -1702,7 +1756,8 @@
   "variacao_ic95_min":0.0031568703,
   "variacao_ic95_max":0.2768913095,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2431",
@@ -1733,7 +1788,8 @@
   "variacao_ic95_min":0.0139425907,
   "variacao_ic95_max":0.4910205202,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2634",
@@ -1764,7 +1820,8 @@
   "variacao_ic95_min":0.2776154046,
   "variacao_ic95_max":0.7000603368,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3411",
@@ -1795,7 +1852,8 @@
   "variacao_ic95_min":0.0539167134,
   "variacao_ic95_max":0.3881534044,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4120",
@@ -1826,7 +1884,8 @@
   "variacao_ic95_min":-0.2604873779,
   "variacao_ic95_max":-0.0626627075,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3334",
@@ -1857,7 +1916,8 @@
   "variacao_ic95_min":0.1803609324,
   "variacao_ic95_max":0.5797657331,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5211",
@@ -1888,7 +1948,8 @@
   "variacao_ic95_min":-0.3701631883,
   "variacao_ic95_max":-0.1660801133,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4222",
@@ -1919,7 +1980,8 @@
   "variacao_ic95_min":-0.219896059,
   "variacao_ic95_max":0.0596112711,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7531",
@@ -1950,7 +2012,8 @@
   "variacao_ic95_min":-0.242696331,
   "variacao_ic95_max":-0.0327064282,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2511",
@@ -1981,7 +2044,8 @@
   "variacao_ic95_min":0.0145960908,
   "variacao_ic95_max":0.4167295221,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2351",
@@ -2012,7 +2076,8 @@
   "variacao_ic95_min":0.1638972127,
   "variacao_ic95_max":0.5715722934,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3423",
@@ -2043,7 +2108,8 @@
   "variacao_ic95_min":0.091996322,
   "variacao_ic95_max":0.4810552876,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1221",
@@ -2074,7 +2140,8 @@
   "variacao_ic95_min":-0.1365256316,
   "variacao_ic95_max":0.231812271,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"0412",
@@ -2105,7 +2172,8 @@
   "variacao_ic95_min":-0.0226344039,
   "variacao_ic95_max":0.2854057537,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2212",
@@ -2136,7 +2204,8 @@
   "variacao_ic95_min":0.1199834929,
   "variacao_ic95_max":0.6853340526,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5222",
@@ -2167,7 +2236,8 @@
   "variacao_ic95_min":0.0105513777,
   "variacao_ic95_max":0.3931855371,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7522",
@@ -2198,7 +2268,8 @@
   "variacao_ic95_min":-0.115946049,
   "variacao_ic95_max":0.1744511327,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2261",
@@ -2229,7 +2300,8 @@
   "variacao_ic95_min":-0.0393726326,
   "variacao_ic95_max":0.3972863882,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8341",
@@ -2260,7 +2332,8 @@
   "variacao_ic95_min":-0.1656623166,
   "variacao_ic95_max":0.1200023891,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2310",
@@ -2291,7 +2364,8 @@
   "variacao_ic95_min":0.0020061346,
   "variacao_ic95_max":0.4064226009,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7412",
@@ -2322,7 +2396,8 @@
   "variacao_ic95_min":-0.2187441078,
   "variacao_ic95_max":0.0425520251,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2142",
@@ -2353,7 +2428,8 @@
   "variacao_ic95_min":0.1045550004,
   "variacao_ic95_max":0.6019030351,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"6225",
@@ -2384,7 +2460,8 @@
   "variacao_ic95_min":-0.1856079089,
   "variacao_ic95_max":0.1731406494,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9122",
@@ -2415,7 +2492,8 @@
   "variacao_ic95_min":-0.2244953494,
   "variacao_ic95_max":0.0776161714,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8344",
@@ -2446,7 +2524,8 @@
   "variacao_ic95_min":0.0494559773,
   "variacao_ic95_max":0.4720213017,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5245",
@@ -2477,7 +2556,8 @@
   "variacao_ic95_min":-0.1585738782,
   "variacao_ic95_max":0.1600407148,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3122",
@@ -2508,7 +2588,8 @@
   "variacao_ic95_min":0.1482978221,
   "variacao_ic95_max":0.6927144362,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5244",
@@ -2539,7 +2620,8 @@
   "variacao_ic95_min":-0.2668673033,
   "variacao_ic95_max":0.0408612606,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7422",
@@ -2570,7 +2652,8 @@
   "variacao_ic95_min":-0.1255655084,
   "variacao_ic95_max":0.2198399416,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9612",
@@ -2601,7 +2684,8 @@
   "variacao_ic95_min":-0.2434754523,
   "variacao_ic95_max":0.0608506616,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4311",
@@ -2632,7 +2716,8 @@
   "variacao_ic95_min":0.0522274265,
   "variacao_ic95_max":0.4762789774,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2264",
@@ -2663,7 +2748,8 @@
   "variacao_ic95_min":0.0546441566,
   "variacao_ic95_max":0.4661634092,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8342",
@@ -2694,7 +2780,8 @@
   "variacao_ic95_min":-0.0414422341,
   "variacao_ic95_max":0.2962219016,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7212",
@@ -2725,7 +2812,8 @@
   "variacao_ic95_min":-0.1700948041,
   "variacao_ic95_max":0.1722398497,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8160",
@@ -2756,7 +2844,8 @@
   "variacao_ic95_min":-0.0720858006,
   "variacao_ic95_max":0.4595054075,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3343",
@@ -2787,7 +2876,8 @@
   "variacao_ic95_min":0.3188886887,
   "variacao_ic95_max":0.8777825279,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9611",
@@ -2818,7 +2908,8 @@
   "variacao_ic95_min":0.1416288376,
   "variacao_ic95_max":0.5783164413,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3513",
@@ -2849,7 +2940,8 @@
   "variacao_ic95_min":-0.0622018603,
   "variacao_ic95_max":0.3353671073,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9629",
@@ -2880,7 +2972,8 @@
   "variacao_ic95_min":-0.0381354021,
   "variacao_ic95_max":0.3728053,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3322",
@@ -2911,7 +3004,8 @@
   "variacao_ic95_min":-0.3437654302,
   "variacao_ic95_max":-0.1049444305,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3511",
@@ -2942,7 +3036,8 @@
   "variacao_ic95_min":0.0410789689,
   "variacao_ic95_max":0.5639767012,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2423",
@@ -2973,7 +3068,8 @@
   "variacao_ic95_min":0.1203525436,
   "variacao_ic95_max":0.7777772976,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7543",
@@ -3004,7 +3100,8 @@
   "variacao_ic95_min":-0.0256551978,
   "variacao_ic95_max":0.429872578,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5212",
@@ -3035,7 +3132,8 @@
   "variacao_ic95_min":-0.3635170443,
   "variacao_ic95_max":-0.1168535486,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2262",
@@ -3066,7 +3164,8 @@
   "variacao_ic95_min":0.1261108232,
   "variacao_ic95_max":0.6829874217,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1346",
@@ -3097,7 +3196,8 @@
   "variacao_ic95_min":0.1336737185,
   "variacao_ic95_max":0.7221277492,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1321",
@@ -3128,7 +3228,8 @@
   "variacao_ic95_min":-0.2322669816,
   "variacao_ic95_max":0.1038461131,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5132",
@@ -3159,7 +3260,8 @@
   "variacao_ic95_min":-0.2341011001,
   "variacao_ic95_max":0.7405723223,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7223",
@@ -3190,7 +3292,8 @@
   "variacao_ic95_min":-0.334369811,
   "variacao_ic95_max":-0.0356789169,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9321",
@@ -3221,7 +3324,8 @@
   "variacao_ic95_min":0.0492831175,
   "variacao_ic95_max":0.5751544555,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3339",
@@ -3252,7 +3356,8 @@
   "variacao_ic95_min":0.5730364947,
   "variacao_ic95_max":1.4656036714,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2211",
@@ -3283,7 +3388,8 @@
   "variacao_ic95_min":0.293877324,
   "variacao_ic95_max":0.9556366488,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2512",
@@ -3314,7 +3420,8 @@
   "variacao_ic95_min":0.2952404022,
   "variacao_ic95_max":1.1471315231,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3115",
@@ -3345,7 +3452,8 @@
   "variacao_ic95_min":-0.0175485609,
   "variacao_ic95_max":0.465812733,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2642",
@@ -3376,7 +3484,8 @@
   "variacao_ic95_min":-0.1630448767,
   "variacao_ic95_max":0.2538835539,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8219",
@@ -3407,7 +3516,8 @@
   "variacao_ic95_min":-0.0487186739,
   "variacao_ic95_max":0.8404329551,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1412",
@@ -3438,7 +3548,8 @@
   "variacao_ic95_min":-0.191106135,
   "variacao_ic95_max":0.2182415235,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7318",
@@ -3469,7 +3580,8 @@
   "variacao_ic95_min":-0.1335003802,
   "variacao_ic95_max":0.2402277338,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2359",
@@ -3500,7 +3612,8 @@
   "variacao_ic95_min":-0.2651574296,
   "variacao_ic95_max":0.0462436272,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7119",
@@ -3531,7 +3644,8 @@
   "variacao_ic95_min":-0.1000741689,
   "variacao_ic95_max":0.2791509466,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3332",
@@ -3562,7 +3676,8 @@
   "variacao_ic95_min":-0.0661054583,
   "variacao_ic95_max":0.529307552,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2413",
@@ -3593,7 +3708,8 @@
   "variacao_ic95_min":-0.1237057971,
   "variacao_ic95_max":0.4797806342,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3257",
@@ -3624,7 +3740,8 @@
   "variacao_ic95_min":0.049881936,
   "variacao_ic95_max":0.6357506091,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9520",
@@ -3655,7 +3772,8 @@
   "variacao_ic95_min":-0.4516713517,
   "variacao_ic95_max":-0.1904592562,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7132",
@@ -3686,7 +3804,8 @@
   "variacao_ic95_min":0.0260090323,
   "variacao_ic95_max":0.5773203917,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3323",
@@ -3717,7 +3836,8 @@
   "variacao_ic95_min":0.0784003159,
   "variacao_ic95_max":0.7465121594,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7115",
@@ -3748,7 +3868,8 @@
   "variacao_ic95_min":-0.2303520393,
   "variacao_ic95_max":0.1091546619,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3113",
@@ -3779,7 +3900,8 @@
   "variacao_ic95_min":-0.1350478964,
   "variacao_ic95_max":0.2774957299,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2161",
@@ -3810,7 +3932,8 @@
   "variacao_ic95_min":-0.0914951382,
   "variacao_ic95_max":0.3833622762,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9215",
@@ -3841,7 +3964,8 @@
   "variacao_ic95_min":-0.3229540572,
   "variacao_ic95_max":0.2025415292,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7126",
@@ -3872,7 +3996,8 @@
   "variacao_ic95_min":0.0189636536,
   "variacao_ic95_max":0.5713137559,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3321",
@@ -3903,7 +4028,8 @@
   "variacao_ic95_min":-0.0421462195,
   "variacao_ic95_max":0.5375686943,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5164",
@@ -3934,7 +4060,8 @@
   "variacao_ic95_min":-0.0021144998,
   "variacao_ic95_max":0.6070464249,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4323",
@@ -3965,7 +4092,8 @@
   "variacao_ic95_min":0.1709411837,
   "variacao_ic95_max":1.085945685,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3313",
@@ -3996,7 +4124,8 @@
   "variacao_ic95_min":-0.2556740744,
   "variacao_ic95_max":0.110251751,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3123",
@@ -4027,7 +4156,8 @@
   "variacao_ic95_min":0.0446371606,
   "variacao_ic95_max":0.721317168,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2619",
@@ -4058,7 +4188,8 @@
   "variacao_ic95_min":0.0746606047,
   "variacao_ic95_max":0.6120138166,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1345",
@@ -4089,7 +4220,8 @@
   "variacao_ic95_min":-0.1020098545,
   "variacao_ic95_max":0.3365500479,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2166",
@@ -4120,7 +4252,8 @@
   "variacao_ic95_min":-0.1024471846,
   "variacao_ic95_max":0.4295884595,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8141",
@@ -4151,7 +4284,8 @@
   "variacao_ic95_min":-0.0183933592,
   "variacao_ic95_max":0.5606504383,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7533",
@@ -4182,7 +4316,8 @@
   "variacao_ic95_min":0.0319758869,
   "variacao_ic95_max":0.5953161203,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8142",
@@ -4213,7 +4348,8 @@
   "variacao_ic95_min":-0.2192050862,
   "variacao_ic95_max":0.3020139652,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3119",
@@ -4244,7 +4380,8 @@
   "variacao_ic95_min":-0.1710679847,
   "variacao_ic95_max":0.350086616,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2250",
@@ -4275,7 +4412,8 @@
   "variacao_ic95_min":0.1040873416,
   "variacao_ic95_max":0.7853288698,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3112",
@@ -4306,7 +4444,8 @@
   "variacao_ic95_min":-0.2008550505,
   "variacao_ic95_max":0.2556383286,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"6122",
@@ -4337,7 +4476,8 @@
   "variacao_ic95_min":0.0396927608,
   "variacao_ic95_max":0.7073012286,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5242",
@@ -4368,7 +4508,8 @@
   "variacao_ic95_min":0.4158828003,
   "variacao_ic95_max":1.3354538272,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1330",
@@ -4399,7 +4540,8 @@
   "variacao_ic95_min":-0.1906801803,
   "variacao_ic95_max":0.4024008054,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2265",
@@ -4430,7 +4572,8 @@
   "variacao_ic95_min":0.1563720652,
   "variacao_ic95_max":0.8218276402,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3521",
@@ -4461,7 +4604,8 @@
   "variacao_ic95_min":0.481935422,
   "variacao_ic95_max":1.7300802744,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3431",
@@ -4492,7 +4636,8 @@
   "variacao_ic95_min":-0.1611087576,
   "variacao_ic95_max":0.5023339482,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4225",
@@ -4523,7 +4668,8 @@
   "variacao_ic95_min":-0.117917093,
   "variacao_ic95_max":0.4264446385,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2635",
@@ -4554,7 +4700,8 @@
   "variacao_ic95_min":-0.1445318714,
   "variacao_ic95_max":0.2928658477,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5412",
@@ -4585,7 +4732,8 @@
   "variacao_ic95_min":-0.1200813367,
   "variacao_ic95_max":0.3361313814,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7536",
@@ -4616,7 +4764,8 @@
   "variacao_ic95_min":-0.3233886763,
   "variacao_ic95_max":0.3663717951,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1120",
@@ -4647,7 +4796,8 @@
   "variacao_ic95_min":-0.2087700887,
   "variacao_ic95_max":0.4614736706,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7123",
@@ -4678,7 +4828,8 @@
   "variacao_ic95_min":-0.1793572938,
   "variacao_ic95_max":0.3094906165,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4312",
@@ -4709,7 +4860,8 @@
   "variacao_ic95_min":0.2339149335,
   "variacao_ic95_max":1.0375814985,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8183",
@@ -4740,7 +4892,8 @@
   "variacao_ic95_min":-0.0670998956,
   "variacao_ic95_max":0.788519405,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1212",
@@ -4771,7 +4924,8 @@
   "variacao_ic95_min":-0.1074917675,
   "variacao_ic95_max":0.5411691273,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4229",
@@ -4802,7 +4956,8 @@
   "variacao_ic95_min":0.2190108792,
   "variacao_ic95_max":1.1250591326,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2320",
@@ -4833,7 +4988,8 @@
   "variacao_ic95_min":0.0056760006,
   "variacao_ic95_max":0.7173396915,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3114",
@@ -4864,7 +5020,8 @@
   "variacao_ic95_min":-0.2866389773,
   "variacao_ic95_max":0.126924251,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7214",
@@ -4895,7 +5052,8 @@
   "variacao_ic95_min":-0.2577813571,
   "variacao_ic95_max":0.2071321173,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1211",
@@ -4926,7 +5084,8 @@
   "variacao_ic95_min":0.1046837312,
   "variacao_ic95_max":1.043469923,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9411",
@@ -4957,7 +5116,8 @@
   "variacao_ic95_min":-0.294844287,
   "variacao_ic95_max":0.1675341899,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3251",
@@ -4988,7 +5148,8 @@
   "variacao_ic95_min":-0.1224134724,
   "variacao_ic95_max":0.4061968949,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7122",
@@ -5019,7 +5180,8 @@
   "variacao_ic95_min":-0.2235577336,
   "variacao_ic95_max":0.4186329216,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3412",
@@ -5050,7 +5212,8 @@
   "variacao_ic95_min":-0.1705352835,
   "variacao_ic95_max":0.3100799903,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8211",
@@ -5081,7 +5244,8 @@
   "variacao_ic95_min":-0.2748925293,
   "variacao_ic95_max":0.3663790645,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8121",
@@ -5112,7 +5276,8 @@
   "variacao_ic95_min":-0.2402590878,
   "variacao_ic95_max":0.3603659278,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5413",
@@ -5143,7 +5308,8 @@
   "variacao_ic95_min":-0.05460812,
   "variacao_ic95_max":0.6258223803,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2652",
@@ -5174,7 +5340,8 @@
   "variacao_ic95_min":-0.3991339492,
   "variacao_ic95_max":0.0344234797,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3311",
@@ -5205,7 +5372,8 @@
   "variacao_ic95_min":-0.2404972925,
   "variacao_ic95_max":0.3485879664,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1112",
@@ -5236,7 +5404,8 @@
   "variacao_ic95_min":-0.1102337994,
   "variacao_ic95_max":0.5414309584,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7127",
@@ -5267,7 +5436,8 @@
   "variacao_ic95_min":0.0141609611,
   "variacao_ic95_max":0.8354518197,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2353",
@@ -5298,7 +5468,8 @@
   "variacao_ic95_min":-0.2987136733,
   "variacao_ic95_max":0.2622940927,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2636",
@@ -5329,7 +5500,8 @@
   "variacao_ic95_min":-0.466439583,
   "variacao_ic95_max":-0.111157552,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8212",
@@ -5360,7 +5532,8 @@
   "variacao_ic95_min":-0.166557791,
   "variacao_ic95_max":0.4954301941,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7534",
@@ -5391,7 +5564,8 @@
   "variacao_ic95_min":-0.1849692039,
   "variacao_ic95_max":0.5156820899,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2144",
@@ -5422,7 +5596,8 @@
   "variacao_ic95_min":-0.1984672755,
   "variacao_ic95_max":0.4871540825,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2514",
@@ -5453,7 +5628,8 @@
   "variacao_ic95_min":0.2541918985,
   "variacao_ic95_max":1.9245812508,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7322",
@@ -5484,7 +5660,8 @@
   "variacao_ic95_min":-0.2150752003,
   "variacao_ic95_max":0.4330240787,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3344",
@@ -5515,7 +5692,8 @@
   "variacao_ic95_min":-0.1212822482,
   "variacao_ic95_max":0.6011408335,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7113",
@@ -5546,7 +5724,8 @@
   "variacao_ic95_min":-0.1308716696,
   "variacao_ic95_max":0.6437842867,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3512",
@@ -5577,7 +5756,8 @@
   "variacao_ic95_min":-0.0705066191,
   "variacao_ic95_max":0.9220886883,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1324",
@@ -5608,7 +5788,8 @@
   "variacao_ic95_min":-0.2154487289,
   "variacao_ic95_max":0.4667034914,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7319",
@@ -5639,7 +5820,8 @@
   "variacao_ic95_min":-0.3690219194,
   "variacao_ic95_max":1.0366869483,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2151",
@@ -5670,7 +5852,8 @@
   "variacao_ic95_min":-0.2828548329,
   "variacao_ic95_max":0.3235603699,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5321",
@@ -5701,7 +5884,8 @@
   "variacao_ic95_min":-0.3245073633,
   "variacao_ic95_max":0.2365172124,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3118",
@@ -5732,7 +5916,8 @@
   "variacao_ic95_min":-0.2791347121,
   "variacao_ic95_max":0.3866451925,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3213",
@@ -5763,7 +5948,8 @@
   "variacao_ic95_min":-0.341989002,
   "variacao_ic95_max":0.2970866726,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2131",
@@ -5794,7 +5980,8 @@
   "variacao_ic95_min":-0.2537968206,
   "variacao_ic95_max":0.5169954561,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7513",
@@ -5825,7 +6012,8 @@
   "variacao_ic95_min":-0.388893933,
   "variacao_ic95_max":0.0872676521,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7421",
@@ -5856,7 +6044,8 @@
   "variacao_ic95_min":-0.2644692076,
   "variacao_ic95_max":0.4708764187,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"6210",
@@ -5887,7 +6076,8 @@
   "variacao_ic95_min":-0.1290680009,
   "variacao_ic95_max":0.6532831602,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5329",
@@ -5918,7 +6108,8 @@
   "variacao_ic95_min":-0.0686711667,
   "variacao_ic95_max":0.7142107413,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2132",
@@ -5949,7 +6140,8 @@
   "variacao_ic95_min":0.0035391272,
   "variacao_ic95_max":0.9742898769,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8156",
@@ -5980,7 +6172,8 @@
   "variacao_ic95_min":-0.562024089,
   "variacao_ic95_max":0.1042396671,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3355",
@@ -6011,7 +6204,8 @@
   "variacao_ic95_min":-0.2032319413,
   "variacao_ic95_max":0.4634236877,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3211",
@@ -6042,7 +6236,8 @@
   "variacao_ic95_min":-0.2015721457,
   "variacao_ic95_max":0.4859288823,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1342",
@@ -6073,7 +6268,8 @@
   "variacao_ic95_min":-0.3339840497,
   "variacao_ic95_max":0.4846234456,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7413",
@@ -6104,7 +6300,8 @@
   "variacao_ic95_min":-0.1848501914,
   "variacao_ic95_max":0.494914712,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4221",
@@ -6135,7 +6332,8 @@
   "variacao_ic95_min":0.2346747693,
   "variacao_ic95_max":1.613286971,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7314",
@@ -6166,7 +6364,8 @@
   "variacao_ic95_min":-0.429528769,
   "variacao_ic95_max":0.0804376433,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"0512",
@@ -6197,7 +6396,8 @@
   "variacao_ic95_min":-0.2991227228,
   "variacao_ic95_max":0.4201254175,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8172",
@@ -6228,7 +6428,8 @@
   "variacao_ic95_min":-0.3842521999,
   "variacao_ic95_max":0.04625761,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2269",
@@ -6259,7 +6460,8 @@
   "variacao_ic95_min":-0.0574932283,
   "variacao_ic95_max":1.0610971546,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7317",
@@ -6290,7 +6492,8 @@
   "variacao_ic95_min":-0.5200156896,
   "variacao_ic95_max":-0.1123020092,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4224",
@@ -6321,7 +6524,8 @@
   "variacao_ic95_min":-0.2506154117,
   "variacao_ic95_max":0.3767877567,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1311",
@@ -6352,7 +6556,8 @@
   "variacao_ic95_min":-0.2738358329,
   "variacao_ic95_max":0.2566861219,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4322",
@@ -6383,7 +6588,8 @@
   "variacao_ic95_min":-0.2836196988,
   "variacao_ic95_max":0.4894205677,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1349",
@@ -6414,7 +6620,8 @@
   "variacao_ic95_min":-0.2739736031,
   "variacao_ic95_max":0.666507742,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7125",
@@ -6445,7 +6652,8 @@
   "variacao_ic95_min":-0.4832264728,
   "variacao_ic95_max":0.0095248137,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8343",
@@ -6476,7 +6684,8 @@
   "variacao_ic95_min":-0.3193257728,
   "variacao_ic95_max":0.3176547971,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9214",
@@ -6507,7 +6716,8 @@
   "variacao_ic95_min":-0.4203785688,
   "variacao_ic95_max":0.6762949886,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5112",
@@ -6538,7 +6748,8 @@
   "variacao_ic95_min":-0.5334270826,
   "variacao_ic95_max":-0.0545283075,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2149",
@@ -6569,7 +6780,8 @@
   "variacao_ic95_min":-0.2395101046,
   "variacao_ic95_max":0.8479138228,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3212",
@@ -6600,7 +6812,8 @@
   "variacao_ic95_min":-0.2030234348,
   "variacao_ic95_max":0.5646863029,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9621",
@@ -6631,7 +6844,8 @@
   "variacao_ic95_min":-0.3738495973,
   "variacao_ic95_max":0.2241801749,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3434",
@@ -6662,7 +6876,8 @@
   "variacao_ic95_min":-0.2696336025,
   "variacao_ic95_max":0.670811734,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7523",
@@ -6693,7 +6908,8 @@
   "variacao_ic95_min":-0.354877708,
   "variacao_ic95_max":0.3019925185,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5419",
@@ -6724,7 +6940,8 @@
   "variacao_ic95_min":-0.1098332808,
   "variacao_ic95_max":0.7974510423,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"9121",
@@ -6755,7 +6972,8 @@
   "variacao_ic95_min":-0.2463053829,
   "variacao_ic95_max":0.4712663532,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3422",
@@ -6786,7 +7004,8 @@
   "variacao_ic95_min":0.051019965,
   "variacao_ic95_max":1.3701921454,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8350",
@@ -6817,7 +7036,8 @@
   "variacao_ic95_min":-0.1946147425,
   "variacao_ic95_max":0.5739385878,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3255",
@@ -6848,7 +7068,8 @@
   "variacao_ic95_min":-0.16703631,
   "variacao_ic95_max":0.6301798577,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4214",
@@ -6879,7 +7100,8 @@
   "variacao_ic95_min":-0.4005766056,
   "variacao_ic95_max":0.2466829733,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"3522",
@@ -6910,7 +7132,8 @@
   "variacao_ic95_min":-0.3148951857,
   "variacao_ic95_max":0.4285467685,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7222",
@@ -6941,7 +7164,8 @@
   "variacao_ic95_min":-0.4987287594,
   "variacao_ic95_max":0.0774912518,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8181",
@@ -6972,7 +7196,8 @@
   "variacao_ic95_min":-0.4472529208,
   "variacao_ic95_max":0.321717011,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"5411",
@@ -7003,7 +7228,8 @@
   "variacao_ic95_min":-0.0912237574,
   "variacao_ic95_max":1.0906165354,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2354",
@@ -7034,7 +7260,8 @@
   "variacao_ic95_min":-0.3261882575,
   "variacao_ic95_max":0.4139431209,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1323",
@@ -7065,7 +7292,8 @@
   "variacao_ic95_min":-0.4800163849,
   "variacao_ic95_max":0.0327607152,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7234",
@@ -7096,7 +7324,8 @@
   "variacao_ic95_min":-0.2558173235,
   "variacao_ic95_max":0.6663803801,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"8152",
@@ -7127,7 +7356,8 @@
   "variacao_ic95_min":-0.3878445361,
   "variacao_ic95_max":0.4808427542,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1111",
@@ -7158,7 +7388,8 @@
   "variacao_ic95_min":-0.1674669623,
   "variacao_ic95_max":0.6421100889,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4212",
@@ -7189,7 +7420,8 @@
   "variacao_ic95_min":-0.5522965684,
   "variacao_ic95_max":-0.1774688475,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7111",
@@ -7220,7 +7452,8 @@
   "variacao_ic95_min":-0.5285644637,
   "variacao_ic95_max":-0.0308359381,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"4416",
@@ -7251,7 +7484,8 @@
   "variacao_ic95_min":-0.4284352429,
   "variacao_ic95_max":0.17237638,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2352",
@@ -7282,7 +7516,40 @@
   "variacao_ic95_min":0.000118737,
   "variacao_ic95_max":1.0616595344,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
+ },
+ {
+  "cod":"8182",
+  "rotulo":"Operador de caldeira",
+  "nome_cod":"Operadores de máquinas de vapor e caldeiras",
+  "isco":"8182",
+  "ligacao":"direto",
+  "titulo_oit":"Steam Engine and Boiler Operators",
+  "oit_media":0.2,
+  "oit_desvio":0.04,
+  "oit_gradiente":"Not Exposed",
+  "oit_tarefas":7.0,
+  "oit_media_2023":0.23,
+  "anthropic_exposicao":0.0,
+  "anthropic_soc":1.0,
+  "amostra":92,
+  "trabalhadores":47328.5364,
+  "trabalhadores_ep":7621.7226,
+  "renda_mediana":2600.0,
+  "renda_media":2851.512,
+  "pct_informal":0.0509,
+  "pct_superior":0.0516,
+  "pct_mulheres":0.0,
+  "horas_semana":43.528,
+  "amostra_2022":100.0,
+  "trabalhadores_2022":42941.6367,
+  "variacao":0.1022,
+  "variacao_ic95_min":-0.2753,
+  "variacao_ic95_max":0.6762,
+  "variacao_significativa":false,
+  "publicavel":true,
+  "amostra_pequena":true
  },
  {
   "cod":"0411",
@@ -7313,7 +7580,8 @@
   "variacao_ic95_min":-0.3146209088,
   "variacao_ic95_max":0.6963273486,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2133",
@@ -7344,7 +7612,8 @@
   "variacao_ic95_min":0.5020014504,
   "variacao_ic95_max":2.3942624131,
   "variacao_significativa":true,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"1411",
@@ -7375,7 +7644,40 @@
   "variacao_ic95_min":-0.0430114389,
   "variacao_ic95_max":1.2000733491,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
+ },
+ {
+  "cod":"4412",
+  "rotulo":"Trabalhador dos correios",
+  "nome_cod":"Trabalhadores de serviços de correios",
+  "isco":"4412",
+  "ligacao":"direto",
+  "titulo_oit":"Mail Carriers and Sorting Clerks",
+  "oit_media":0.41,
+  "oit_desvio":0.15,
+  "oit_gradiente":"Exposed: Gradient 2",
+  "oit_tarefas":4.0,
+  "oit_media_2023":0.48,
+  "anthropic_exposicao":0.0082,
+  "anthropic_soc":5.0,
+  "amostra":94,
+  "trabalhadores":45052.0914,
+  "trabalhadores_ep":6037.5083,
+  "renda_mediana":4000.0,
+  "renda_media":3885.8876,
+  "pct_informal":0.0544,
+  "pct_superior":0.2749,
+  "pct_mulheres":0.1844,
+  "horas_semana":41.3593,
+  "amostra_2022":117.0,
+  "trabalhadores_2022":64738.5287,
+  "variacao":-0.3041,
+  "variacao_ic95_min":-0.5132,
+  "variacao_ic95_max":-0.0052,
+  "variacao_significativa":true,
+  "publicavel":true,
+  "amostra_pequena":true
  },
  {
   "cod":"9311",
@@ -7406,7 +7708,8 @@
   "variacao_ic95_min":-0.1882263724,
   "variacao_ic95_max":1.2952657846,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2355",
@@ -7437,7 +7740,8 @@
   "variacao_ic95_min":-0.4890234111,
   "variacao_ic95_max":0.080755672,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7544",
@@ -7468,7 +7772,8 @@
   "variacao_ic95_min":-0.2178379761,
   "variacao_ic95_max":0.7038105643,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"2266",
@@ -7499,7 +7804,8 @@
   "variacao_ic95_min":-0.0523293697,
   "variacao_ic95_max":1.0968619901,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
  },
  {
   "cod":"7514",
@@ -7530,7 +7836,72 @@
   "variacao_ic95_min":-0.3358416334,
   "variacao_ic95_max":0.5341382585,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
+ },
+ {
+  "cod":"1439",
+  "rotulo":null,
+  "nome_cod":"Gerentes de serviços não classificados anteriormente",
+  "isco":"143",
+  "ligacao":"subgrupo",
+  "titulo_oit":null,
+  "oit_media":0.32,
+  "oit_desvio":0.1,
+  "oit_gradiente":"(média do subgrupo)",
+  "oit_tarefas":null,
+  "oit_media_2023":null,
+  "anthropic_exposicao":0.0643,
+  "anthropic_soc":null,
+  "amostra":78,
+  "trabalhadores":35976.406,
+  "trabalhadores_ep":5304.0136,
+  "renda_mediana":4000.0,
+  "renda_media":5973.9899,
+  "pct_informal":0.1845,
+  "pct_superior":0.283,
+  "pct_mulheres":0.4822,
+  "horas_semana":44.3354,
+  "amostra_2022":127.0,
+  "trabalhadores_2022":78973.882,
+  "variacao":-0.5445,
+  "variacao_ic95_min":-0.6886,
+  "variacao_ic95_max":-0.3336,
+  "variacao_significativa":true,
+  "publicavel":true,
+  "amostra_pequena":true
+ },
+ {
+  "cod":"4211",
+  "rotulo":"Caixa de banco",
+  "nome_cod":"Caixas de banco e afins",
+  "isco":"4211",
+  "ligacao":"direto",
+  "titulo_oit":"Bank Tellers and Related Clerks",
+  "oit_media":0.58,
+  "oit_desvio":0.09,
+  "oit_gradiente":"Exposed: Gradient 3",
+  "oit_tarefas":6.0,
+  "oit_media_2023":0.72,
+  "anthropic_exposicao":0.0115,
+  "anthropic_soc":2.0,
+  "amostra":95,
+  "trabalhadores":35738.3622,
+  "trabalhadores_ep":5185.9074,
+  "renda_mediana":4000.0,
+  "renda_media":5701.7557,
+  "pct_informal":0.0171,
+  "pct_superior":0.6636,
+  "pct_mulheres":0.5406,
+  "horas_semana":35.5973,
+  "amostra_2022":126.0,
+  "trabalhadores_2022":67256.2882,
+  "variacao":-0.4686,
+  "variacao_ic95_min":-0.6298,
+  "variacao_ic95_max":-0.2373,
+  "variacao_significativa":true,
+  "publicavel":true,
+  "amostra_pequena":true
  },
  {
   "cod":"3142",
@@ -7561,6 +7932,135 @@
   "variacao_ic95_min":-0.3440883277,
   "variacao_ic95_max":0.3334915391,
   "variacao_significativa":false,
-  "publicavel":true
+  "publicavel":true,
+  "amostra_pequena":false
+ },
+ {
+  "cod":"9510",
+  "rotulo":"Ambulante de serviços",
+  "nome_cod":"Trabalhadores ambulantes dos serviços e afins",
+  "isco":"9510",
+  "ligacao":"direto",
+  "titulo_oit":"Street and Related Service Workers",
+  "oit_media":0.18,
+  "oit_desvio":0.09,
+  "oit_gradiente":"Not Exposed",
+  "oit_tarefas":8.0,
+  "oit_media_2023":0.28,
+  "anthropic_exposicao":null,
+  "anthropic_soc":null,
+  "amostra":66,
+  "trabalhadores":29430.3909,
+  "trabalhadores_ep":4843.4073,
+  "renda_mediana":800.0,
+  "renda_media":1127.6961,
+  "pct_informal":0.9373,
+  "pct_superior":0.0363,
+  "pct_mulheres":0.2821,
+  "horas_semana":34.087,
+  "amostra_2022":262.0,
+  "trabalhadores_2022":115255.5949,
+  "variacao":-0.7447,
+  "variacao_ic95_min":-0.8229,
+  "variacao_ic95_max":-0.6319,
+  "variacao_significativa":true,
+  "publicavel":true,
+  "amostra_pequena":true
+ },
+ {
+  "cod":"6114",
+  "rotulo":null,
+  "nome_cod":"Agricultores e trabalhadores qualificados de cultivos mistos",
+  "isco":"6114",
+  "ligacao":"direto",
+  "titulo_oit":"Mixed Crop Growers",
+  "oit_media":0.17,
+  "oit_desvio":0.12,
+  "oit_gradiente":"Not Exposed",
+  "oit_tarefas":11.0,
+  "oit_media_2023":0.17,
+  "anthropic_exposicao":0.0,
+  "anthropic_soc":2.0,
+  "amostra":72,
+  "trabalhadores":17717.6061,
+  "trabalhadores_ep":3451.6912,
+  "renda_mediana":1621.0,
+  "renda_media":1725.6466,
+  "pct_informal":0.8786,
+  "pct_superior":0.0586,
+  "pct_mulheres":0.2155,
+  "horas_semana":39.3167,
+  "amostra_2022":113.0,
+  "trabalhadores_2022":27008.8219,
+  "variacao":-0.344,
+  "variacao_ic95_min":-0.6008,
+  "variacao_ic95_max":0.078,
+  "variacao_significativa":false,
+  "publicavel":true,
+  "amostra_pequena":true
+ },
+ {
+  "cod":"4227",
+  "rotulo":"Entrevistador de pesquisa",
+  "nome_cod":"Entrevistadores de pesquisas de mercado",
+  "isco":"4227",
+  "ligacao":"direto",
+  "titulo_oit":"Survey and Market Research Interviewers",
+  "oit_media":0.55,
+  "oit_desvio":0.16,
+  "oit_gradiente":"Exposed: Gradient 3",
+  "oit_tarefas":5.0,
+  "oit_media_2023":0.71,
+  "anthropic_exposicao":0.3851,
+  "anthropic_soc":1.0,
+  "amostra":41,
+  "trabalhadores":14316.7609,
+  "trabalhadores_ep":2980.5743,
+  "renda_mediana":3900.0,
+  "renda_media":4163.8384,
+  "pct_informal":0.0152,
+  "pct_superior":0.6028,
+  "pct_mulheres":0.3837,
+  "horas_semana":37.742,
+  "amostra_2022":232.0,
+  "trabalhadores_2022":93932.6926,
+  "variacao":-0.8476,
+  "variacao_ic95_min":-0.9021,
+  "variacao_ic95_max":-0.7627,
+  "variacao_significativa":true,
+  "publicavel":true,
+  "amostra_pequena":true
+ },
+ {
+  "cod":"3314",
+  "rotulo":"Técnico de estatística",
+  "nome_cod":"Profissionais de nível médio de serviços estatísticos, matemáticos e afins",
+  "isco":"3314",
+  "ligacao":"direto",
+  "titulo_oit":"Statistical, Mathematical and Related Associate Professionals",
+  "oit_media":0.57,
+  "oit_desvio":0.1,
+  "oit_gradiente":"Exposed: Gradient 3",
+  "oit_tarefas":8.0,
+  "oit_media_2023":0.48,
+  "anthropic_exposicao":0.4723,
+  "anthropic_soc":4.0,
+  "amostra":23,
+  "trabalhadores":9055.4048,
+  "trabalhadores_ep":2418.5238,
+  "renda_mediana":2000.0,
+  "renda_media":3531.6314,
+  "pct_informal":0.4622,
+  "pct_superior":0.3043,
+  "pct_mulheres":0.4374,
+  "horas_semana":29.3824,
+  "amostra_2022":103.0,
+  "trabalhadores_2022":66838.2539,
+  "variacao":-0.8645,
+  "variacao_ic95_min":-0.9247,
+  "variacao_ic95_max":-0.7563,
+  "variacao_significativa":true,
+  "publicavel":true,
+  "amostra_pequena":true
  }
 ]

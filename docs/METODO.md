@@ -37,29 +37,36 @@ README sai de `dados/final/`.
 6. **Variação 2022 → 2026:** razão dos totais, com intervalo de 95% pelo método delta no logaritmo:
    `var(log R) ≈ (ep₁/T₁)² + (ep₀/T₀)²`. **Cresceu** se o intervalo inteiro fica acima de zero,
    **encolheu** se fica abaixo, **estável** se cruza o zero.
-7. **Corte de publicação:** pelo menos 100 entrevistas no 2º tri/2026. Ficam 244 das 431 ocupações, com 96%
-   dos ocupados. As demais estão em `dados/final/profissoes.csv` com `publicavel = False`.
+7. **Corte de publicação:** pelo menos 100 entrevistas no 3º tri/2022 **ou** no 2º tri/2026. Ficam 252 das 431
+   ocupações, com 97% dos ocupados. Até 27/12/2026 o corte olhava só 2026 e escondia quem encolheu: caixas de
+   banco foram de 126 para 95 entrevistas e sumiam do mapa. As 8 que passam só por 2022 saem marcadas
+   (`amostra_pequena`): a variação vale, com o intervalo dela, mas renda, informalidade e escolaridade são
+   pouco precisas. As demais estão em `dados/final/profissoes.csv` com `publicavel = False`.
 8. **Segunda medida:** ISCO → SOC 2010 → SOC 2018 e média das notas da Anthropic dos SOC ligados.
 
 ## Conferências automáticas (`tests/test_estudo.py`)
 
 - Total de ocupados e informalidade de cada trimestre contra o SIDRA (tabelas 4093 e 8529).
 - Mediana ponderada, variância por desenho e regra de informalidade em casos pequenos feitos à mão.
-- Ponte COD → ISCO e coerência da saída final (n ≥ 100, notas entre 0 e 1, códigos únicos, intervalo contém a estimativa, cobertura acima de 90%).
+- Ponte COD → ISCO e coerência da saída final (n ≥ 100 em um dos dois trimestres, notas entre 0 e 1, códigos únicos, intervalo contém a estimativa, cobertura acima de 90%).
 
 ## O que saiu
 
-| Faixa de exposição (OIT) | Profissões | Trabalhadores 2026 | Variação desde 2022 |
-|---|---|---|---|
-| baixa (< 0,25) | 112 | 52,8 milhões | +2% |
-| média (0,25 a 0,40) | 83 | 28,8 milhões | +13% |
-| alta (0,40 a 0,50) | 27 | 10,9 milhões | +6% |
-| muito alta (≥ 0,50) | 22 | 10,2 milhões | +7% |
+| Faixa de exposição (OIT) | Profissões | Trabalhadores 2026 | Variação desde 2022 | Intervalo de 95% |
+|---|---|---|---|---|
+| baixa (< 0,25) | 115 | 52,8 milhões | +2% | 0% a +4% |
+| média (0,25 a 0,40) | 84 | 28,8 milhões | +13% | +11% a +16% |
+| alta (0,40 a 0,50) | 28 | 10,9 milhões | +6% | +2% a +10% |
+| muito alta (≥ 0,50) | 25 | 10,2 milhões | +7% | +3% a +11% |
 
-A coluna de profissões conta as publicadas. Trabalhadores e variação somam **todas** as ocupações com nota da OIT:
-o corte de 100 entrevistas olha só 2026, e somar apenas as publicadas favorecia quem cresceu (a faixa muito alta dava +10%).
+A coluna de profissões conta as publicadas. Trabalhadores e variação somam **todas** as ocupações com nota da OIT,
+também as pequenas. O intervalo sai do desenho da PNAD, com a faixa inteira como um total só (etapas 5 e 6). Os valores
+desta coluna estão arredondados: são da conta de 20/12/2026, e o `estudo.py` passa a gravar os exatos quando rodar com os microdados.
 
-Correlações de Spearman nas 244: exposição × variação 0,23; exposição × renda 0,41; OIT × Anthropic 0,74.
+Correlações de Spearman nas 252: exposição × variação 0,19; exposição × renda 0,42; OIT × Anthropic 0,74.
+
+**A faixa cresceu, mas nem toda profissão dela.** Entre as muito expostas, encolheram caixas de banco (−47%; intervalo de
+−63% a −24%), secretárias, entrevistadores de pesquisa e técnicos de estatística (sobre os dois últimos, ver Limites).
 
 ## Limites
 
@@ -69,7 +76,11 @@ Correlações de Spearman nas 244: exposição × variação 0,23; exposição �
   Profissões de escritório podem ter crescido por motivos que nada têm a ver com IA. Não há grupo de controle.
 - **Dois retratos, não uma série.** Comparamos dois trimestres; sazonalidade entre o 3º e o 2º trimestre
   afeta algumas ocupações (agricultura, por exemplo).
-- **Amostra.** Ocupações pequenas têm intervalos largos; por isso 149 das 244 aparecem como estáveis.
+- **Amostra.** Ocupações pequenas têm intervalos largos; por isso 151 das 252 aparecem como estáveis.
+- **Censo 2022 no trimestre de comparação.** A coleta do Censo começou em 1º/08/2022, dentro do 3º trimestre, e
+  contratou muita gente por alguns meses. Isso provavelmente explica parte da queda de entrevistadores de pesquisa
+  (4227, −85%) e técnicos de estatística (3314, −86%). É hipótese: confirmar pede a série de 2021 e 2023. Sem as duas,
+  a faixa muito alta iria de +7% para perto de +9%.
 - **Tarefas internacionais.** A ISCO-08 descreve as tarefas de forma genérica; a rotina no Brasil pode ser
   outra. O índice da Anthropic mede uso nos EUA.
 - **Equivalências.** COD → ISCO e ISCO → SOC não são um para um. Na OIT, a média publicada dos encanadores

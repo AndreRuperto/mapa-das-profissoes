@@ -21,7 +21,7 @@ REF = RAIZ / "dados" / "referencia"
 FINAL = RAIZ / "dados" / "final"
 
 ATUAL, ANTES = "2026t2", "2022t3"  # 2022t3: último trimestre antes do ChatGPT (30/11/2022)
-N_MINIMO = 100  # pessoas na amostra para publicar a linha (abaixo disso, a estimativa é instável)
+N_MINIMO = 100  # pessoas na amostra, em 2022 ou em 2026, para publicar a linha (ver `publicaveis`)
 
 # Informalidade no conceito do IBGE (VD4009): empregado do setor privado sem carteira (2), doméstico
 # sem carteira (4), familiar auxiliar (10) e empregador/conta própria (8, 9) sem CNPJ. O empregado do
@@ -212,12 +212,42 @@ def faixa_exposicao(notas: pd.Series) -> pd.Series:
     return pd.cut(notas, [0, 0.25, 0.4, 0.5, 1.0001], labels=["baixa (<0,25)", "média (0,25-0,40)", "alta (0,40-0,50)", "muito alta (≥0,50)"], right=False)
 
 
+def publicaveis(t: pd.DataFrame) -> pd.Series:
+    """Ocupações com nota da OIT e pelo menos N_MINIMO entrevistas em um dos dois trimestres.
+
+    Olhar só o trimestre atual escondia justamente quem encolheu: caixas de banco tinham 126 entrevistas em
+    2022 e 95 em 2026, e sumiam do mapa. Quem fica abaixo do mínimo em 2026 sai marcado (`amostra_pequena`).
+    """
+    amostra = (t["amostra"] >= N_MINIMO) | (t["amostra_2022"] >= N_MINIMO)
+    return amostra & t["oit_media"].notna() & (t["cod"] != "0000")
+
+
+def ic95_variacao(atual, ep_atual, antes, ep_antes):
+    """Variação e intervalo de 95% pelo método delta no log.
+
+    Amostras independentes: um domicílio fica 5 trimestres na PNAD, e entre os dois trimestres há 15.
+    """
+    variacao = atual / antes - 1
+    ep_log = np.sqrt((ep_atual / atual) ** 2 + (ep_antes / antes) ** 2)
+    return variacao, np.exp(np.log1p(variacao) - 1.96 * ep_log) - 1, np.exp(np.log1p(variacao) + 1.96 * ep_log) - 1
+
+
+def ep_por_faixa(df: pd.DataFrame, faixa_por_cod: pd.Series) -> pd.Series:
+    """Erro padrão do total de cada faixa pelo desenho da PNAD.
+
+    A conta é feita na faixa inteira, e não somando as variâncias das ocupações: pessoas da mesma UPA
+    podem estar em ocupações diferentes da mesma faixa.
+    """
+    faixa = df["cod"].map(faixa_por_cod.astype(str)).to_numpy()
+    nomes = list(faixa_por_cod.cat.categories)
+    return pd.Series({f: math.sqrt(variancia_total(df, (faixa == f).astype(float))) for f in nomes})
+
+
 def totais_por_faixa(t: pd.DataFrame) -> pd.DataFrame:
     """Soma e variação de cada faixa, com todas as ocupações que têm nota da OIT.
 
-    O corte de N_MINIMO entrevistas vale só para publicar a linha de uma ocupação. Como ele olha o
-    trimestre atual, somar apenas as publicadas favoreceria quem cresceu (a faixa muito alta ia a +10%;
-    com todas, +7%). `ocupacoes`, renda e escolaridade continuam descrevendo as publicadas.
+    O corte de N_MINIMO entrevistas vale só para publicar a linha de uma ocupação; as pequenas também
+    entram na soma. `ocupacoes`, renda e escolaridade descrevem as publicadas.
     """
     com_nota = t[t["oit_media"].notna() & (t["cod"] != "0000")]
     pub = t[t["publicavel"]]
@@ -245,15 +275,13 @@ def main() -> None:
     t = cod.merge(ponte, on="cod").merge(notas.drop(columns=["isco", "ligacao"]), on="cod", how="left")
     t = t.merge(atual, on="cod", how="inner").merge(antes, on="cod", how="left")
 
-    # Variação de 2022t3 para 2026t2, com erro pelo método delta no log (amostras independentes:
-    # um domicílio fica 5 trimestres na PNAD, e entre os dois trimestres há 15).
-    t["variacao"] = t["trabalhadores"] / t["trabalhadores_2022"] - 1
-    ep_log = np.sqrt((t["trabalhadores_ep"] / t["trabalhadores"]) ** 2 + (t["trabalhadores_ep_2022"] / t["trabalhadores_2022"]) ** 2)
-    t["variacao_ic95_min"] = np.exp(np.log1p(t["variacao"]) - 1.96 * ep_log) - 1
-    t["variacao_ic95_max"] = np.exp(np.log1p(t["variacao"]) + 1.96 * ep_log) - 1
+    # Variação de 2022t3 para 2026t2.
+    t["variacao"], t["variacao_ic95_min"], t["variacao_ic95_max"] = ic95_variacao(
+        t["trabalhadores"], t["trabalhadores_ep"], t["trabalhadores_2022"], t["trabalhadores_ep_2022"])
     t["variacao_significativa"] = (t["variacao_ic95_min"] > 0) | (t["variacao_ic95_max"] < 0)
 
-    t["publicavel"] = (t["amostra"] >= N_MINIMO) & t["oit_media"].notna() & (t["cod"] != "0000")
+    t["publicavel"] = publicaveis(t)
+    t["amostra_pequena"] = t["publicavel"] & (t["amostra"] < N_MINIMO)
     rot = pd.read_csv(REF / "rotulos.csv", dtype=str)
     t = t.merge(rot, on="cod", how="left")
     sem = set(rot["cod"]) - set(t.loc[t["publicavel"], "cod"])
@@ -265,23 +293,42 @@ def main() -> None:
         "oit_media_2023", "anthropic_exposicao", "anthropic_soc", "amostra", "trabalhadores", "trabalhadores_ep",
         "renda_mediana", "renda_media", "pct_informal", "pct_superior", "pct_mulheres", "horas_semana",
         "amostra_2022", "trabalhadores_2022", "variacao", "variacao_ic95_min", "variacao_ic95_max",
-        "variacao_significativa", "publicavel",
+        "variacao_significativa", "publicavel", "amostra_pequena",
     ]
     t = t[colunas]
     t.to_csv(FINAL / "profissoes.csv", index=False, float_format="%.4f")
 
+    # Faixas de exposição e como cada faixa mudou desde 2022, com a margem de erro.
+    por_faixa = totais_por_faixa(t)
+    com_nota = t[t["oit_media"].notna() & (t["cod"] != "0000")]
+    faixa_por_cod = faixa_exposicao(com_nota.set_index("cod")["oit_media"])
+    ep_atual, ep_antes = (
+        ep_por_faixa(pd.read_parquet(INTER / f"pnad_{tri}.parquet", columns=["cod", "peso", "estrato", "upa"]), faixa_por_cod)
+        for tri in (ATUAL, ANTES)
+    )
+    _, por_faixa["variacao_ic95_min"], por_faixa["variacao_ic95_max"] = ic95_variacao(
+        por_faixa["trabalhadores"], ep_atual, por_faixa["trabalhadores_2022"], ep_antes)
+
     pub = t[t["publicavel"]].copy()
+    resumo = montar_resumo(t, pub, por_faixa, tot_atual, tot_antes)
+    (FINAL / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2, default=float), "utf-8")
+    pub.to_json(FINAL / "profissoes.json", orient="records", force_ascii=False, indent=1)
+
+    print(f"{len(t)} ocupações, {len(pub)} publicáveis ({resumo['cobertura_publicadas']:.0%} dos ocupados), {int(pub['amostra_pequena'].sum())} com amostra pequena")
+    print(f"exposição média ponderada (OIT): {resumo['exposicao_media_ponderada']:.3f}; Spearman OIT x Anthropic: {resumo['correlacao_oit_anthropic_spearman']:.2f}")
+    print(por_faixa[["ocupacoes", "variacao", "variacao_ic95_min", "variacao_ic95_max"]].round(3))
+
+
+def montar_resumo(t: pd.DataFrame, pub: pd.DataFrame, por_faixa: pd.DataFrame, tot_atual: dict, tot_antes: dict) -> dict:
     ocup_pub = pub["trabalhadores"].sum()
     exp_pond = np.average(pub["oit_media"], weights=pub["trabalhadores"])
     gradiente = pub.groupby("oit_gradiente")["trabalhadores"].sum().sort_values(ascending=False)
     corr = pub[["oit_media", "anthropic_exposicao"]].corr(method="spearman").iloc[0, 1]
 
-    # Faixas de exposição e como cada faixa mudou desde 2022.
-    por_faixa = totais_por_faixa(t)
     com_var = pub.dropna(subset=["variacao"])
     corr_var = com_var[["oit_media", "variacao"]].corr(method="spearman").iloc[0, 1]
     corr_renda = pub[["oit_media", "renda_mediana"]].corr(method="spearman").iloc[0, 1]
-    resumo = {
+    return {
         "trimestre_atual": "2º trimestre de 2026",
         "trimestre_antes": "3º trimestre de 2022",
         "ocupados_atual": tot_atual["ocupados"],
@@ -291,6 +338,7 @@ def main() -> None:
         "pct_informal_brasil": tot_atual["pct_informal"],
         "ocupacoes_cod": int(len(t)),
         "ocupacoes_publicadas": int(len(pub)),
+        "ocupacoes_amostra_pequena": int(pub["amostra_pequena"].sum()),
         "cobertura_publicadas": ocup_pub / tot_atual["ocupados"],
         "exposicao_media_ponderada": exp_pond,
         "trabalhadores_por_gradiente": gradiente.to_dict(),
@@ -302,12 +350,6 @@ def main() -> None:
         "ligacoes": t.groupby("ligacao")["trabalhadores"].sum().to_dict(),
         "n_minimo": N_MINIMO,
     }
-    (FINAL / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2, default=float), "utf-8")
-    pub.to_json(FINAL / "profissoes.json", orient="records", force_ascii=False, indent=1)
-
-    print(f"{len(t)} ocupações, {len(pub)} publicáveis ({resumo['cobertura_publicadas']:.0%} dos ocupados)")
-    print(f"exposição média ponderada (OIT): {exp_pond:.3f}; Spearman OIT x Anthropic: {corr:.2f}")
-    print(gradiente.map(lambda x: f"{x / 1e6:.1f} mi"))
 
 
 if __name__ == "__main__":

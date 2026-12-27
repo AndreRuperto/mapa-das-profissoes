@@ -32,6 +32,9 @@ function chipEstado(p, comNumero = true) {
   const e = ESTADO[p.estado];
   return `<span class="chip e-${p.estado}">${icone(e.icone, 14)}${e.palavra}${comNumero ? ` <span class="num">${varpct(p.var)}</span>` : ""}</span>`;
 }
+// Menos de 100 entrevistas em 2026: fica no mapa porque passava do mínimo em 2022 (senão a queda sumiria).
+const chipPequena = (p) => (p.pequena ? `<span class="chip" style="background:var(--cor-variacao-sem-dado-fundo);color:var(--cor-variacao-sem-dado-texto);border-color:var(--cor-variacao-sem-dado-borda)">Amostra pequena</span>` : "");
+const margem = (f) => `${varpct(f.variacao_ic95_min)} a ${varpct(f.variacao_ic95_max)}`;
 function chipGrad(p) {
   const [palavra, n] = GRAD[p.gradiente];
   const barras = [0, 1, 2, 3, 4].map((i) => `<rect x="${2 + i * 4.4}" y="${17 - i * 3}" width="3" height="${5 + i * 3}" rx="0.5" ${i < n ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1"'}/>`).join("");
@@ -101,7 +104,7 @@ function telaMapa() {
     </div>
     <div class="carimbo">
       <p class="rotulo">O achado</p>
-      <p class="p num">Até agora, as profissões mais expostas não encolheram. Com exposição muito alta, <strong>${varpct(muitoAlta.variacao)}</strong> de trabalhadores desde 2022; com exposição baixa, <strong>${varpct(baixa.variacao)}</strong>. Programadores (${varpct(PORCOD.get("2514").var)}) e desenvolvedores (${varpct(PORCOD.get("2512").var)}) estão entre as que mais cresceram.</p>
+      <p class="p num">Somadas, as profissões mais expostas não encolheram até agora. Com exposição muito alta, <strong>${varpct(muitoAlta.variacao)}</strong> de trabalhadores desde 2022 (margem de ${margem(muitoAlta)}); com exposição baixa, <strong>${varpct(baixa.variacao)}</strong> (${margem(baixa)}). Entre as muito expostas há de tudo: programadores cresceram ${varpct(PORCOD.get("2514").var)}, e caixas de banco encolheram ${pct(Math.abs(PORCOD.get("4211").var))}.</p>
     </div>
     <div class="filtros" role="radiogroup" aria-label="Mostrar profissões" id="filtros">
       ${[["todas", "Todas"], ["cresceu", "Cresceram"], ["encolheu", "Encolheram"], ["estavel", "Estáveis"]].map(([v, t]) => `<button type="button" role="radio" class="filtro" data-v="${v}" aria-checked="${estado.filtro === v}">${t} · <span class="num">${conta[v]}</span></button>`).join("")}
@@ -136,10 +139,11 @@ function telaMapa() {
         <div class="folha faixa">
           <p class="meta">Exposição ${esc(f.faixa)}</p>
           <p class="grande num">${varpct(f.variacao)}</p>
+          <p class="meta num">margem de erro (95%): ${margem(f)}</p>
           <p class="meta num">${pessoas(f.trabalhadores)} de pessoas · ${f.ocupacoes} profissões · renda mediana típica ${reais(f.renda_mediana_media)}</p>
         </div>`).join("")}
       </div>
-      <p class="meta">A exposição anda junto com a renda (Spearman ${nf(2).format(R.correlacao_exposicao_renda_spearman)}) e um pouco com o crescimento (${nf(2).format(R.correlacao_exposicao_variacao_spearman)}): até aqui, a IA está nas profissões que mais cresceram, não nas que encolheram. Isso não prova que a IA criou essas vagas; veja os <a href="#/metodo">limites do estudo</a>.</p>
+      <p class="meta">A exposição anda junto com a renda (Spearman ${nf(2).format(R.correlacao_exposicao_renda_spearman)}) e só um pouco com o crescimento (${nf(2).format(R.correlacao_exposicao_variacao_spearman)}): até aqui, a queda não se concentra nas profissões mais expostas. Isso não prova que a IA criou ou tirou vagas; veja os <a href="#/metodo">limites do estudo</a>.</p>
     </section>`;
 
   main.querySelectorAll("#filtros .filtro").forEach((b) => b.addEventListener("click", () => { estado.filtro = b.dataset.v; telaMapa(); }));
@@ -162,7 +166,7 @@ function desenharGrafico() {
   const renda = estado.eixoY === "renda";
   const z = estado.zoom;
   const x0 = z ? z.x0 : 0.05, x1 = z ? z.x1 : 0.70;
-  const [yLo, yHi] = z ? [z.y0, z.y1] : renda ? [Math.log(500), Math.log(20000)] : [-0.5, 1.3];
+  const [yLo, yHi] = z ? [z.y0, z.y1] : renda ? [Math.log(500), Math.log(20000)] : [-0.9, 1.3];
   const X = (v) => m.e + ((v - x0) / (x1 - x0)) * (W - m.e - m.d);
   const Xinv = (px) => x0 + ((px - m.e) / (W - m.e - m.d)) * (x1 - x0);
   const T = (v) => (renda ? Math.log(v) : v);
@@ -172,7 +176,7 @@ function desenharGrafico() {
   };
   const Tinv = (py) => yLo + ((H - m.b - py) / (H - m.t - m.b)) * (yHi - yLo);
   const dentro = (v, lo, hi) => v >= lo - 1e-9 && v <= hi + 1e-9;
-  const candY = renda ? [500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 15000, 20000] : [-0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.25];
+  const candY = renda ? [500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 15000, 20000] : [-0.75, -0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.25];
   let ticksY = candY.filter((v) => dentro(T(v), yLo, yHi));
   while (ticksY.length > (estreito ? 9 : 10)) ticksY = ticksY.filter((_, i) => i % 2 === 0);
   const rotY = (v) => (renda ? (v >= 1000 ? `R$ ${nf(v % 1000 ? 1 : 0).format(v / 1000)} mil` : `R$ ${v}`) : varpct(v));
@@ -247,7 +251,7 @@ function desenharGrafico() {
     const c = ev.target.closest(".bolha");
     if (!c) { dica.hidden = true; return; }
     const p = PORCOD.get(c.dataset.cod);
-    dica.innerHTML = `<strong>${esc(p.nome)}</strong>Exposição ${nota(p.expo)} · ${reais(p.renda)} · ${pessoas(p.trab)} pessoas<br>${ESTADO[p.estado].palavra} ${varpct(p.var)} desde 2022`;
+    dica.innerHTML = `<strong>${esc(p.nome)}</strong>Exposição ${nota(p.expo)} · ${reais(p.renda)} · ${pessoas(p.trab)} pessoas<br>${ESTADO[p.estado].palavra} ${varpct(p.var)} desde 2022${p.pequena ? " · amostra pequena" : ""}`;
     dica.hidden = false;
     const caixa = area.getBoundingClientRect();
     const px = (ev.clientX ?? caixa.left + Number(c.getAttribute("cx"))) - caixa.left;
@@ -311,7 +315,7 @@ function painel() {
     <div class="painel-topo"><h2 class="t2">${esc(p.nome)}</h2><span class="codigo">${p.cod}</span></div>
     <p class="p num">Exposição à IA: <strong>${nota(p.expo)}</strong> de 1.</p>
     <p class="meta num" style="color:var(--cor-texto-primario);font-size:15px">${reais(p.renda)} por mês (${nf(1).format(vezes)}× a mediana do Brasil) · ${pessoas(p.trab)} pessoas</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px">${chipEstado(p)}${chipGrad(p)}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">${chipEstado(p)}${chipGrad(p)}${chipPequena(p)}</div>
     <a class="btn btn-primario" href="#/p/${p.cod}" style="margin-top:4px">Ver a ficha de ${esc(p.nome)}</a>
     <label class="meta" for="escolha" style="margin-top:8px">Ou escolha outra profissão</label>
     <select id="escolha" class="campo-select" style="min-height:44px;font:inherit;padding:0 8px;border:1px solid var(--cor-borda-interativa);border-radius:var(--raio-medio);background:var(--cor-fundo-superficie);color:var(--cor-texto-primario)">
@@ -336,7 +340,7 @@ function telaLista() {
   main.innerHTML = `
     <div class="abertura">
       <h1 class="t1" style="font-size:clamp(28px,5vw,40px)">Todas as ${P.length} profissões</h1>
-      <p class="p">Procure pelo nome, pelo código da ocupação (COD, do IBGE) ou pelo título em inglês da OIT. Profissões com menos de 100 entrevistas na PNAD aparecem no fim, sem números.</p>
+      <p class="p">Procure pelo nome, pelo código da ocupação (COD, do IBGE) ou pelo título em inglês da OIT. Entram as que tiveram pelo menos 100 entrevistas na PNAD em 2022 ou em 2026; quem caiu abaixo disso leva o aviso “amostra pequena”. As demais aparecem na busca, no fim, sem números.</p>
     </div>
     <div class="busca-barra">
       <div class="campo"><label for="q">Buscar profissão</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: professor, 2512, nurse" value="${esc(estado.busca)}"></div>
@@ -356,8 +360,8 @@ function telaLista() {
     $("#linhas").innerHTML = lista.map((p) => `<tr>
         <td><a href="#/p/${p.cod}">${esc(p.nome)}</a><br><span class="codigo" style="font-size:13px">${p.cod}</span></td>
         <td class="n">${nota(p.expo)}</td><td class="n">${pessoas(p.trab)}</td><td class="n">${reais(p.renda)}</td>
-        <td>${chipEstado(p)}</td></tr>`).join("") +
-      poucos.map((p) => `<tr><td>${esc(p.nome)}<br><span class="codigo" style="font-size:13px">${p.cod}</span></td><td colspan="4"><span class="chip" style="background:var(--cor-variacao-sem-dado-fundo);color:var(--cor-variacao-sem-dado-texto);border-color:var(--cor-variacao-sem-dado-borda)">${icone('<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>', 14)}Sem dado</span> <span class="meta">${p.motivo === "oit" ? "sem nota de exposição na OIT" : `só ${p.amostra} entrevistas; o mínimo é 100`}</span></td></tr>`).join("");
+        <td>${chipEstado(p)}${p.pequena ? ` ${chipPequena(p)}` : ""}</td></tr>`).join("") +
+      poucos.map((p) => `<tr><td>${esc(p.nome)}<br><span class="codigo" style="font-size:13px">${p.cod}</span></td><td colspan="4"><span class="chip" style="background:var(--cor-variacao-sem-dado-fundo);color:var(--cor-variacao-sem-dado-texto);border-color:var(--cor-variacao-sem-dado-borda)">${icone('<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>', 14)}Sem dado</span> <span class="meta">${p.motivo === "oit" ? "sem nota de exposição na OIT" : `só ${p.amostra} entrevistas em 2026 e menos de 100 em 2022`}</span></td></tr>`).join("");
     $("#contagem").textContent = `${lista.length} ${lista.length === 1 ? "profissão" : "profissões"}${poucos.length ? ` e ${poucos.length} sem amostra suficiente` : ""}.`;
     $("#vazio").innerHTML = lista.length + poucos.length ? "" : `<div class="vazio"><p class="t2">Nenhuma profissão com “${esc(estado.busca)}”.</p><p class="meta">Tente outro nome, o código de 4 dígitos ou um título em inglês. As 431 ocupações do IBGE estão no arquivo de dados.</p></div>`;
   };
@@ -375,7 +379,7 @@ function telaFicha(cod) {
     document.title = `${pouco ? pouco.nome : "Código não encontrado"} · Mapa das Profissões`;
     main.innerHTML = `<a class="voltar" href="#/lista">${icone('<path d="M15 18l-6-6 6-6"/>', 20)}Todas as profissões</a>
       <div class="vazio folha"><p class="t2">${pouco ? esc(pouco.nome) : `Código ${esc(cod)} não encontrado`}</p>
-      <p class="meta">${!pouco ? "Confira o código na lista." : pouco.motivo === "oit" ? "Esta ocupação não tem nota de exposição na OIT (é o caso das forças armadas), por isso fica fora do mapa." : `A PNAD tem só ${pouco.amostra} entrevistas desta ocupação no trimestre; com menos de 100, a estimativa é instável e não publicamos.`}</p></div>`;
+      <p class="meta">${!pouco ? "Confira o código na lista." : pouco.motivo === "oit" ? "Esta ocupação não tem nota de exposição na OIT (é o caso das forças armadas), por isso fica fora do mapa." : `A PNAD tem só ${pouco.amostra} entrevistas desta ocupação em 2026, e menos de 100 também em 2022; com tão pouca gente, a estimativa é instável e não publicamos.`}</p></div>`;
     return;
   }
   document.title = `${p.nome} · Mapa das Profissões`;
@@ -387,6 +391,8 @@ function telaFicha(cod) {
   // intervalo de confiança
   const lo = Math.min(-0.3, p.var_min * 1.1), hi = Math.max(0.3, p.var_max * 1.1);
   const pos = (v) => `${(((v - lo) / (hi - lo)) * 100).toFixed(1)}%`;
+  // Intervalo estreito (ex.: −90% a −76%): os rótulos abrem para fora, senão ficam um em cima do outro no celular.
+  const fora = (p.var_max - p.var_min) / (hi - lo) < 0.16 ? [";transform:translateX(-85%)", ";transform:translateX(-15%)"] : ["", ""];
   const fundoIc = `var(--cor-variacao-${p.estado}-fundo)`, bordaIc = `var(--cor-variacao-${p.estado}-borda)`, pontoIc = p.estado === "estavel" ? "var(--cor-variacao-estavel-grafico)" : `var(--cor-variacao-${p.estado}-grafico)`;
   const tarefas = p.tarefas;
   const maxT = tarefas.length ? tarefas[0].nota : 0;
@@ -398,7 +404,9 @@ function telaFicha(cod) {
       <span class="codigo">COD ${p.cod} · ISCO-08 ${p.isco}</span>
       <h1 class="manchete" style="font-size:clamp(30px,5vw,44px);max-width:24ch">${esc(p.nome)}</h1>
       <p class="meta" style="font-size:14px">No IBGE: “${esc(p.nome_cod)}”${p.titulo_oit ? ` · Na OIT: “${esc(p.titulo_oit)}”` : ""}</p>
-      <div class="chips">${chipGrad(p)}${chipEstado(p)}</div>
+      <div class="chips">${chipGrad(p)}${chipEstado(p)}${chipPequena(p)}</div>
+      ${p.pequena ? `<p class="p" style="max-width:70ch"><strong>Amostra pequena:</strong> a PNAD entrevistou ${nf(0).format(p.amostra)} pessoas desta profissão em 2026, contra ${nf(0).format(p.amostra_2022)} em 2022. Ela fica no mapa para a mudança não sumir, mas renda, informalidade e escolaridade são pouco precisas.</p>` : ""}
+      ${p.obs ? `<p class="p" style="max-width:70ch"><strong>Atenção:</strong> ${esc(p.obs)}</p>` : ""}
     </div>
     <div class="carimbo"><p class="p num">A exposição à IA generativa é <strong>${nota(p.expo)}</strong> de 1 (${nivel}), e ${frase}.</p></div>
     <div class="numeros">
@@ -418,8 +426,8 @@ function telaFicha(cod) {
           <div class="ic-ponto" style="left:${pos(p.var)};background:${pontoIc}"></div>
         </div>
         <div class="ic-rotulos meta num" aria-hidden="true">
-          <span style="left:${pos(p.var_min)}">${varpct(p.var_min)}</span>
-          <span style="left:${pos(p.var_max)}">${varpct(p.var_max)}</span>
+          <span style="left:${pos(p.var_min)}${fora[0]}">${varpct(p.var_min)}</span>
+          <span style="left:${pos(p.var_max)}${fora[1]}">${varpct(p.var_max)}</span>
           ${p.var_min > 0.08 || p.var_max < -0.08 ? `<span style="left:${pos(0)}">0%</span>` : ""}
         </div>
         <p class="p">${chipEstado(p)}</p>
@@ -467,13 +475,13 @@ function telaMetodo() {
       <li>Ligação COD → ISCO-08: direta para ${pct(lig.direto / tot, 1)} dos ocupados; policiais e bombeiros militares (códigos próprios do IBGE) ligados aos civis equivalentes; códigos sem nota usam a média do subgrupo de 3 dígitos; forças armadas ficam fora.</li>
       <li>Informalidade no conceito do IBGE: empregados sem carteira (setor privado e doméstico), trabalhadores familiares auxiliares e conta própria ou empregadores sem CNPJ.</li>
       <li>Erro amostral pelo desenho da PNAD: variância por linearização, com estrato e UPA. A variação entre 2022 e 2026 tem intervalo de 95% pelo método delta no logaritmo da razão. “Cresceu” ou “encolheu” só quando o intervalo inteiro fica de um lado do zero; senão, “estável”.</li>
-      <li>Só publicamos profissões com pelo menos ${R.n_minimo} entrevistas no trimestre: ${R.ocupacoes_publicadas} das ${R.ocupacoes_cod}, que somam ${pct(R.cobertura_publicadas)} dos ocupados.</li>
+      <li>Só publicamos profissões com pelo menos ${R.n_minimo} entrevistas em 2022 ou em 2026: ${R.ocupacoes_publicadas} das ${R.ocupacoes_cod}, que somam ${pct(R.cobertura_publicadas)} dos ocupados. Olhar só 2026 esconderia as que encolheram; ${R.ocupacoes_amostra_pequena} delas têm hoje menos de ${R.n_minimo} entrevistas e levam o aviso “amostra pequena”.</li>
     </ol>
 
     <h2>O que os dados dizem</h2>
     <ul>
       <li>A exposição média do trabalhador brasileiro é ${nota(R.exposicao_media_ponderada)}. Mais da metade (${pessoas(R.trabalhadores_por_gradiente["Not Exposed"])} de pessoas) está em profissões “não expostas” pela régua da OIT.</li>
-      <li>Profissões de exposição muito alta (nota ≥ 0,50) somaram ${varpct(R.por_faixa[3].variacao)} de trabalhadores desde 2022; as de exposição baixa, ${varpct(R.por_faixa[0].variacao)}.</li>
+      <li>Profissões de exposição muito alta (nota ≥ 0,50) somaram ${varpct(R.por_faixa[3].variacao)} de trabalhadores desde 2022 (${margem(R.por_faixa[3])}); as de exposição baixa, ${varpct(R.por_faixa[0].variacao)} (${margem(R.por_faixa[0])}).</li>
       <li>A exposição cresce com a renda (Spearman ${nf(2).format(R.correlacao_exposicao_renda_spearman)}) e com a escolaridade: é um fenômeno de trabalho de escritório e de nível superior.</li>
       <li>As duas medidas de exposição concordam bastante (Spearman ${nf(2).format(R.correlacao_oit_anthropic_spearman)}).</li>
     </ul>
@@ -483,6 +491,7 @@ function telaMetodo() {
       <li><strong>Exposição não é demissão.</strong> A nota mede o que a IA conseguiria fazer, não o que as empresas já automatizaram. Exposição pode virar ganho de produtividade, mudança de tarefas ou perda de vagas.</li>
       <li><strong>Correlação, não causa.</strong> Entre 2022 e 2026 o Brasil saiu da pandemia e o emprego subiu muito. Profissões de escritório podem ter crescido por outros motivos. Este estudo não isola o efeito da IA.</li>
       <li><strong>Dois trimestres, não uma série.</strong> Comparamos um retrato com outro. Profissões pequenas têm intervalos largos; por isso a maioria aparece como “estável”.</li>
+      <li><strong>O Censo 2022 está no trimestre de comparação.</strong> A coleta começou em 1º de agosto de 2022. Entrevistadores de pesquisa (${varpct(PORCOD.get("4227").var)}) e técnicos de estatística (${varpct(PORCOD.get("3314").var)}) provavelmente caíram, em parte, porque ela acabou.</li>
       <li><strong>Tarefas pensadas fora do Brasil.</strong> A ISCO-08 descreve tarefas de forma internacional; a mesma profissão pode ter outra rotina aqui. O índice da Anthropic mede uso nos EUA.</li>
       <li><strong>Equivalências imperfeitas.</strong> COD → ISCO e ISCO → SOC não são um para um. Na OIT, a média publicada dos encanadores (7126) difere da média das suas tarefas; usamos a publicada.</li>
     </ul>
